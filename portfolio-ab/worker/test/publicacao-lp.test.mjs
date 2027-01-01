@@ -32,3 +32,10 @@ test('A LP aponta para páginas públicas, sem controles locais de edição', ()
   assert.match(home,/edital fictício/);
   assert.match(home,/id="share-hours" disabled/);
 });
+
+test('O link do blog tem uma única seta nas folhas de estilo ativas', () => {
+  const styles = [...read('index.html').matchAll(/<link rel="stylesheet" href="([\w-]+\.css)"/g)]
+    .map(match => read(match[1])).join('\n');
+  const arrows = styles.match(/#main-links\s+a\[href="\/blog"\]::?(?:before|after)\s*\{[^}]*content\s*:\s*['"]↗['"]/g);
+  assert.equal(arrows?.length, 1);
+});

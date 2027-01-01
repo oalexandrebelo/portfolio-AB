@@ -63,7 +63,6 @@
 #hours-year { color: #d6e3ff; text-transform: none; font-size: clamp(.8rem, 1vw, 1rem); }
 #effort-note { color: #b8c2d5; font-size: .84rem; max-width: 42ch; }
 
-#main-links a[href="/blog"]::after { content: '↗'; font: 1em Inter, sans-serif; margin-inline-start: .35em; }
 #mapa-menu, #mapa .mapa-voltar { display: none; }
 
 @media (max-width: 760px) {
