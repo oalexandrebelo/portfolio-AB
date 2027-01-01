@@ -1,0 +1,52 @@
+@font-face{font-family:ABText;src:url('/fonts/Inter_400Regular.woff') format('woff');font-display:swap}
+@font-face{font-family:ABMono;src:url('/fonts/DMMono_400Regular.woff') format('woff');font-display:swap}
+@font-face{font-family:ABTitle;src:url('/fonts/bodoni-it.woff') format('woff');font-display:swap;font-style:italic}
+.ab-journal,.ab-journal *{box-sizing:border-box}
+.ab-journal{font:400 18px/1.5 ABText,Arial,sans-serif;background:#f5f4ef;color:#101116;letter-spacing:-.025em;min-height:100svh;margin:0;padding:0 6vw;--ink:#101116;--line:#cbcacf;--blue:#195bf5}
+.ab-journal :where(a){color:inherit;text-decoration:none}
+.ab-journal :is(h1,h2,h3,p){margin:0;font-weight:400}
+.ab-journal :is(main,header,footer){max-width:1520px;margin:auto}
+.ab-journal header,.ab-journal footer,.ab-journal header nav{display:flex;align-items:center;justify-content:space-between;gap:clamp(12px,2vw,36px)}
+.ab-journal header{padding:28px 0;border-bottom:1px solid var(--line)}
+.ab-journal :is(header,footer) a,.ab-journal .meta{font:400 clamp(.76rem,1vw,1rem)/1.35 ABMono,monospace;text-transform:uppercase;letter-spacing:.01em}
+.ab-journal .meta{color:#104ecc}
+.ab-journal .brand-ab img{display:block}
+.ab-journal a:hover{color:var(--blue)}
+.ab-journal a:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.ab-journal .ab-intro{display:grid;grid-template-columns:1.32fr 1fr;gap:4vw;align-items:end;padding:clamp(62px,8vw,132px) 0}
+.ab-journal h1{font-size:clamp(3.4rem,8.5vw,11rem);line-height:1;letter-spacing:-.075em;text-wrap:balance;margin-top:.25em}
+.ab-journal h1 em{font-family:ABTitle,Georgia,serif;color:var(--blue)}
+.ab-journal .ab-intro>p,.ab-journal .ed-head>p:last-child{color:#41444c;font-size:clamp(1.1rem,1.65vw,1.7rem);max-width:37ch}
+.ab-journal .post-list>a{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 2.5fr 64px;gap:4vw;padding:clamp(32px,4vw,64px) 0}
+.ab-journal .post-list h2{font-size:clamp(1.8rem,3vw,3.6rem);line-height:1.06;letter-spacing:-.056em;text-wrap:balance}
+.ab-journal .post-list p{color:#464950;margin-top:1em;max-width:54ch}
+.ab-journal .post-list b{font-size:2rem;line-height:1;text-align:right;font-weight:400}
+.ab-journal .post-list span{display:block;margin-top:.35em}
+.ab-journal .post-list span+span{color:#585b63;text-transform:none}
+.ab-journal footer{border-top:1px solid var(--line);padding:42px 0}
+.ab-journal .ed-head{max-width:1120px;padding:7vw 0 5vw}
+.ab-journal .ed-head h1{font-size:clamp(2.8rem,6.2vw,7rem);line-height:1.01;overflow-wrap:anywhere}
+.ab-journal .ed-head>p:last-child{max-width:58ch;margin-top:1em}
+.ab-journal .reader{display:grid;grid-template-columns:minmax(170px,1fr) minmax(0,740px) minmax(0,.4fr);gap:6vw;border-top:1px solid var(--line);padding:4vw 0 7vw}
+.ab-journal aside nav{position:sticky;top:2em;display:grid;gap:1rem;font-size:.95rem;max-height:85svh;overflow:auto;overflow-wrap:anywhere;padding:4px}
+.ab-journal .body-post{font-size:clamp(1.1rem,1.45vw,1.4rem);line-height:1.72;overflow-wrap:anywhere}
+.ab-journal .body-post>*{margin:0 0 1.4em}
+.ab-journal .body-post :is(h2,h3,h4){margin:1.45em 0 .65em;line-height:1.12;letter-spacing:-.05em;scroll-margin-top:32px}
+.ab-journal .body-post h2{font-size:1.93em}
+.ab-journal .body-post>*:first-child{margin-top:0}
+.ab-journal .body-post img{max-width:100%;height:auto}
+.ab-journal .body-post a{color:#1548bf;text-decoration:underline;text-underline-offset:.18em}
+.ab-journal .body-post blockquote{padding-left:1em;border-left:3px solid var(--blue)}
+.ab-journal .body-post pre{overflow:auto;background:#14151b;color:white;padding:1em;font-size:.84em}
+.ab-journal progress{position:fixed;top:0;left:0;width:100%;height:3px;border:0;accent-color:var(--blue);z-index:2}
+@media(max-width:760px){
+.ab-journal header nav{gap:.83rem}
+.ab-journal header img{width:44px;height:auto}
+.ab-journal :is(header,footer) a{font-size:clamp(.65rem,2.87vw,.81rem)}
+.ab-journal .ab-intro,.ab-journal .reader{display:block}
+.ab-journal .ab-intro>p{margin-top:1.3em}
+.ab-journal .post-list>a{grid-template-columns:1fr auto;gap:1.15rem}
+.ab-journal .post-list>a div:nth-child(2){grid-column:1/-1;grid-row:2}
+.ab-journal .ed-head,.ab-journal .reader{padding:2.8rem 0}
+.ab-journal aside nav{position:static;margin-bottom:2em}
+}

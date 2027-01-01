@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="ab-mapa.css">
   <link rel="stylesheet" href="dobras.css">
   <script>document.documentElement.className='js'</script>
+  <link rel="stylesheet" href="assinatura.css">
+  <script src="trajeto.js" defer></script>
   <script src="orbit.js" defer></script>
   <script src="codigo.js" defer></script>
   <script src="activity.js" defer></script>
@@ -92,10 +94,10 @@
           <div class="copy">
             <p class="eyebrow mono"><svg class="ico"><use href="#burst"/></svg> Design de produto e engenharia</p>
             <h1 id="hero-title">Design com<br>DNA <em>técnico.</em></h1>
-            <p class="lead">Sou Alexandre Belo. Investigo como sua equipe trabalha e crio sites, aplicativos e sistemas que simplificam essa rotina.</p>
+            <p class="lead">Sou Alexandre Belo. Desenho e desenvolvo sites, aplicativos e sistemas para quem quer lançar um produto ou simplificar uma operação.</p>
             <div class="actions">
               <a class="btn solid entry" href="#projetos"><span><svg class="ico"><use href="#grid"/></svg></span>Ver projetos</a>
-              <button class="btn clear" id="watch"><svg class="ico"><use href="#play"/></svg> Ver filme</button>
+              <a class="btn clear talk" href="#contratar">Pedir proposta <span aria-hidden="true">↗</span></a>
             </div>
           </div>
           <a class="scroll mono" href="#processo"><span class="mouse"></span> Conheça o processo</a>
@@ -106,9 +108,10 @@
               <img width="1216" height="1216" decoding="async" src="media/inteligencia.webp" alt="">
               <canvas width="880" height="880"></canvas>
             </div>
+            <p class="manifesto" aria-hidden="true">Ideias ganham <em>forma.</em></p>
             <button id="accelerate" aria-label="Alternar entre a marca AB e a mão com o cérebro" aria-pressed="false" aria-describedby="hold"></button>
             <div class="transport">
-              <span id="hold" class="mono"><i class="touch"></i><span>Revelar o cérebro</span></span>
+              <span id="hold" class="mono"><i class="touch"></i><span>Ver a transformação</span></span>
               <div class="tools">
                 <button id="sound" class="mono" aria-pressed="false" aria-label="Som ambiente"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span class="sound-state">Sem som</span></button>
                 <button id="pause" aria-label="Pausar animação" title="Pausar animação"><svg class="ico" viewBox="0 0 24 24"><path d="M8 6v12M16 6v12" stroke-width="3" stroke-linecap="butt"/></svg></button>
@@ -121,15 +124,15 @@
         <section class="selection wrap" aria-labelledby="how-title">
           <div class="selection-inner">
             <div class="how">
-              <p class="label mono"><svg class="ico" aria-hidden="true"><use href="#burst"/></svg> O processo · AB-LICI</p>
-              <h2 id="how-title">Ainda dá tempo de participar<span class="dot">?</span></h2>
-              <p>Quem analisa um edital precisa saber se o prazo está aberto antes de conferir dezenas de requisitos. Foi por essa pergunta que comecei o AB-LICI.</p>
+              <p class="label mono"><svg class="ico" aria-hidden="true"><use href="#burst"/></svg> Como eu trabalho · AB-LICI</p>
+              <h2 id="how-title">Por onde começar<span class="dot">?</span></h2>
+              <p>No AB-LICI, comecei pela rotina de quem lê editais. A primeira pergunta da equipe era simples. Ainda dá tempo de participar?</p>
               <div class="stepcount" aria-hidden="true"><span>01</span><small class="mono">/ 05 etapas</small></div>
             </div>
             <div class="slip">
               <div class="receipt mono">
                 <div class="rec-head"><img width="54" src="media/marca.svg" alt="Alexandre Belo"><span>AB-LICI<br>Triagem de editais</span></div>
-                <ol><li><b>01</b><div>Pesquisa<small>Como a equipe escolhe um edital?</small></div><i>✓</i></li><li><b>02</b><div>Prioridade<small>Mostrar o prazo logo na triagem.</small></div><i>✓</i></li><li><b>03</b><div>Interface<small>Filtrar oportunidades por interesse.</small></div><i>✓</i></li><li><b>04</b><div>IA aplicada<small>Localizar os requisitos no documento.</small></div><i>✓</i></li><li><b>05</b><div>Conferência<small>Voltar ao edital para validar a proposta.</small></div><i>✓</i></li></ol>
+                <ol><li><b>01</b><div>Pesquisa<small>Entender como a equipe escolhe editais.</small></div><i>✓</i></li><li><b>02</b><div>Prioridade<small>Exibir a data de encerramento na lista.</small></div><i>✓</i></li><li><b>03</b><div>Interface<small>Filtrar oportunidades por interesse.</small></div><i>✓</i></li><li><b>04</b><div>IA aplicada<small>Localizar os requisitos no documento.</small></div><i>✓</i></li><li><b>05</b><div>Conferência<small>Conferir o trecho no edital original.</small></div><i>✓</i></li></ol>
                 <div class="rec-end">Projeto <button class="case-lici" type="button">Ver AB-LICI</button></div>
                 <div class="barcode"></div>
               </div>
@@ -146,7 +149,7 @@
    <h2 id="project-heading">Projetos selecionados<span class="dot">.</span></h2></div>
    <label class="finder"><svg class="ico"><use href="#search"/></svg><input aria-label="Buscar projetos" type="search" placeholder="Buscar projeto" autocomplete="off"><kbd>/</kbd></label>
   </div>
-  <p class="pintro">Quem usa a tela precisa tomar uma decisão. Abra os detalhes para entender cada escolha ou selecione Original para ver as telas completas.</p>
+  <p class="pintro">De um aplicativo de treino a um painel de radares, cada projeto começa com uma tarefa real. Abra os detalhes para ver o que eu fiz.</p>
   <div class="gallerybar">
     <div class="filters mono" role="group" aria-label="Filtrar por categoria">
       <button aria-pressed="true" data-filter="">Todos</button>
@@ -314,30 +317,42 @@
 <section class="decisions wrap" id="decisoes" aria-labelledby="notesheading">
   <div class="inner">
     <div class="notetop">
-      <h2 id="notesheading">Por que essa tela é assim<span class="dot">?</span></h2>
+      <h2 id="notesheading">O que muda na prática<span class="dot">?</span></h2>
       <div class="controls mono"><span id="notepos">01 / 03</span><button id="prevnote" aria-label="Decisão anterior">‹</button><button id="nextnote" aria-label="Próxima decisão">›</button></div>
     </div>
     <div class="note-track" aria-live="polite">
-      <figure><blockquote>“Num edital, eu começo pelo prazo. Se a equipe não consegue mais participar, ela precisa descobrir isso antes de passar uma tarde lendo requisitos.”</blockquote><figcaption><img src="media/marca.svg" alt="" width="48">Alexandre Belo <a class="under mono" href="#obra-lici">AB-LICI</a></figcaption></figure><figure hidden><blockquote>“Na academia, a pessoa olha o celular entre duas séries. A carga anterior e o próximo exercício merecem mais espaço nessa tela que um relatório do mês.”</blockquote><figcaption><img src="media/marca.svg" alt="" width="48">Alexandre Belo <a class="under mono" href="#obra-fitt">DoneFitt</a></figcaption></figure><figure hidden><blockquote>“Antes de comparar a velocidade dos planos, eu quero saber se a fibra chega à minha rua. É por isso que a consulta de cobertura precisa estar perto da escolha do plano.”</blockquote><figcaption><img src="media/marca.svg" alt="" width="48">Alexandre Belo <a class="under mono" href="#obra-dominet">Dominet</a></figcaption></figure>
+      <figure><div class="case-idea"><p class="mono label">DoneFitt / Treino</p><h3>Entre duas séries, o que você quer ver?</h3><p>Eu daria prioridade à última carga e ao próximo exercício. Se a pessoa só tem alguns segundos, o relatório do mês pode esperar.</p></div><figcaption><a class="under mono" href="#obra-fitt">Ver DoneFitt</a></figcaption></figure>
+      <figure hidden><div class="case-idea"><p class="mono label">Dominet / Internet por fibra</p><h3>A fibra chega à minha rua?</h3><p>Antes de comparar planos, eu quero saber se posso contratar o serviço. Por isso, aproximo a consulta de cobertura da escolha do plano.</p></div><figcaption><a class="under mono" href="#obra-dominet">Ver Dominet</a></figcaption></figure>
+      <figure hidden><div class="case-idea"><p class="mono label">AB-LICI / Licitações</p><h3>Onde está escrito esse requisito?</h3><p>Na leitura de um edital, uma resposta da IA é só o começo. Eu deixo o documento original por perto para que a equipe confira o trecho antes de enviar a proposta.</p></div><figcaption><a class="under mono" href="#obra-lici">Ver AB-LICI</a></figcaption></figure>
     </div>
   </div>
 </section>
-    <section id="sobre" class="about wrap">
+    <section id="sobre" class="about wrap" aria-labelledby="about-title">
       <div class="inner split">
-        <div>
-          <p class="label mono"><svg class="ico"><use href="#burst"/></svg> Sobre mim</p>
-          <h2>Do campo<br>ao código<span class="dot">.</span></h2>
-          <p>Comecei trabalhando com licitações, processamento de dados e monitoramento de radares em Goiás. Foi em campo que aprendi a perguntar o que alguém precisa decidir antes de desenhar uma tela.</p>
-          <p>Sou designer de produto e desenvolvedor em Goiás. Faço pesquisa de experiência do usuário, consultoria de TI e gestão de projetos. Trabalho com fundadores e equipes de operação, do primeiro protótipo às integrações com dados e IA.</p>
-          <div class="profile-links"><a class="under" href="https://www.linkedin.com/in/alexandrebelo/" target="_blank" rel="noopener">LinkedIn</a><a class="under" href="https://github.com/oalexandrebelo" target="_blank" rel="noopener">GitHub</a></div>
+        <div class="my-story">
+          <p class="label mono"><svg class="ico"><use href="#burst"/></svg> Sobre mim / Alexandre Belo</p>
+          <h2 id="about-title">Do campo<br>ao <em>código.</em></h2>
+          <p>Trabalhei com licitações, dados e monitoramento de radares em Goiás. Foi ali que aprendi a observar o que acontece antes e depois de alguém abrir uma tela.</p>
+          <p>Hoje, eu levo essa experiência para o seu projeto. Converso com quem vai usar o produto, desenho o caminho e escrevo o código para colocá-lo em operação.</p>
+          <div class="profile-links"><a class="under" href="#contratar">Trabalhe comigo</a><a class="under" href="https://www.linkedin.com/in/alexandrebelo/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
         </div>
         <div class="film">
-          <div class="screen">
-            <img src="media/inteligencia.webp" alt="A mão e o cérebro em partículas da série Inteligência em trajetória" loading="lazy">
-            <video preload="none" playsinline muted src="media/filme.mp4" aria-label="Filme sem áudio. As partículas da marca AB formam um cérebro."></video>
-            <button class="play-film mono"><svg class="ico"><use href="#play"/></svg> Assistir ao filme</button>
+          <div class="screen" role="img" aria-label="A marca AB se desfaz em pontos de luz que formam uma mão sustentando um cérebro.">
+            <img src="media/inteligencia.webp" alt="" loading="lazy" width="1216" height="1216">
+            <canvas width="880" height="880" aria-hidden="true"></canvas>
+            <img class="base-ab" src="media/negativo.svg" alt="" width="185" height="104">
+            <span class="mono plate">Inteligência em trajetória</span>
+            <span class="mono plate-count">03 / 03</span>
           </div>
-          <div class="caption mono"><span>Inteligência em trajetória</span> <span>00:08</span></div>
+          <div class="brand-legend">
+            <div class="segments mono" role="group" aria-label="A história da minha marca">
+              <button type="button" aria-pressed="false">Marca</button>
+              <button type="button" aria-pressed="false">Conexão</button>
+              <button type="button" aria-pressed="true">Criação</button>
+            </div>
+            <button id="watch" type="button" class="mono"><svg class="ico"><use href="#play"/></svg> Filme · 8s</button>
+          </div>
+          <p class="meaning" aria-live="polite">O cérebro na palma da mão representa as duas partes do meu trabalho. Eu penso a solução com você e a construo até funcionar.</p>
         </div>
       </div>
     </section>
@@ -437,7 +452,7 @@
 
 <section class="wrap" id="contratar">
  <div class="inner">
-   <div class="offerhead"><h2>Em que ponto está<br>seu produto<span class="dot">?</span></h2><p>Escolha o cenário mais próximo do seu. O prazo e o investimento dependem do escopo que definirmos juntos.</p></div>
+   <div class="offerhead"><h2>Em que ponto está<br>seu produto<span class="dot">?</span></h2><p>Escolha o seu ponto de partida. Na primeira conversa, eu entendo o que precisa mudar e combinamos o que entra na proposta, com prazo e investimento.</p></div>
    <div class="ticket">
     <div class="offerlead"><p class="mono">Proposta sob medida</p><div class="offername" aria-live="polite">Criar<span class="dot">.</span></div>
     <p class="offerintro">Para quem tem um problema bem definido e quer colocar a primeira versão nas mãos de quem vai usá-la.</p></div>
@@ -481,53 +496,66 @@
     <section id="caderno" class="journal wrap">
       <div class="inner">
         <p class="label mono"><svg class="ico"><use href="#burst"/></svg> Caderno AB · Bastidores do processo</p>
+        <a class="under mono all-posts" href="/blog">Ler o blog ↗</a>
         <a class="article-link" href="decisoes.html"><h2>O que vem primeiro numa interface<span class="dot">?</span></h2><span class="under">Ler estudo</span></a>
         <a class="article-link" href="caderno.html"><h2>10 ferramentas de IA para quem desenha e desenvolve produtos<span class="dot">.</span></h2><span class="under">Ler artigo</span></a>
       </div>
     </section>
 
-    <section class="wrap" id="atividade" aria-labelledby="gh-title">
+<section class="wrap" id="atividade" aria-labelledby="gh-message">
       <div class="inner">
         <div class="gh-heading">
-          <p class="label mono"><svg class="ico" aria-hidden="true"><use href="#burst"/></svg> Atividade no GitHub · 2026</p>
-          <a class="under" href="https://github.com/oalexandrebelo" target="_blank" rel="noopener">Ver perfil no GitHub</a>
+          <p class="label mono"><svg class="ico" aria-hidden="true"><use href="#burst"/></svg> GitHub · 2026</p>
+          <a class="gh-profile mono" href="https://github.com/oalexandrebelo" target="_blank" rel="noopener noreferrer">Meu perfil <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="gh-lead">
-          <h2 id="gh-title">280 <span>commits públicos</span></h2>
-          <p>Em 2026, publiquei código em nove repositórios. O BBrainX concentrou 132 commits em outubro, quase metade do total do ano.</p>
+        <div class="gh-intro">
+          <h2 id="gh-message">Eu também escrevo o código<span>.</span></h2>
+          <p>Quando desenvolvo seu produto, registro cada mudança no código. Assim, sua equipe pode revisar o que entreguei, entender as escolhas e continuar o trabalho.</p>
         </div>
-        <div class="gh-projects">
-          <div class="gh-head"><h3>Commits por repositório</h3><a class="under" href="https://github.com/search?q=author%3Aoalexandrebelo+is%3Apublic+author-date%3A2026-01-01..2026-12-31&amp;type=commits" target="_blank" rel="noopener noreferrer">Conferir no GitHub</a></div>
-          <ul>
-            <li><button type="button" aria-pressed="false" data-repo="0" aria-label="Filtrar por BBrainX, 132 commits" style="--share:100%"><span>BBrainX</span><b>132</b></button><a aria-label="Abrir histórico de BBrainX no GitHub" href="https://github.com/oalexandrebelo/BBrainX/commits?author=oalexandrebelo&amp;since=2026-01-01&amp;until=2026-12-31" rel="noopener noreferrer" target="_blank"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2v13q0 5 7 5t7-6V9M5 10q14 0 14-6"/><circle cx="5" cy="4" r="2"/><circle cx="19" cy="4" r="2"/><circle cx="19" cy="14" r="2"/></svg></a></li>
-            <li><button type="button" aria-pressed="false" data-repo="1" aria-label="Filtrar por MISSAO-IPE, 62 commits" style="--share:47%"><span>MISSAO-IPE</span><b>62</b></button><a aria-label="Abrir histórico de MISSAO-IPE no GitHub" href="https://github.com/oalexandrebelo/MISSAO-IPE/commits?author=oalexandrebelo&amp;since=2026-01-01&amp;until=2026-12-31" rel="noopener noreferrer" target="_blank"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2v13q0 5 7 5t7-6V9M5 10q14 0 14-6"/><circle cx="5" cy="4" r="2"/><circle cx="19" cy="4" r="2"/><circle cx="19" cy="14" r="2"/></svg></a></li>
-            <li><button type="button" aria-pressed="false" data-repo="2" aria-label="Filtrar por portfolio-AB, 54 commits" style="--share:40.9%"><span>portfolio-AB</span><b>54</b></button><a aria-label="Abrir histórico de portfolio-AB no GitHub" href="https://github.com/oalexandrebelo/portfolio-AB/commits?author=oalexandrebelo&amp;since=2026-01-01&amp;until=2026-12-31" rel="noopener noreferrer" target="_blank"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2v13q0 5 7 5t7-6V9M5 10q14 0 14-6"/><circle cx="5" cy="4" r="2"/><circle cx="19" cy="4" r="2"/><circle cx="19" cy="14" r="2"/></svg></a></li>
-            <li><button type="button" aria-pressed="false" data-repo="3" aria-label="Filtrar por agent-compliance, 10 commits" style="--share:7.6%"><span>agent-compliance</span><b>10</b></button><a aria-label="Abrir histórico de agent-compliance no GitHub" href="https://github.com/oalexandrebelo/agent-compliance/commits?author=oalexandrebelo&amp;since=2026-01-01&amp;until=2026-12-31" rel="noopener noreferrer" target="_blank"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2v13q0 5 7 5t7-6V9M5 10q14 0 14-6"/><circle cx="5" cy="4" r="2"/><circle cx="19" cy="4" r="2"/><circle cx="19" cy="14" r="2"/></svg></a></li>
-            <li><button type="button" aria-pressed="false" data-repo="4" aria-label="Filtrar por LexZenit-JUD-for-legal-BR, 7 commits" style="--share:5.3%"><span>LexZenit-JUD-for-legal-BR</span><b>7</b></button><a aria-label="Abrir histórico de LexZenit-JUD-for-legal-BR no GitHub" href="https://github.com/oalexandrebelo/LexZenit-JUD-for-legal-BR/commits?author=oalexandrebelo&amp;since=2026-01-01&amp;until=2026-12-31" rel="noopener noreferrer" target="_blank"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2v13q0 5 7 5t7-6V9M5 10q14 0 14-6"/><circle cx="5" cy="4" r="2"/><circle cx="19" cy="4" r="2"/><circle cx="19" cy="14" r="2"/></svg></a></li>
-            <li><button type="button" aria-pressed="false" data-repo="5" aria-label="Filtrar por AB-JK-UASH, 7 commits" style="--share:5.3%"><span>AB-JK-UASH</span><b>7</b></button><a aria-label="Abrir histórico de AB-JK-UASH no GitHub" href="https://github.com/oalexandrebelo/AB-JK-UASH/commits?author=oalexandrebelo&amp;since=2026-01-01&amp;until=2026-12-31" rel="noopener noreferrer" target="_blank"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2v13q0 5 7 5t7-6V9M5 10q14 0 14-6"/><circle cx="5" cy="4" r="2"/><circle cx="19" cy="4" r="2"/><circle cx="19" cy="14" r="2"/></svg></a></li>
-            <li><button type="button" aria-pressed="false" data-repo="6" aria-label="Filtrar por ASTRAL-VITAIS, 3 commits" style="--share:2.3%"><span>ASTRAL-VITAIS</span><b>3</b></button><a aria-label="Abrir histórico de ASTRAL-VITAIS no GitHub" href="https://github.com/oalexandrebelo/ASTRAL-VITAIS/commits?author=oalexandrebelo&amp;since=2026-01-01&amp;until=2026-12-31" rel="noopener noreferrer" target="_blank"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2v13q0 5 7 5t7-6V9M5 10q14 0 14-6"/><circle cx="5" cy="4" r="2"/><circle cx="19" cy="4" r="2"/><circle cx="19" cy="14" r="2"/></svg></a></li>
-            <li><button type="button" aria-pressed="false" data-repo="7" aria-label="Filtrar por Antigravity-Kit-Brabo, 3 commits" style="--share:2.3%"><span>Antigravity-Kit-Brabo</span><b>3</b></button><a aria-label="Abrir histórico de Antigravity-Kit-Brabo no GitHub" href="https://github.com/oalexandrebelo/Antigravity-Kit-Brabo/commits?author=oalexandrebelo&amp;since=2026-01-01&amp;until=2026-12-31" rel="noopener noreferrer" target="_blank"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2v13q0 5 7 5t7-6V9M5 10q14 0 14-6"/><circle cx="5" cy="4" r="2"/><circle cx="19" cy="4" r="2"/><circle cx="19" cy="14" r="2"/></svg></a></li>
-            <li><button type="button" aria-pressed="false" data-repo="8" aria-label="Filtrar por ubelao-human, 2 commits" style="--share:1.5%"><span>ubelao-human</span><b>2</b></button><a aria-label="Abrir histórico de ubelao-human no GitHub" href="https://github.com/oalexandrebelo/ubelao-human/commits?author=oalexandrebelo&amp;since=2026-01-01&amp;until=2026-12-31" rel="noopener noreferrer" target="_blank"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2v13q0 5 7 5t7-6V9M5 10q14 0 14-6"/><circle cx="5" cy="4" r="2"/><circle cx="19" cy="4" r="2"/><circle cx="19" cy="14" r="2"/></svg></a></li>
-          </ul>
+        <div class="gh-controls">
+          <div class="gh-stats" role="group" aria-label="Escolha o que ver no calendário">
+            <button type="button" data-stat="commits" aria-pressed="false" aria-controls="gh-calendar" disabled><strong id="gh-title">280 </strong><span>Commits públicos</span></button>
+            <button type="button" data-stat="contrib" aria-pressed="true" aria-controls="gh-calendar" disabled><strong>8.048</strong> <span>Contribuições</span></button>
+          </div>
+          <label class="gh-pick" hidden>
+            <select id="gh-repo" aria-label="Ver commits por repositório" aria-controls="gh-calendar">
+              <option value="profile" hidden disabled>Commits por repositório</option>
+              <option value="">Todos os 9 repositórios</option>
+            </select>
+            <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 10 6 6 6-6"/></svg>
+          </label>
         </div>
-        <div class="gh-switch">
-          <p aria-live="polite" id="gh-active">Todos os repositórios · 280 commits</p>
-          <div class="gh-filter mono" role="group" aria-label="Dados do calendário"><button type="button" data-stat="commits" aria-pressed="true">Commits</button><button type="button" data-stat="contrib" aria-pressed="false">Contribuições</button></div>
-        </div>
-        <figure class="gh-calendar" hidden>
-          <p class="gh-instructions" id="gh-instructions">Use as setas para consultar os dias e as semanas. Início e Fim vão para os extremos do ano. Escape fecha o detalhe.</p>
+        <figure class="gh-calendar" id="gh-calendar" hidden>
+          <p class="gh-instructions" id="gh-instructions">Use as setas para consultar os dias e as semanas. Início e Fim vão para os extremos do ano.</p>
+          <div class="gh-period" hidden>
+            <button type="button" aria-label="Período anterior" data-step="-1"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+            <span class="mono" id="gh-range" aria-live="polite"></span>
+            <button type="button" aria-label="Próximo período" data-step="1"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+          </div>
           <div class="gh-grid" role="group" aria-label="Atividade diária em 2026" aria-describedby="gh-instructions"></div>
-          <div class="gh-tip" id="gh-tip" role="tooltip" hidden><span aria-hidden="true"></span><strong></strong></div>
           <figcaption>
-            <p><span id="gh-info">Escolha um repositório para ver os commits por dia. Datas de autoria no horário de Brasília.</span></p>
+            <p id="gh-active" aria-live="polite" aria-atomic="true"></p>
             <div class="gh-key" aria-hidden="true">
               <span>Menos</span><i data-level="0"></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i><span>Mais</span>
-              <i data-level="-1" hidden></i><span hidden>Sem dados</span>
+              <span id="gh-absent"><i data-level="-1"></i>Sem dados</span>
             </div>
           </figcaption>
         </figure>
-        <details class="gh-source"><summary>Como contei os commits e as 8.048 contribuições?</summary>
-          <p>Em 31 de dezembro de 2026, a busca do GitHub apontou 280 commits públicos de minha autoria nas branches principais de nove repositórios ao longo do ano. A soma exclui repositórios privados. Já as 8.048 contribuições vêm do calendário do meu perfil, que também considera atividades como revisões, issues e pull requests. Os dois indicadores se sobrepõem.</p>
+        <details class="gh-projects">
+          <summary>Ver os 9 repositórios e a origem dos números</summary>
+          <p>Em 31 de dezembro de 2026, o GitHub mostrava <a class="under" target="_blank" rel="noopener noreferrer" href="https://github.com/search?q=author%3Aoalexandrebelo+is%3Apublic+author-date%3A2026-01-01..2026-12-31&amp;type=commits">280 commits públicos</a> de minha autoria nas versões principais dos projetos abaixo. Organizei os dias pelo horário de Brasília.</p>
+          <p>As 8.048 contribuições são o total do meu perfil naquele ano. Essa conta também pode incluir revisões, relatos de problemas e propostas de alteração. Há sobreposição entre os dois números. A imagem do perfil só permite ler a intensidade até 19 de dezembro.</p>
+          <ul aria-label="Histórico de commits por repositório no GitHub">
+            <li><a aria-label="BBrainX, 132 commits públicos, abrir histórico no GitHub" href="https://github.com/oalexandrebelo/BBrainX/commits?author=oalexandrebelo&amp;since=2026-01-01&amp;until=2026-12-31" rel="noopener noreferrer" target="_blank"><span>BBrainX</span><b>132</b><span aria-hidden="true">↗</span></a></li>
+            <li><a aria-label="MISSAO-IPE, 62 commits públicos, abrir histórico no GitHub" href="https://github.com/oalexandrebelo/MISSAO-IPE/commits?author=oalexandrebelo&amp;since=2026-01-01&amp;until=2026-12-31" rel="noopener noreferrer" target="_blank"><span>MISSAO-IPE</span><b>62</b><span aria-hidden="true">↗</span></a></li>
+            <li><a aria-label="portfolio-AB, 54 commits públicos, abrir histórico no GitHub" href="https://github.com/oalexandrebelo/portfolio-AB/commits?author=oalexandrebelo&amp;since=2026-01-01&amp;until=2026-12-31" rel="noopener noreferrer" target="_blank"><span>portfolio-AB</span><b>54</b><span aria-hidden="true">↗</span></a></li>
+            <li><a aria-label="agent-compliance, 10 commits públicos, abrir histórico no GitHub" href="https://github.com/oalexandrebelo/agent-compliance/commits?author=oalexandrebelo&amp;since=2026-01-01&amp;until=2026-12-31" rel="noopener noreferrer" target="_blank"><span>agent-compliance</span><b>10</b><span aria-hidden="true">↗</span></a></li>
+            <li><a aria-label="LexZenit-JUD-for-legal-BR, 7 commits públicos, abrir histórico no GitHub" href="https://github.com/oalexandrebelo/LexZenit-JUD-for-legal-BR/commits?author=oalexandrebelo&amp;since=2026-01-01&amp;until=2026-12-31" rel="noopener noreferrer" target="_blank"><span>LexZenit-JUD-for-legal-BR</span><b>7</b><span aria-hidden="true">↗</span></a></li>
+            <li><a aria-label="AB-JK-UASH, 7 commits públicos, abrir histórico no GitHub" href="https://github.com/oalexandrebelo/AB-JK-UASH/commits?author=oalexandrebelo&amp;since=2026-01-01&amp;until=2026-12-31" rel="noopener noreferrer" target="_blank"><span>AB-JK-UASH</span><b>7</b><span aria-hidden="true">↗</span></a></li>
+            <li><a aria-label="ASTRAL-VITAIS, 3 commits públicos, abrir histórico no GitHub" href="https://github.com/oalexandrebelo/ASTRAL-VITAIS/commits?author=oalexandrebelo&amp;since=2026-01-01&amp;until=2026-12-31" rel="noopener noreferrer" target="_blank"><span>ASTRAL-VITAIS</span><b>3</b><span aria-hidden="true">↗</span></a></li>
+            <li><a aria-label="Antigravity-Kit-Brabo, 3 commits públicos, abrir histórico no GitHub" href="https://github.com/oalexandrebelo/Antigravity-Kit-Brabo/commits?author=oalexandrebelo&amp;since=2026-01-01&amp;until=2026-12-31" rel="noopener noreferrer" target="_blank"><span>Antigravity-Kit-Brabo</span><b>3</b><span aria-hidden="true">↗</span></a></li>
+            <li><a aria-label="ubelao-human, 2 commits públicos, abrir histórico no GitHub" href="https://github.com/oalexandrebelo/ubelao-human/commits?author=oalexandrebelo&amp;since=2026-01-01&amp;until=2026-12-31" rel="noopener noreferrer" target="_blank"><span>ubelao-human</span><b>2</b><span aria-hidden="true">↗</span></a></li>
+          </ul>
         </details>
       </div>
     </section>
@@ -538,20 +566,20 @@
       <div class="endhead"><p class="label mono"><svg class="ico"><use href="#burst"/></svg> Contato</p>
       <div class="local mono"><svg class="ico"><use href="#globe"/></svg> Goiás, BR <time aria-label="Horário local"></time></div></div>
       <h2 class="ascii-type"><span>Vamos conversar?</span><canvas id="lettering" aria-hidden="true"></canvas></h2>
-      <p class="brief">Se eu acompanhasse sua equipe por um dia, onde veria o trabalho parar? Conte o que acontece ali.</p>
+      <p class="brief">O que você quer criar ou melhorar? Me conte quem vai usar o produto e onde está a dificuldade. A partir daí, combinamos o primeiro passo.</p>
       <div class="reach"><a href="mailto:contato@alexandrebelo.com.br">contato@alexandrebelo.com.br</a><button class="copy-mail" aria-label="Copiar e-mail" title="Copiar e-mail"><svg class="ico"><use href="#copy"/></svg></button><span class="copied" role="status"></span>
       <a class="btn white" target="_blank" rel="noopener" href="https://wa.me/5564999271254?text=Oi%2C%20Alexandre%21%20Vim%20pelo%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20projeto.">Falar no WhatsApp</a></div>
       </div>
     <div class="foot-paper"><div class="inner">
       <div class="footnav">
         <form id="briefing"><label for="challenge">Qual é o seu desafio?</label>
-          <div><input id="challenge" maxlength="500" placeholder="Descreva a tarefa em uma frase" required><button aria-label="Preparar mensagem no WhatsApp">OK</button></div>
+          <div><input id="challenge" maxlength="500" placeholder="Conte um pouco sobre o projeto" required><button aria-label="Preparar mensagem no WhatsApp">Revisar ↗</button></div>
           <small>Você revisa e envia a mensagem no WhatsApp.</small>
         </form>
         <nav><h3 class="mono">Explorar</h3><a href="#processo">Processo</a><a href="#entregas">Serviços</a><a href="#projetos">Projetos</a><a href="#caderno">Blog</a><a href="#atividade">Atividade no GitHub</a></nav>
         <nav><h3 class="mono">Alexandre</h3><a href="#sobre">Sobre mim</a><a href="https://www.linkedin.com/in/alexandrebelo/" rel="noopener" target="_blank">LinkedIn</a><a href="https://github.com/oalexandrebelo" rel="noopener" target="_blank">GitHub</a><button class="usage">Uso e privacidade</button></nav>
       </div>
-      <div class="foot mono"><a href="#inicio"><img src="media/marca.svg" width="52" height="30" loading="lazy" alt="Alexandre Belo"></a><span>© 2026 Alexandre Belo</span><a class="back" href="#inicio">Voltar ao topo</a></div>
+      <div class="foot mono"><a href="#inicio"><img src="media/marca.svg" width="52" height="30" loading="lazy" alt="Alexandre Belo"></a><span>© 2027 Alexandre Belo</span><a class="back" href="#inicio">Voltar ao topo</a></div>
     </div>
     </div>
   </footer>
@@ -571,7 +599,7 @@
     <div class="drawer"><form method="dialog"><button class="dismiss" aria-label="Fechar">×</button></form>
     <h2 id="usetitle">Uso e privacidade<span class="dot">.</span></h2>
     <div class="case-text"><p>Esta página apresenta meu trabalho. As marcas e os conteúdos dos projetos pertencem aos respectivos titulares. As capturas retratam as páginas públicas em dezembro de 2026 e podem diferir da versão atual.</p>
-      <p>A busca, o explorador de arquivos e o gráfico de contribuições funcionam no navegador. As métricas deste portfólio somam, por dia, páginas vistas, origem por categoria, seções, cliques, uso da busca e faixas de desempenho. Respeito os sinais de privacidade DNT e GPC. Não registro identificadores de visitantes, URLs de origem, termos pesquisados nem o conteúdo das mensagens. O código deste portfólio não grava o texto do seu briefing. Ao confirmar o formulário, você abre o WhatsApp com esse texto para revisar e enviar.</p>
+      <p>A busca e o gráfico do GitHub funcionam no seu navegador. Uso o Web Analytics da Vercel para acompanhar as visitas. Quando a coleta adicional está ativa, conto aberturas de projetos, seções vistas e cliques por dia, sem salvar o que você digita. Respeito os sinais DNT e GPC.</p>
       <p>Sites externos e a plataforma de hospedagem têm suas próprias políticas de dados. Para dúvidas, escreva para <a class="under" href="mailto:contato@alexandrebelo.com.br">contato@alexandrebelo.com.br</a>.</p>
     </div></div>
   </dialog>

@@ -1,40 +1,36 @@
-import AsciiTitle from "@/components/blog/ascii-title";
-import ArticleCard from "@/components/blog/article-card";
-import { getAllPosts, formatDate } from "@/lib/blog";
+import type { Metadata } from 'next';
+import { getAllPosts } from '@/lib/blog';
+import indice from '../../public/blog/indice.json';
 
-export const revalidate = 60;
+export const revalidate = 300;
+export const metadata: Metadata = {
+  title: {absolute: 'Caderno AB | Design, código e IA por Alexandre Belo'},
+  description:'O que aprendi ao desenhar e desenvolver produtos. Decisões de interface, pesquisa com usuários e ferramentas de IA.',
+  alternates: {canonical:'/blog'},
+  openGraph: {title:'Caderno AB · Alexandre Belo',url:'/blog',images:['/media/ab-portfolio.jpg']},
+};
 
-const caderno = [
-  { href: "/decisoes.html", title: "O que vem primeiro numa interface?" },
-  { href: "/caderno.html", title: "10 ferramentas de IA para design e desenvolvimento" },
-];
-
-export default async function BlogPage() {
-  const posts = await getAllPosts();
-  return (
-    <main className="max-w-2xl mx-auto px-4 py-4">
-      <header className="px-4 pt-6 flex items-center justify-between gap-4">
-        <a href="/" className="text-muted-foreground hover:text-foreground font-code text-sm transition-colors">
-          <span className="text-primary">&larr;</span> Alexandre Belo
-        </a>
-        <a href="https://instagram.com/alexandrebelo" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground font-code text-sm transition-colors">
-          por: @alexandrebelo
-        </a>
-      </header>
-      <AsciiTitle />
-      <nav aria-label="Estudos reservados" className="px-4 mb-2 flex justify-end">
-        <a href="/estudos" title="Acessar estudos com senha" className="inline-flex min-h-11 items-center px-1 text-muted-foreground hover:text-foreground font-code text-xs transition-colors underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
-          Estudos
-        </a>
-      </nav>
-      <section className="flex flex-col gap-0 px-4" aria-label="Leituras">
-        {caderno.map(({ href, title }, i) => (
-          <ArticleCard key={href} number={String(posts.length + caderno.length - i).padStart(2, "0")} title={title} href={href} />
-        ))}
-        {posts.map((post, i) => (
-          <ArticleCard key={post.slug} number={String(posts.length - i).padStart(2, "0")} title={post.title} slug={post.slug} date={post.published_at ? formatDate(post.published_at) : ""} />
-        ))}
-      </section>
+export default async function BlogPage(){
+  const anteriores=await getAllPosts();
+  const links=[...indice,...anteriores.filter(p=> !indice.some(i=>i.slug===p.slug)).map(post=>({
+    slug:post.slug,href:'/blog/'+encodeURIComponent(post.slug),title:post.title,description:post.description,
+    tags:post.tags??[], minutes:parseInt(post.reading_time,10)||Math.max(1,Math.ceil(post.content.split(/\s+/).length/200)),
+    published_at:post.published_at?.slice(0,10)||'',
+  }))].sort((a,b)=>b.published_at.localeCompare(a.published_at));
+  return <div className="ab-journal">
+    <link rel="stylesheet" href="/blog/caderno.css" precedence="default" />
+    <header><a className="brand-ab" href="/"><img width="62" height="35" src="/media/marca.svg" alt="Alexandre Belo" /></a>
+    <nav><a href="/#projetos">Projetos</a><a href="/estudos">Estudos</a><a href="/#contato">Contato ↗</a></nav></header>
+    <main>
+      <div className="ab-intro"><div><p className="meta">✳ &nbsp; Alexandre Belo</p><h1>Caderno <em>AB.</em></h1></div>
+      <p>Escrevo sobre as decisões que tomo ao desenhar e desenvolver produtos. Aqui eu mostro o que testei, o que funcionou e o que eu faria diferente.</p></div>
+      <section aria-label="Leituras" className="post-list">{links.map((post,i)=>
+        <a href={post.href} key={post.href}>
+          <div className="meta"><span>{String(links.length-i).padStart(2,'0')} / {post.tags[0]||'Produto'}</span>
+          <span>{post.minutes} min de leitura</span></div>
+          <div><h2>{post.title}</h2><p>{post.description}</p></div><b aria-hidden="true">↗</b>
+        </a>)}</section>
     </main>
-  );
+    <footer><a href="/">← Portfólio</a><a href="/#contratar">Fale sobre seu projeto ↗</a></footer>
+  </div>
 }

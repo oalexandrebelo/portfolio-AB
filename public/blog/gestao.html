@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; font-src 'self'; style-src 'self'; img-src 'self' https:; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>Gestão do blog · Alexandre Belo</title>
+  <link rel="icon" href="/media/ab.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/blog/gestao.css">
+  <script type="module" src="/blog/gestao.js"></script>
+</head>
+<body>
+  <aside id="library" aria-label="Biblioteca">
+    <div class="lockup">
+      <a href="/blog" title="Voltar ao blog"><img src="/media/marca.svg" width="47" height="28" alt="">Caderno AB</a>
+      <button id="closeLib" class="icon mobile" type="button" aria-label="Fechar biblioteca">×</button>
+    </div>
+    <button id="create" type="button" class="button dark">Novo artigo <span aria-hidden="true">＋</span></button>
+    <div class="inventory">
+      <h2 class="micro">Rascunhos locais <span id="countDraft"></span></h2>
+      <div id="drafts"></div>
+      <div class="row">
+        <h2 class="micro">Publicados <span id="countLive"></span></h2>
+        <button id="refresh" class="icon" type="button" title="Atualizar lista" aria-label="Atualizar artigos publicados">↻</button>
+      </div>
+      <div id="published" aria-busy="true">Carregando…</div>
+    </div>
+    <footer>
+      <p>Salvo neste navegador. Para trocar de dispositivo, baixe uma cópia do texto e importe o arquivo.</p>
+      <input type="file" id="inputFile" hidden accept=".json,application/json">
+      <div class="row">
+        <button type="button" id="import">Importar JSON</button>
+        <a href="/blog" target="_blank" rel="noopener">Ver blog ↗</a>
+      </div>
+    </footer>
+  </aside>
+  <button id="backdrop" type="button" aria-label="Fechar biblioteca" hidden tabindex="-1"></button>
+  <main id="workspace">
+    <header class="bar">
+      <button type="button" id="openLib" class="mobile icon" aria-label="Abrir biblioteca" aria-controls="library" aria-expanded="false">
+        <svg width="21" height="18" viewBox="0 0 21 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 3h19M1 9h19M1 15h13"/></svg>
+      </button>
+      <nav aria-label="Modo do artigo">
+        <button type="button" id="write" aria-pressed="true">Escrever</button>
+        <button type="button" id="read" aria-pressed="false">Prévia</button>
+      </nav>
+      <span id="sync" role="status">Novo artigo</span>
+      <button id="save" type="button" class="icon" aria-label="Salvar rascunho no navegador" title="Salvar rascunho · Ctrl ou ⌘ + S">
+        <svg width="19" height="19" viewBox="0 0 20 20" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.4"><path d="M2 2h12l4 4v12H2zM6 2v5h7V2M6 18v-7h8v7"/></svg>
+      </button>
+      <button type="button" id="prepare" class="button blue">Publicar <span aria-hidden="true">↗</span></button>
+    </header>
+    <div class="page">
+      <noscript>Ative o JavaScript para usar o editor neste navegador.</noscript>
+      <div class="row heading">
+        <p class="micro" id="kind">Novo artigo</p>
+        <div class="tools">
+          <button type="button" id="duplicate">Duplicar</button>
+          <button type="button" id="download">Baixar JSON</button>
+          <button type="button" id="discard" hidden>Descartar</button>
+        </div>
+      </div>
+      <div id="warning" role="alert" hidden></div>
+      <section id="editor" aria-label="Editar artigo">
+        <h1 class="sr">Editor do blog</h1>
+        <textarea rows="1" id="title" aria-label="Título do artigo" placeholder="Título do artigo" maxlength="150"></textarea>
+        <textarea rows="2" id="description" aria-label="Resumo do artigo" placeholder="O que o leitor vai descobrir?" maxlength="320"></textarea>
+        <details id="meta" open>
+          <summary class="micro">Endereço, data e temas</summary>
+          <div class="grid">
+            <label>Endereço do artigo
+              <span class="address"><span>/blog/</span><input type="text" id="slug" placeholder="titulo-do-artigo" autocapitalize="none" spellcheck="false" maxlength="90"></span>
+            </label>
+            <label>Data do artigo<input type="date" id="published_at" required></label>
+            <label>Temas separados por vírgula<input type="text" id="tags" placeholder="Design, IA" maxlength="500"></label>
+          </div>
+        </details>
+        <div class="format">
+          <div role="group" aria-label="Formatar seleção" id="formats">
+            <button type="button" data-fmt="heading" title="Subtítulo" aria-label="Subtítulo">H2</button>
+            <button type="button" data-fmt="bold" title="Negrito" aria-label="Negrito"><strong>B</strong></button>
+            <button type="button" data-fmt="italic" title="Itálico" aria-label="Itálico"><em>I</em></button>
+            <button type="button" data-fmt="quote" title="Citação" aria-label="Citação">“ ”</button>
+            <button type="button" data-fmt="bullets" title="Lista" aria-label="Lista">
+              <svg width="17" height="17" viewBox="0 0 17 17" aria-hidden="true" stroke="currentColor" stroke-width="1.35"><path d="M0 3h2M0 8h2M0 13h2M5 3h12M5 8h12M5 13h12"/></svg>
+            </button>
+            <button type="button" data-fmt="link" title="Link" aria-label="Link">
+              <svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"><path d="M7 13l6-6M9 6l2-2a3.6 3.6 0 115 5l-2 2M6 9l-2 2a3.6 3.6 0 105 5l2-2"/></svg>
+            </button>
+            <button type="button" data-fmt="code" title="Código" aria-label="Código">&lt;/&gt;</button>
+          </div>
+          <span id="stats"></span>
+        </div>
+        <textarea id="content" aria-label="Corpo do artigo em Markdown" rows="14" placeholder="Comece pelo que aconteceu…" maxlength="200000"></textarea>
+      </section>
+      <article id="preview" hidden aria-label="Prévia do artigo">
+        <p class="micro" id="previewMeta"></p>
+        <h1 id="previewTitle"></h1>
+        <p id="previewDescription"></p>
+        <div id="previewBody"></div>
+        <p class="micro" id="previewTags"></p>
+      </article>
+    </div>
+  </main>
+  <dialog id="publishDialog" aria-labelledby="publishTitle">
+    <div class="row">
+      <p class="micro">Caderno AB · GitHub</p>
+      <button class="icon" data-close type="button" aria-label="Fechar">×</button>
+    </div>
+    <h2 id="publishTitle">Enviar ao GitHub</h2>
+    <p class="filename" id="filePath"></p>
+    <ol class="instructions">
+      <li>Copie o arquivo completo.</li>
+      <li>Abra o GitHub com acesso ao repositório. <span id="howToPaste"></span></li>
+      <li>Confira o texto e confirme em <strong>Commit changes</strong>. A Vercel atualiza o blog quando a alteração chega à <strong>main</strong>.</li>
+    </ol>
+    <p class="note">O arquivo ficará público no GitHub. A data indica quando o artigo foi escrito e não agenda a publicação.</p>
+    <details id="manual">
+      <summary>Ver e copiar o JSON manualmente</summary>
+      <textarea aria-label="Arquivo completo para copiar" id="json" readonly spellcheck="false" rows="6"></textarea>
+    </details>
+    <p id="copyState" role="status"></p>
+    <div class="actions">
+      <button type="button" class="button dark" id="copy">1. Copiar</button>
+      <a class="button blue" id="go" target="_blank" rel="noopener noreferrer">2. Abrir GitHub ↗</a>
+    </div>
+  </dialog>
+  <dialog id="deleteDialog" aria-labelledby="discardTitle">
+    <p class="micro">Rascunho local</p>
+    <h2 id="discardTitle">Descartar alterações?</h2>
+    <p id="discardBody"></p>
+    <div class="actions">
+      <button type="button" class="button dark" data-close>Manter</button>
+      <button type="button" class="button danger" id="deleteDraft">Descartar rascunho</button>
+    </div>
+  </dialog>
+</body>
+</html>

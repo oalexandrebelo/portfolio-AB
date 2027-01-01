@@ -24,3 +24,6 @@ for (const entry of readdirSync(src,{withFileTypes:true,recursive:true})) {
 }
 if (!assets.includes('index.html') || !assets.includes('media/filme.mp4')) throw Error('Portfólio incompleto');
 console.log(assets.length+' arquivos públicos de Alexandre Belo');
+
+import {publishPosts} from './caderno.mjs';
+publishPosts(join(root,'..','conteudo','blog'),dest);

@@ -66,16 +66,19 @@ export default function BlogAdminPage() {
             <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
               <Lock size={20} className="text-primary" />
             </div>
-            <h1 className="text-2xl font-bold">Blog Admin</h1>
+            <h1 className="text-2xl font-bold">Gestão do Caderno AB</h1>
           </div>
+          <a className="block rounded-lg bg-primary px-4 py-4 text-center font-semibold text-background" href="/blog/gestao.html">Abrir editor de artigos ↗</a>
+          <p className="my-4 text-sm text-muted-foreground">Escreva, salve rascunhos neste navegador e prepare a publicação pelo GitHub.</p>
+          <details><summary className="cursor-pointer py-3">Arquivo anterior do Supabase</summary>
           <form onSubmit={handleLogin} className="space-y-4">
             <input
               type="password"
               value={adminKey}
               onChange={(e) => setAdminKey(e.target.value)}
-              placeholder="Admin key"
+              placeholder="Chave de administração"
               className="w-full px-4 py-3 bg-background border border-border/50 rounded-xl text-foreground font-code text-sm focus:outline-none focus:border-primary/50 transition-colors"
-              autoFocus
+              autoComplete="current-password"
             />
             <button
               type="submit"
@@ -84,7 +87,7 @@ export default function BlogAdminPage() {
             >
               {loading ? "Verificando..." : "Entrar"}
             </button>
-          </form>
+          </form></details>
         </div>
       </main>
     );

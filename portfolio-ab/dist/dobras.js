@@ -10,9 +10,9 @@
     const card=$(link.hash),src=card.querySelector('.preview img');
     const open=document.createElement('button'),shot=new Image(),text=document.createElement('span');
     open.type='button';open.className='note-shot';
-    open.setAttribute('aria-label','Detalhes de '+link.textContent);
+    open.setAttribute('aria-label','Detalhes de '+link.textContent.replace(/^Ver /,''));
     shot.alt='';shot.loading='lazy';shot.src=src.getAttribute('src');
-    text.className='mono';text.textContent='Ver detalhes +';
+    text.className='mono';text.textContent='Abrir projeto ↗';
     open.append(shot,text);open.onclick=()=>link.click();figure.append(open);
   }
 
@@ -22,7 +22,7 @@
   ];
   all('#caderno .article-link').forEach((link,i)=>{
     const h=link.querySelector('h2'),body=document.createElement('div');
-    const p=document.createElement('p');p.className='article-deck';p.textContent=titles[i];
+    const p=document.createElement('p');p.className='article-deck';p.textContent=link.dataset.deck||titles[i]||'';
     h.replaceWith(body);body.append(h,p);
   });
   const clean=value=>value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();

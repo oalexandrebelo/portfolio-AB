@@ -72,11 +72,11 @@
   });
   const title=$('#how-title'),summary=$('.how p:not(.mono)');
   const chapters=[
-    ['Ainda dá tempo de participar','?', 'Para quem analisa um edital, a primeira dúvida é o prazo. Acompanhei a triagem para entender o que a equipe procura antes de ler os requisitos.'],
-    ['O prazo vem primeiro','.', 'Coloquei a data de encerramento na lista de oportunidades. A equipe pode descartar logo de início os editais que já fecharam.'],
-    ['O que vale a leitura','?', 'Com o prazo em aberto, a equipe precisa decidir se o edital é relevante. Os filtros separam as oportunidades por interesse.'],
-    ['O que o edital exige','?', 'A IA ajuda a localizar exigências no documento. O trecho de origem continua disponível para quem vai preparar a proposta.'],
-    ['Participar ou passar','?', 'Antes de decidir, a equipe confere o trecho no edital original. É aqui que a triagem termina e começa a preparação da proposta.']
+    ['Por onde começar','?', 'No AB-LICI, comecei pela rotina de quem lê editais. A primeira pergunta da equipe era simples. Ainda dá tempo de participar?'],
+    ['Primeiro, o prazo','.', 'Levei a data de encerramento para a lista de oportunidades. Assim, quem está na triagem consegue descartar um edital vencido sem abrir o documento.'],
+    ['O que vale a leitura','?', 'Depois do prazo, vem o interesse da empresa. Desenhei filtros para a equipe separar as oportunidades que fazem sentido para ela.'],
+    ['Onde a IA ajuda','?', 'Usei a IA para localizar exigências em documentos longos. Deixei a avaliação de cada requisito com quem prepara a proposta.'],
+    ['A decisão é da equipe','.', 'Antes de participar, a equipe pode conferir o trecho no edital original. É assim que eu projeto com IA quando uma decisão exige precisão.']
   ];
   const marker=$('.mark'),pin=$('.pin'),slip=$('.slip'),receipt=$('.receipt');
   const count=$('.stepcount'),digits=count.querySelector('span'),caseLink=$('.case-lici');
@@ -124,44 +124,11 @@
     li.appendChild(b);return b;
   });
 
-  // Offset de cada linha no papel, medido após a composição das fontes.
-  // O motor não assume que linhas de texto tenham altura uniforme.
-  let geometry=null,printed=-1,previousCut=-1;
-  function paperGeometry(){
-    const height=receipt.offsetHeight;
-    const stops=figs.map(li=>Math.max(0,height-li.offsetTop-li.offsetHeight));
-    return {stops,header:Math.max(0,height-figs[0].offsetTop+6)};
-  }
-  function focusable(node,hidden,n){
-    if(hidden===node.inert)return;
-    if(hidden&&node.contains(document.activeElement))choices[n].focus({preventScroll:true});
-    node.inert=hidden;
-  }
-  const ease=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+  // O papel entra inteiro. Cada escolha continua acessível durante a leitura.
   function printStep(p,n,manual){
-    if(!geometry)geometry=paperGeometry();
-    const {stops,header}=geometry, last=stops.length-1;
-    const local=p*stops.length-n;
-    const from=stops[n],to=n===last?0:stops[n+1];
-    const amount=n===last?ease(local/.68):ease((local-.26)/.74);
-    // Ao chegar pela âncora, a primeira linha está legível. Cada botão
-    // mantém seu destino mesmo ao inverter a rolagem no meio da impressão.
-    const distance=manual?0:p<0?from+(header-from)*ease(-p/.19):from+(to-from)*amount;
-    const cut=Math.round(distance*2)/2;
-    if(cut!==previousCut){
-      receipt.style.translate='0 '+cut+'px';
-      const ratio=stops[0]>0?1-cut/stops[0]:1;
-      slip.style.setProperty('--feed',Math.max(0,Math.min(1,ratio)).toFixed(4));
-      previousCut=cut;
-    }
-    const complete=manual||cut===0;
-    const visible=stops.findLastIndex(stop=>cut<=stop+.5);
-    const state=complete?last+2:visible+1;
-    if(state!==printed){
-      figs.forEach((li,i)=>focusable(li,i>visible,n));
-      focusable(caseLink,!complete,n);
-      printed=state;
-    }
+    const amount=manual?1:Math.max(0,Math.min(1,1+p*5));
+    receipt.style.translate='0 '+Math.round((1-amount)*48)+'px';
+    slip.style.setProperty('--feed',((n+1)/figs.length).toFixed(2));
   }
   function openCase(id){
     const target=document.getElementById(id);if(!target)return;
@@ -294,8 +261,7 @@
   addEventListener('scroll',requestUpdate,{passive:true});
   addEventListener('resize',requestUpdate);addEventListener('pageshow',requestUpdate);
   new ResizeObserver(requestUpdate).observe(document.body);
-  const measurePaper=new ResizeObserver(()=>{geometry=null;requestUpdate()});
-  [receipt,...figs].forEach(el=>measurePaper.observe(el));
+
   requestUpdate();
   let num=0;
   function note(delta){
@@ -326,17 +292,6 @@
   $('#watch').onclick=()=>{reel.showModal();clip.currentTime=0;clip.play().catch(()=>{clip.controls=true})};
   $('#reel button').onclick=()=>reel.close();reel.onclose=()=>clip.pause();
   $('.usage').onclick=()=>$('#uso').showModal();
-  const link=(text,path)=>{const a=document.createElement('a');a.textContent=text;a.href=path;return a};
-  const video=$('video'), screen=$('.screen'),play=$('.play-film');
-  play.onclick=async()=>{
-    screen.classList.add('playing');video.controls=true;
-    try{await video.play()}catch{
-      screen.classList.remove('playing');play.hidden=true;
-      const file=link('Abrir filme','media/filme.mp4');file.className='play-film mono';screen.append(file);
-    }
-  };
-  video.onended=()=>{screen.classList.remove('playing');video.controls=false;video.currentTime=0};
-  new IntersectionObserver(es=>{if(!es[0].isIntersecting&&!video.paused)video.pause()}).observe(screen);
   $('.copy-mail').onclick=async()=>{
     const out=$('.copied'),mail=$('.reach a');
     try{await navigator.clipboard.writeText(mail.textContent);out.textContent='Copiado'}

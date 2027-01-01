@@ -4,7 +4,7 @@
   const q = s=>document.querySelector(s);
   const story=q('.story'), pin=q('.pin'), intro=q('.intro'), panel=q('.universe');
   const c=q('#orbit'), ctx=c.getContext('2d',{alpha:false});
-  const mark=q('.signature'),art=q('.neural'), copy=q('.copy'), header=q('.top'), selected=q('.selection');
+  const art=q('.neural'), copy=q('.copy'), header=q('.top'), selected=q('.selection');
   const hold=q('#accelerate'), pause=q('#pause'), sound=q('#sound');
   const actions=Array.from(q('.actions').children),scrollHint=q('.scroll'),transport=q('.transport'),marker=q('.mark');
   const mobile=matchMedia('(max-width:760px) and (orientation:portrait), (max-width:620px)');
@@ -80,40 +80,16 @@
   document.fonts.ready.then(()=>{printAtlas();requestDraw()});
   // Um SVG único permanece imóvel. A interação muda de cena, sem girar a órbita.
   let chosen=false, mix=0, pressStart=null;
-  const figure=()=>Math.max(mix,range(progress,.258,.37));
-  const glow=art.querySelector('canvas'),g=glow.getContext('2d');
-  const samples=[];
-  fetch('media/luz.bin').then(r=>{if(!r.ok)throw Error();return r.arrayBuffer()}).then(buf=>{
-    const data=new DataView(buf);
-    for(let i=0;i+6<buf.byteLength;i+=7){
-      samples.push([data.getUint16(i,true)/65535*880,data.getUint16(i+2,true)/65535*880,data.getUint8(i+4)/255,data.getUint8(i+6)/255]);
-    }
-    requestDraw();
-  }).catch(()=>{ /* O desenho principal funciona independentemente da camada de luz. */ });
+  const figure=()=>Math.max(mix,range(progress,.125,.478));
+  const tag=q('.manifesto');
+  window.trajetoAB.ready.then(requestDraw);
   function neural(){
-    const reveal=figure(),fade=range(progress,.47,.641);
-    mark.style.opacity=1-range(reveal,0,.63);
-    art.style.opacity=range(reveal,.18,1)*(1-fade);
-    if(reveal<.18||fade>=1)return;
-    const pull=boost*.69+fade*.63+(1-reveal)*.65;
-    art.style.transform='translate(-50%,-50%) translate('+mx*6+'px,'+(my*6+Math.sin(clock*.92)*2.8)+'px) scale('+(1+grow*.06+fade*.57+.05*boost)+')';
-    art.firstElementChild.style.opacity=1-.85*boost;
-    g.clearRect(0,0,880,880);
-    if(!samples.length)return;
-    g.fillStyle='#d6eeff';
-    const scan=440+380*Math.sin(clock*.73);
-    for(const [x,y,z,s] of samples){
-      const weight=Math.max(0,1-Math.abs(scan-y+x*.14-45)/68);
-      const fleck=Math.max(0,Math.sin(s*65+clock*(1+z)*2.1));
-      const energy=weight*.78+fleck*fleck*.63+pull;
-      if(energy<.12)continue;
-      const angle=s*tau+clock*.25, length=pull*(25+z*z*340);
-      const tx=x+Math.cos(angle)*length+mx*12*(z-.45);
-      const ty=y+Math.sin(angle)*length+my*12*(z-.45);
-      const size=(1.15+z*2+pull)*Math.min(1,energy+.34);
-      g.globalAlpha=Math.min(1,energy);
-      g.fillRect(tx,ty,size,size);
-    }
+    const reveal=figure(), fade=range(progress,.632,.798);
+    art.style.opacity=reveal>0 ? 1-fade : 0;
+    tag.style.opacity=range(progress,.405,.486)*(1-range(progress,.616,.691));
+    const lift=range(progress,.24,.44)*(1-fade);
+    art.style.transform='translate(-50%,'+(-50-lift*4)+'%)';
+    window.trajetoAB.hero(reveal,clock,mx,my,boost);
   }
   function draw(){
     const landscape=!mobile.matches;
@@ -121,7 +97,7 @@
     const ph=landscape?h:h*(.475+.525*grow);
     const cx=pw/2,cy=ph/2;
     const unit=Math.min(pw,ph);
-    const near=range(progress,.46,.72), expansion=range(progress,.44,.86);
+    const near=range(progress,.605,.825), expansion=range(progress,.62,.91);
     const inner=unit*(.197+.166*figure()*(1-near)+.143*expansion);
     const base=(inner*(landscape?1:1.06)+iris*.60)*(1+.68*boost);
     const drift=unit*.034*(1-near);
@@ -204,9 +180,9 @@
     prev=now;
     if(!paused){
       const target=chosen||pressed?1:0;
-      mix+=(target-mix)*(1-Math.exp(-delta*9.3));
+      mix+=(target-mix)*(1-Math.exp(-delta*3.15));
       if(Math.abs(target-mix)<.002)mix=target;
-      const scatter=pressed&&pressStart!==null?range(now-pressStart,440,1120):0;
+      const scatter=pressed&&pressStart!==null?range(now-pressStart,1030,1930):0;
       boost+=(scatter-boost)*(1-Math.exp(-delta*5));
       if(!pressed&&boost<.001)boost=0;
       clock+=delta*(1+boost*2.6);
@@ -260,7 +236,7 @@
     transport.inert=fade>.88;
     intro.inert=p>.258;
     // A segunda seção já está composta sob o túnel quando o recorte se abre.
-    iris=range(p,.611,1)*Math.hypot(w,h)*.505;
+    iris=range(p,.745,1)*Math.hypot(w,h)*.505;
     selected.style.opacity=mode||iris>0?'1':'0';
     selected.style.clipPath=mode||p>=1?'none':'circle('+iris.toFixed(2)+'px at 50% 50%)';
     selected.inert=!mode&&p<.97;
@@ -274,7 +250,7 @@
   });
   function choose(state){
     chosen=state;hold.setAttribute('aria-pressed',String(state));
-    q('#hold span').textContent=state?'Voltar à marca':'Revelar o cérebro';
+    q('#hold span').textContent=state?'Voltar à marca':'Ver a transformação';
     if(paused)mix=Number(chosen);
     requestDraw();
     document.dispatchEvent(new Event('ab:scene'));

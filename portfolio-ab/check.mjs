@@ -31,7 +31,8 @@ assert(catalogo.some(p=>p.id==='rural'));
 assert(home.indexOf('id="projetos"')<home.indexOf('id="entregas"'));
 assert(home.indexOf('id="atividade"')>home.indexOf('id="caderno"'));
 assert(home.indexOf('id="contato"')>home.indexOf('id="atividade"'));
-assert.equal(ler('media/luz.bin').length>0,true);
+assert.equal(statSync(resolve(dir,'media/trajeto.bin')).size,28000 * 11);
+assert(home.includes('src="trajeto.js"') && home.includes('href="#contratar"'));
 const daily=JSON.parse(ler('../arte/dias.json')).daily;
 const source=JSON.parse(ler('../arte/github.json'));
 const commits=Object.entries(source.public_by_repo).filter(([,repo])=>repo.year_2026).sort(([,a],[,b])=>b.year_2026-a.year_2026);
@@ -111,6 +112,7 @@ const recursos = new Set();
 function verificar(origem, ref) {
   if (/^(?:https:|mailto:|tel:|data:)/i.test(ref)) return;
   assert(!/^(?:[a-z]+:|\/\/)/i.test(ref), 'Destino inesperado: ' + ref);
+  if(ref==='/blog'){assert(existsSync(resolve(dir,'../../app/blog/page.tsx')));return}
   const [caminho, id] = ref.split('#');
   const arquivo = caminho ? resolve(dir,dirname(origem),decodeURIComponent(caminho.split('?')[0])) : resolve(dir,origem);
   assert(arquivo.startsWith(dir) && !arquivo.slice(dir.length).startsWith(sep), 'Fora da pasta pública: ' + ref);

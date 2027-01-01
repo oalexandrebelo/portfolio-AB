@@ -1,0 +1,100 @@
+/* Abertura e capítulos */
+:root{--dive:210svh;--steps:158svh}
+#inicio .talk{font-size:clamp(.8rem,.95vw,1.04rem);color:var(--ink);padding-inline:.65em;gap:.6em}
+.talk>span{font:1.54em Inter,sans-serif;color:var(--blue);transition:transform .2s}
+.talk:hover>span{transform:translate(2px,-2px)}
+#inicio .talk:hover{color:var(--blue)}
+.universe{container-type:size}
+.universe .neural{width:min(76cqw,69cqh);top:50%}
+.neural img{object-fit:contain}
+.neural canvas,.screen canvas{mix-blend-mode:screen}
+.manifesto{margin:0;pointer-events:none;position:absolute;left:50%;bottom:6%;transform:translateX(-50%);font-size:clamp(2rem,4.3vw,7.5rem);letter-spacing:-.06em;text-align:center;width:100%;opacity:0;color:#fff;text-shadow:0 3px 25px #050914}
+.manifesto em,.my-story em,.gh-heading em{font-family:Bodoni,Georgia,serif;font-style:italic;font-weight:400}
+.manifesto em{color:#89adff}
+.js .stepcount>span{font-size:.64em;letter-spacing:-.071em;line-height:1}
+.js .stepcount{column-gap:1.5rem;align-items:center}
+.js .receipt li.next{opacity:1;color:#62646a}
+.js .receipt li.next b{color:#34588c}
+.js .receipt li.next i{opacity:0}
+#inicio .receipt li.now{color:white}
+#inicio .receipt li.now:before{background:#1357ec}
+#inicio .receipt li.now :is(i,b){color:white}
+#inicio .receipt li:not(.now):hover{color:#15181e}
+#inicio .receipt .rec-head img{height:auto}
+#inicio .rec-end{align-items:center}
+#inicio .rec-end button{min-height:36px}
+#inicio .receipt li button:focus-visible{outline:2px solid #4879e0;outline-offset:2px}
+.slip{width:min(100%,520px,61svh)}
+#decisoes .note-track{margin-top:clamp(2rem,4.3vw,5.4rem)}
+#decisoes .note-track figure{grid-template-columns:1fr 1.12fr;gap:0 6vw}
+#decisoes h2{font-size:clamp(3rem,5.1vw,6.5rem)}
+#decisoes .case-idea{align-self:end}
+#decisoes .case-idea .label{margin:0 0 1.1rem;color:#1655da}
+#decisoes .case-idea h3{font-size:clamp(1.9rem,3.16vw,4.9rem);font-weight:400;letter-spacing:-.06em;line-height:1.05;text-wrap:balance}
+#decisoes .case-idea p:not(.label),.film .meaning,.my-story p:not(.mono){font-size:clamp(1.05rem,1.35vw,1.6rem);line-height:1.49;letter-spacing:-.024em;color:#414144;max-width:41ch;margin:1.3em 0 0}
+#decisoes figcaption{margin-top:1.45em}
+#decisoes figcaption .under{margin:0;display:inline-flex;align-items:center;gap:1em}
+#decisoes figcaption .under:after{content:'↗';color:var(--blue);font:1.15em Inter,sans-serif}
+.note-shot{box-shadow:0 10px 34px #171b2612,0 0 0 1px #171b2610}
+.note-shot span{border-radius:2px}
+#sobre .inner{grid-template-columns:1fr 1.07fr;align-items:center;gap:8%}
+.my-story h2{font-size:clamp(3.1rem,6.05vw,8.8rem);line-height:.98}
+.my-story em{color:var(--blue);-webkit-text-stroke:0}
+.my-story .profile-links{display:flex;gap:1.8rem;flex-wrap:wrap;margin-top:2.2rem}
+.film .screen{display:block;position:relative;aspect-ratio:1.28;isolation:isolate;background:radial-gradient(ellipse at center,#132342,#0b101d 55%,#090d16);overflow:hidden}
+.film .screen>img,.film .screen>canvas{width:auto;height:87%;left:50%;top:52%;transform:translate(-50%,-50%);max-width:100%;aspect-ratio:1;position:absolute;object-fit:contain;pointer-events:none;filter:none}
+.film .screen>img.base-ab{height:auto;width:36%;aspect-ratio:185/104;opacity:0}
+.screen .plate,.screen .plate-count{position:absolute;color:#d0dcf4;left:4.5%;top:5%;font-size:clamp(.64rem,.79vw,1rem)}
+.screen .plate-count{left:auto;right:4.5%}
+.film .brand-legend,.film .segments,.film #watch{display:flex;align-items:center;justify-content:space-between}
+.film .brand-legend{border-bottom:1px solid #c4c5c4}
+.film .segments{gap:clamp(.8rem,1.55vw,1.75rem)}
+.film .segments button,.film #watch{font-size:clamp(.72rem,.86vw,1rem);text-transform:uppercase;padding:0;letter-spacing:0;min-height:3.95em;white-space:nowrap}
+.film #watch{gap:.6em}
+.film #watch .ico{width:1.72em;height:1.72em;padding:.36em}
+.film .segments button{border-bottom:2px solid transparent;margin-bottom:-1px}
+.film .segments button:hover,.film #watch:hover,.film button[aria-pressed=true]{color:#0b51d7;border-bottom-color:currentColor}
+.film .meaning{font-size:clamp(.96rem,1.15vw,1.45rem);max-width:none;margin-top:1.05rem;min-height:4.5em;text-wrap:pretty}
+.no-js .segments,.no-js #watch,.no-js .plate-count{display:none}
+#caderno .inner{position:relative}
+#caderno .all-posts{position:absolute;top:0;right:0;padding-block:4px}
+#briefing button{white-space:nowrap;width:auto;padding-inline:1em}
+@media(max-width:1000px){
+ .film .segments{gap:.8rem}
+ .film .segments button,.film #watch{font-size:.68rem}
+ #sobre .inner{gap:4%}
+}
+@media(max-width:760px){
+ :root{--dive:185svh;--steps:140svh}
+ .universe .neural{width:min(78cqw,68cqh)}
+ .manifesto{bottom:10%;font-size:9vw}
+ #inicio .actions{gap:6px}
+ #inicio .talk{font-size:.76rem;padding-inline:.6em}
+ #inicio .stepcount{column-gap:8px}
+ .js .stepcount>span{font-size:clamp(1.9rem,4.5svh,2.5rem)}
+ .js .how p:not(.mono){font-size:clamp(.91rem,1.85svh,1rem);min-height:5.25em}
+ #decisoes h2{font-size:clamp(2.5rem,10vw,4.4rem);max-width:16ch}
+ #decisoes .note-track figure,#sobre .inner{grid-template-columns:1fr;gap:1.1rem}
+ #decisoes .note-track figure{position:relative}
+ #decisoes .note-shot{grid-row:1;margin:0 0 .55rem}
+ #decisoes .case-idea h3{font-size:clamp(1.85rem,7.2vw,2.9rem)}
+ #decisoes .case-idea p:not(.label),.my-story p:not(.mono){margin-top:1em;font-size:1.07rem}
+ #decisoes figcaption{margin:0}
+ #sobre .film{margin-top:1.5rem}
+ .film .screen{aspect-ratio:1.1}
+ .film .segments{gap:3.2vw}
+ .film .segments button,.film #watch{font-size:clamp(.66rem,2.9vw,.81rem);min-height:46px}
+ .film .meaning{min-height:6em}
+ #caderno .all-posts{position:static;margin:0 0 2.3rem;display:inline-block}
+}
+@media(max-width:369px){.film .segments,.film .brand-legend{gap:8px}.film #watch .ico{display:none}}
+@media(prefers-reduced-motion:reduce){.talk>span{transition:none}}
+
+@media(min-width:761px){
+  .js .how h2{display:table-cell;vertical-align:bottom;height:2.04em;min-height:0;max-width:12ch}
+  .js .how p:not(.mono){margin-top:1.55rem;min-height:5.55em}
+  .js .stepcount{margin-top:2.3svh}
+}
+#sobre .plate-count{position:absolute;left:auto;right:4.5%;top:5%;color:#cbdaf9}
+#decisoes .note-shot img{object-position:center top}
+@media(max-width:760px){#inicio .how h2{min-height:0}}

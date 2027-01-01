@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/blog";
 
+import indice from "../public/blog/indice.json";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await getAllPosts();
 
@@ -24,8 +26,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.8,
     },
-    ...["caderno.html", "decisoes.html"].map(path => ({
-      url: `https://alexandrebelo.com.br/${path}`,
+    ...indice.map(({href}) => ({
+      url: `https://alexandrebelo.com.br${href}`,
       changeFrequency: "monthly" as const, priority: 0.8,
     })),
     ...blogEntries,
