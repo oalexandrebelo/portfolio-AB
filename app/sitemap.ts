@@ -1,35 +1,14 @@
 import type { MetadataRoute } from "next";
-import { getAllPosts } from "@/lib/blog";
+import { publicPosts } from "@/lib/caderno-public";
 
-import indice from "../public/blog/indice.json";
-
+export const dynamic = 'force-dynamic';
+const root = 'https://alexandrebelo.com.br';
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const posts = await getAllPosts();
-
-  const blogEntries = posts.map((post) => ({
-    url: `https://alexandrebelo.com.br/blog/${post.slug}`,
-    lastModified: new Date(post.updated_at ?? Date.now()),
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
-  }));
-
+  const posts = await publicPosts();
+  const lastModified = posts.map(p => p.updated_at).sort().at(-1);
   return [
-    {
-      url: "https://alexandrebelo.com.br",
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1.0,
-    },
-    {
-      url: "https://alexandrebelo.com.br/blog",
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    ...indice.map(({href}) => ({
-      url: `https://alexandrebelo.com.br${href}`,
-      changeFrequency: "monthly" as const, priority: 0.8,
-    })),
-    ...blogEntries,
+    { url: root + '/', lastModified },
+    { url: root + '/blog', lastModified },
+    ...posts.map(post => ({ url: root + post.href, lastModified: post.updated_at })),
   ];
 }

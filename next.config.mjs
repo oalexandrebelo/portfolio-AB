@@ -3,9 +3,24 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  outputFileTracingIncludes: {
+    '/api/portfolio':['./public/ab-inicio.html'],
+    '/api/search':['./public/ab-inicio.html'],
+    '/api/llms':['./public/ab-inicio.html'],
+    '/api/leitura/*':['./public/caderno.html','./public/decisoes.html'],
+  },
   async rewrites() {
     return {
-      beforeFiles: [{ source: "/", destination: "/ab-inicio.html" }],
+      beforeFiles: [
+        { source: "/", destination: "/api/portfolio" },
+        { source: "/.well-known/search", destination: "/api/search" },
+        { source: "/llms.txt", destination: "/api/llms" },
+        { source: "/blog/artigos.json", destination: "/api/caderno/catalogo/artigos" },
+        { source: "/blog/indice.json", destination: "/api/caderno/catalogo/indice" },
+        { source: "/decisoes.html", destination: "/api/leitura/decisoes-de-interface" },
+        { source: "/caderno.html", destination: "/api/leitura/ferramentas-de-ia" },
+        { source: "/blog/:slug((?!gestao[.])[a-z0-9-]+).html", destination: "/api/leitura/:slug" },
+      ],
       afterFiles: [{ source: "/v2", destination: "/v2/index.html" }],
       fallback: [],
     }
@@ -17,6 +32,15 @@ const nextConfig = {
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        ],
+      },
+      {
+        source: "/blog/gestao.html",
+        headers: [
+          { key:"X-Robots-Tag", value:"noindex, nofollow, noarchive" },
+          { key:"Cache-Control", value:"private, no-store" },
+          { key:"X-Frame-Options", value:"DENY" },
+          { key:"Referrer-Policy", value:"no-referrer" },
         ],
       },
       {
@@ -34,6 +58,9 @@ const nextConfig = {
         destination: "https://alexandrebelo.com.br/:path*",
         permanent: true,
       },
+      { source: "/blog/admin/:path*", destination: "/blog/gestao.html", permanent: false },
+      { source: "/blog/decisoes-de-interface.html", destination: "/decisoes.html", permanent: true },
+      { source: "/blog/ferramentas-de-ia.html", destination: "/caderno.html", permanent: true },
       { source: "/index.html", destination: "/", permanent: true },
       { source: "/ab-inicio.html", destination: "/", permanent: true },
     ]

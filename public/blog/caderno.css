@@ -70,3 +70,13 @@
 .ab-journal .body-post h2{font-size:1.72em}
 .ab-journal aside nav{position:static;margin-bottom:2em}
 }
+.ab-journal .ed-head .revision{display:block;margin-top:.7em}
+.ab-journal .ed-head p,.ab-journal .reader{overflow-wrap:anywhere}
+.ab-journal aside a[aria-current=location]{color:#104ecc;text-decoration:underline;text-underline-offset:.25em}
+.ab-journal .body-post :is(h5,h6){font-size:1em}
+.ab-journal .body-post h2:focus-visible{outline:2px solid #195bf5;outline-offset:6px}
+@media(max-width:760px){
+  .ab-journal aside nav{max-height:none}
+  .ab-journal aside nav a{display:flex;align-items:center;min-height:44px}
+  .ab-journal aside nav{gap:.2em}
+}

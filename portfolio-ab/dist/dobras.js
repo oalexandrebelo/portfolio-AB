@@ -21,6 +21,8 @@
     'Onde uso cada ferramenta, o que confiro antes de aproveitar uma resposta e quando prefiro fazer a tarefa à mão.'
   ];
   all('#caderno .article-link').forEach((link,i)=>{
+    // A versão publicada já inclui o resumo na resposta HTML.
+    if(link.querySelector('.article-deck'))return;
     const h=link.querySelector('h2'),body=document.createElement('div');
     const p=document.createElement('p');p.className='article-deck';p.textContent=link.dataset.deck||titles[i]||'';
     h.replaceWith(body);body.append(h,p);
