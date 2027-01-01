@@ -3,18 +3,21 @@ import Link from "next/link";
 interface ArticleCardProps {
   number: string;
   title: string;
-  slug: string;
-  date: string;
+  slug?: string;
+  href?: string;
+  date?: string;
 }
 
 export default function ArticleCard({
   number,
   title,
   slug,
+  href,
 }: ArticleCardProps) {
+  const Anchor = href ? "a" : Link;
   return (
-    <Link
-      href={`/blog/${slug}`}
+    <Anchor
+      href={href ?? `/blog/${slug}`}
       className="group block border border-foreground/20 hover:border-foreground bg-card hover:bg-secondary transition-colors"
     >
       <div className="flex items-center gap-3 p-3 md:p-4">
@@ -26,10 +29,10 @@ export default function ArticleCard({
         </div>
 
         {/* Content */}
-        <div className="flex-1 flex items-center gap-2 md:gap-4 overflow-hidden">
+        <div className="flex-1 flex items-center gap-2 md:gap-4 min-w-0">
           <span className="text-primary font-code text-sm shrink-0">{number}</span>
           <span className="text-muted-foreground hidden md:inline font-code">//</span>
-          <h3 className="text-foreground font-code text-sm md:text-base truncate group-hover:text-primary transition-colors">
+          <h3 className="text-foreground font-code text-sm md:text-base break-words group-hover:text-primary transition-colors">
             {title}
           </h3>
         </div>
@@ -39,6 +42,6 @@ export default function ArticleCard({
           →
         </span>
       </div>
-    </Link>
+    </Anchor>
   );
 }

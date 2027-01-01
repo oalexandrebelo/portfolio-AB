@@ -109,7 +109,7 @@ export default async function ArticlePage({ params }: PageProps) {
       <footer className="mt-12 pt-6 border-t border-border/50">
         <p className="text-muted-foreground font-code text-sm">
           Escrito por{" "}
-          <Link href="/" className="text-foreground font-medium hover:text-primary transition-colors">Alexandre Belo</Link>{" "}
+          <a href="/" className="text-foreground font-medium hover:text-primary transition-colors">Alexandre Belo</a>{" "}
           &middot; Design Engineer
         </p>
         <Link
