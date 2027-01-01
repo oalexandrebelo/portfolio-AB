@@ -38,7 +38,14 @@
       else {
         anim=0;
         const dest=id==='processo'?$('#how-title'):el.querySelector('h1,h2,h3');
-        if(dest){dest.tabIndex=-1;requestAnimationFrame(()=>dest.focus({preventScroll:true}))}
+        if(dest){
+          dest.tabIndex=-1;
+          const origin=document.activeElement;
+          const focus=()=>{
+            if(!anim&&document.activeElement===origin&&Math.abs(scrollY-top)<2)dest.focus({preventScroll:true});
+          };
+          requestAnimationFrame(()=>dest.closest('[inert]')?requestAnimationFrame(focus):focus());
+        }
       }
     };move(time);
   }

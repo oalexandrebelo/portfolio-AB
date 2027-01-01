@@ -12,9 +12,18 @@
     if(paused())return;
     history.pushState(null,'','#inicio');
     window.scrollTo({top:0,behavior:'instant'});
-    const start=$('#hero-title');
-    start.tabIndex=-1;start.focus({preventScroll:true});
-    requestAnimationFrame(()=>{if(scrollY===0)document.dispatchEvent(new CustomEvent('ab:rever'))});
+    const origin=document.activeElement;
+    requestAnimationFrame(()=>{
+      if(scrollY!==0||paused())return;
+      document.dispatchEvent(new CustomEvent('ab:rever'));
+      // A cena libera o título para o teclado após atualizar a posição de rolagem.
+      requestAnimationFrame(()=>{
+        if(scrollY!==0||document.activeElement!==origin)return;
+        const start=$('#hero-title');
+        start.tabIndex=-1;
+        start.focus({preventScroll:true});
+      });
+    });
   });
   const serviceLinks=[null,0,1,1,2,2,null,null,null,null];
   const options=all('.offerlead button');
