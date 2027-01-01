@@ -7,6 +7,16 @@ import { connect, track } from './contadores.mjs';
 const ids=new Set(catalog.map(p=>p.id));
 let db;
 const store=()=>db??=connect(supabaseAdmin.storage);
+// A sondagem não cria buckets, não escreve dados e nunca devolve detalhes da infraestrutura.
+export async function availability() {
+  let enabled=false;
+  try { enabled=await store().available(); } catch { /* O Analytics continua independente. */ }
+  return Response.json({enabled},{headers:{
+    'Cache-Control':'public, max-age=60',
+    'Vercel-CDN-Cache-Control':'public, s-maxage=300, stale-while-revalidate=60',
+    'X-Robots-Tag':'noindex','X-Content-Type-Options':'nosniff'
+  }});
+}
 export const collect=request=>track(request,ids,store);
 export async function report(request,html) {
   const headers={'Cache-Control':'private, no-store','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff',

@@ -7,11 +7,21 @@
   const insights=document.createElement("script");
   insights.src="/_vercel/insights/script.js";insights.defer=true;
   document.head.append(insights);
-  const send = (event,key)=>{
-    if (!key) return;
+  let enabled;
+  let failed=false;
+  function send(event,key) {
+    if (!key || failed) return;
+    // Guarda eventos só em memória até saber se o serviço privado está ativo.
+    enabled ??= fetch('/api/metricas/estado',{mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer'})
+      .then(r=>r.ok ? r.json() : null).then(d=>d?.enabled===true).catch(()=>false);
+    enabled.then(ok=>{
+      if(ok && !failed) post(event,key);
+    });
+  }
+  function post(event,key) {
     fetch('/api/metricas',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({event,key}),keepalive:true,cache:'no-store',mode:'same-origin',
-      referrerPolicy:'origin',credentials:'same-origin'}).catch(()=>{});
+      referrerPolicy:'origin',credentials:'omit'}).then(r=>{if(r.status>=500) failed=true}).catch(()=>{failed=true});
   };
   function source(){
     if (!document.referrer) return 'direto';

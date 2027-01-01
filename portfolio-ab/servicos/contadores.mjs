@@ -9,12 +9,17 @@ const size = 500;
 
 export function connect(storage) {
   let pending;
+  const missingBucket = error => !!error && (String(error.statusCode ?? error.status) === '404'
+    || /bucket not found/i.test(error.message));
+  async function available() {
+    if (pending) return !!(await pending);
+    const {data,error}=await storage.getBucket(bucket);
+    return error ? missingBucket(error) : data?.public === false;
+  }
   async function provision() {
     const current = await storage.getBucket(bucket);
     if (current.error) {
-      const missing = String(current.error.statusCode ?? current.error.status) === '404'
-        || /bucket not found/i.test(current.error.message);
-      if (!missing) throw current.error;
+      if (!missingBucket(current.error)) throw current.error;
       const created = await storage.createBucket(bucket, { public:false, fileSizeLimit:128, allowedMimeTypes:['application/json'] });
       if (created.error && !/exist|duplicate/i.test(created.error.message)) throw created.error;
     }
@@ -57,7 +62,7 @@ export function connect(storage) {
     for(let i=0;i<days.length;i+=4)rows.push(...(await Promise.all(days.slice(i,i+4).map(day=>readDay(db,day)))).flat());
     return {startDay,endDay,rows};
   }
-  return {increment,report};
+  return {increment,report,available};
 }
 
 export async function track(request,keys,getStore) {
