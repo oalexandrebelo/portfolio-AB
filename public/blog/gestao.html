@@ -10,10 +10,54 @@
   <link rel="icon" href="/favicon.ico?ab=2" sizes="16x16 24x24 32x32 48x48 64x64">
   <link rel="icon" href="/favicon.svg?ab=2" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?ab=2">
-  <link rel="stylesheet" href="/blog/gestao.css">
-  <script type="module" src="/blog/gestao.js"></script>
+  <link rel="stylesheet" href="/blog/gestao.css?v=4">
+  <script type="module" src="/blog/gestao.js?v=4"></script>
 </head>
 <body>
+  <section id="gate" aria-labelledby="gateTitle">
+    <div class="cover">
+      <a href="/blog" class="journal-name"><img src="/media/negativo.svg" alt="" width="48" height="28">Caderno AB</a>
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="0 0 400 400">
+          <circle cx="200" cy="200" r="195" stroke-dasharray="1 7"/>
+          <circle cx="200" cy="200" r="166" stroke-dasharray="1 5"/>
+          <circle cx="200" cy="200" r="139" stroke-dasharray="2 4"/>
+          <path d="M200 5v10m185 185h10M200 385v10M5 200h10"/>
+        </svg>
+        <img src="/media/negativo.svg" width="185" height="104" alt="">
+      </div>
+      <span class="micro">Alexandre Belo</span>
+    </div>
+    <div class="login-pane">
+      <div class="login-content">
+        <p class="micro" id="access-label">Acesso editorial</p>
+        <h1 id="gateTitle">Caderno <em>AB.</em></h1>
+        <p id="loginHint" role="status">Verificando seu acesso…</p>
+        <div id="waiting" hidden>
+          <a href="/blog" class="button blue">Ler os artigos <span aria-hidden="true">→</span></a>
+          <a href="/#projetos" class="portfolio-link">Ver projetos de Alexandre Belo ↗</a>
+        </div>
+        <noscript>Ative o JavaScript para entrar no editor.</noscript>
+        <form id="login" hidden method="post">
+          <label>E-mail
+            <input id="email" type="email" name="email" required autocomplete="username" autocapitalize="none" placeholder="Seu e-mail de acesso" maxlength="254">
+          </label>
+          <label id="passField" hidden>Senha
+            <input id="password" name="password" type="password" autocomplete="current-password" required disabled maxlength="1024">
+          </label>
+          <label id="codeField" hidden>Código do e-mail
+            <input id="code" name="code" inputmode="numeric" type="text" pattern="[0-9]{6,10}" autocomplete="one-time-code" required disabled maxlength="10">
+          </label>
+          <button type="submit" id="signIn" class="button blue">Entrar</button>
+          <button type="button" id="alternate" hidden></button>
+        </form>
+        <p id="loginAlert" role="alert" hidden></p>
+        <button type="button" class="button dark" id="retry" hidden>Tentar novamente</button>
+        <a id="backToBlog" class="return-link" href="/blog">← Voltar ao blog</a>
+      </div>
+    </div>
+  </section>
+  <div id="desk" hidden>
   <aside id="library" aria-label="Biblioteca">
     <div class="lockup">
       <a href="/blog" title="Voltar ao blog"><img src="/media/marca.svg" width="47" height="28" alt="">Caderno AB</a>
@@ -21,16 +65,21 @@
     </div>
     <button id="create" type="button" class="button dark">Novo artigo <span aria-hidden="true">＋</span></button>
     <div class="inventory">
-      <h2 class="micro">Rascunhos locais <span id="countDraft"></span></h2>
+      <h2 class="micro">Rascunhos <span id="countDraft"></span></h2>
       <div id="drafts"></div>
       <div class="row">
         <h2 class="micro">Publicados <span id="countLive"></span></h2>
-        <button id="refresh" class="icon" type="button" title="Atualizar lista" aria-label="Atualizar artigos publicados">↻</button>
+        <button id="refresh" class="icon" type="button" title="Atualizar lista" aria-label="Atualizar biblioteca">↻</button>
       </div>
       <div id="published" aria-busy="true">Carregando…</div>
+      <section id="legacy" hidden>
+        <h2 class="micro">Neste navegador</h2>
+        <p>Escolha um rascunho antigo para importar como cópia.</p>
+        <div id="legacyEntries"></div>
+      </section>
     </div>
     <footer>
-      <p>Os rascunhos ficam só neste navegador. Para continuar em outro dispositivo, baixe o JSON e importe a cópia. Para publicar, confirme a alteração no GitHub.</p>
+      <div id="userRow" class="row"><span id="identity"></span><button type="button" id="logout">Sair</button></div>
       <input type="file" id="inputFile" hidden accept=".json,application/json">
       <div class="row">
         <button type="button" id="import">Importar JSON</button>
@@ -49,23 +98,28 @@
         <button type="button" id="read" aria-pressed="false">Prévia</button>
       </nav>
       <span id="sync" role="status">Novo artigo</span>
-      <button id="save" type="button" class="icon" aria-label="Salvar rascunho no navegador" title="Salvar rascunho · Ctrl ou ⌘ + S">
+      <button id="save" type="button" class="icon" aria-label="Salvar rascunho" title="Salvar rascunho · Ctrl ou ⌘ + S">
         <svg width="19" height="19" viewBox="0 0 20 20" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.4"><path d="M2 2h12l4 4v12H2zM6 2v5h7V2M6 18v-7h8v7"/></svg>
       </button>
-      <button type="button" id="prepare" class="button blue" aria-haspopup="dialog" aria-label="Preparar envio ao GitHub">Preparar<span>&nbsp;envio</span></button>
+      <button type="button" id="prepare" class="button blue" aria-haspopup="dialog" aria-label="Publicar artigo">Publicar</button>
     </header>
     <div class="page">
-      <noscript>Ative o JavaScript para usar o editor neste navegador.</noscript>
+
       <div class="row heading">
-        <p class="micro" id="kind">Novo artigo</p>
+        <div><p class="micro" id="kind">Novo artigo</p><span id="syncMobile" role="status"></span></div>
         <div class="tools">
           <button type="button" id="duplicate">Duplicar</button>
           <button type="button" id="download">Baixar JSON</button>
+          <button type="button" id="unpublish" hidden>Retirar do ar</button>
           <button type="button" id="discard" hidden>Descartar</button>
         </div>
       </div>
       <p id="articleRoute" hidden><span id="routeStatus"></span> <a id="routePath" target="_blank" rel="noopener noreferrer"></a></p>
       <div id="warning" role="alert" hidden></div>
+      <div id="conflictTools" hidden>
+        <button type="button" id="keepCopy">Salvar como cópia</button>
+        <button type="button" id="restore">Recarregar versão salva</button>
+      </div>
       <section id="editor" aria-label="Editar artigo">
         <h1 class="sr">Editor do blog</h1>
         <textarea rows="1" id="title" aria-label="Título do artigo" placeholder="Título do artigo" maxlength="150"></textarea>
@@ -79,6 +133,15 @@
             <label>Data do artigo<input type="date" id="published_at" required></label>
             <label>Temas separados por vírgula<input type="text" id="tags" placeholder="Design, IA" maxlength="500"></label>
           </div>
+        </details>
+        <details id="searchPreview">
+          <summary class="micro">Prévia na busca</summary>
+          <div class="search-result">
+            <span id="snippetPath"></span>
+            <strong id="snippetTitle"></strong>
+            <p id="snippetDescription"></p>
+          </div>
+          <p class="note" id="snippetHint"></p>
         </details>
         <div class="format">
           <div role="group" aria-label="Formatar seleção" id="formats">
@@ -107,36 +170,18 @@
       </article>
     </div>
   </main>
-  <dialog id="publishDialog" aria-labelledby="publishTitle">
+  </div>
+  <dialog id="confirmDialog" aria-labelledby="confirmTitle" aria-describedby="confirmBody">
     <div class="row">
-      <p class="micro">Caderno AB · GitHub</p>
+      <p class="micro">Caderno AB</p>
       <button class="icon" data-close type="button" aria-label="Fechar">×</button>
     </div>
-    <h2 id="publishTitle">Preparar envio</h2>
-    <p class="filename" id="filePath"></p>
-    <ol class="instructions">
-      <li>Copie o arquivo completo.</li>
-      <li>Abra o GitHub com acesso ao repositório. <span id="howToPaste"></span></li>
-      <li>Confira o texto e confirme em <strong>Commit changes</strong>. Se abrir uma proposta de alteração, conclua a revisão no GitHub. A Vercel atualiza o blog após publicar a versão da <strong>main</strong>.</li>
-    </ol>
-    <p class="note">Nada foi enviado ainda. A data registra quando você escreveu o artigo. Ela não agenda a publicação.</p>
-    <details id="manual">
-      <summary>Ver e copiar o JSON manualmente</summary>
-      <textarea aria-label="Arquivo completo para copiar" id="json" readonly spellcheck="false" rows="6"></textarea>
-    </details>
-    <p id="copyState" role="status"></p>
+    <h2 id="confirmTitle"></h2>
+    <p id="confirmBody"></p>
+    <p id="confirmPath" class="filename"></p>
     <div class="actions">
-      <button type="button" class="button dark" id="copy">1. Copiar</button>
-      <a class="button blue" id="go" target="_blank" rel="noopener noreferrer">2. Abrir GitHub ↗</a>
-    </div>
-  </dialog>
-  <dialog id="deleteDialog" aria-labelledby="discardTitle">
-    <p class="micro">Rascunho local</p>
-    <h2 id="discardTitle">Descartar alterações?</h2>
-    <p id="discardBody"></p>
-    <div class="actions">
-      <button type="button" class="button dark" data-close>Manter</button>
-      <button type="button" class="button danger" id="deleteDraft">Descartar rascunho</button>
+      <button type="button" class="button dark" data-close>Cancelar</button>
+      <button type="button" class="button blue" id="confirmAction"></button>
     </div>
   </dialog>
 </body>

@@ -54,21 +54,6 @@ export function documentText({slug,title,description,published_at,tags,content})
   return JSON.stringify({slug,title,description,published_at,tags,content},null,2)+'\n';
 }
 
-export function publication(article, editing = false) {
-  const error=issue(article);
-  if (error) throw new Error(error[1]);
-  const repo='https://github.com/oalexandrebelo/portfolio-AB/';
-  const path='conteudo/blog/'+article.slug+'.json';
-  const body=documentText(article);
-  const url=new URL(repo+(editing?'edit/main/'+path:'new/main'));
-  if (!editing) url.searchParams.set('filename',path);
-  const simple=url.href;
-  // O editor de arquivos existentes do GitHub requer colar o conteúdo.
-  if (!editing && body.length<1800) url.searchParams.set('value',body);
-  const prefill=url.href.length<=1800 && url.searchParams.has('value');
-  return {path,body,href:prefill?url.href:simple,prefill};
-}
-
 function safeUrl(raw,image) {
   if (!raw || raw.length>2048 || /[\s\\\u0000-\u001F\u007F]/.test(raw)) return false;
   if (raw[0]==='/') return raw[1]!=='/';

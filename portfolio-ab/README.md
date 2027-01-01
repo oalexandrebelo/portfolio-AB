@@ -20,12 +20,11 @@ O Worker original e a migração D1 foram preservados para testes e reprodução
 
 ## Gestão do Caderno AB
 
-1. Acesse `/blog/gestao.html` no domínio em que deseja escrever. Use **Novo artigo** ou escolha um publicado na biblioteca. Os rascunhos ficam no navegador, separados por domínio. Exporte o JSON para mudar de dispositivo ou passar da prévia para produção.
-2. Confira o título, o endereço, a descrição, a data e a leitura na prévia. A data serve para ordenar os textos. O site publica assim que o conteúdo chega à versão em produção.
-3. Escolha **Publicar**. Siga as instruções do editor para copiar o conteúdo e abrir o GitHub. Confira o arquivo em `conteudo/blog/<slug>.json` antes de confirmar a alteração com uma conta autorizada. Para revisar primeiro, escolha outra branch no GitHub e abra uma solicitação de integração. Evite colocar informações privadas nos arquivos publicados.
-4. Quando a alteração chegar à `main` e o deploy terminar, confira `/blog`, a leitura e a página inicial. Para desfazer, reverta o commit do artigo.
+O [guia de ativação](../supabase/README.md) explica como ligar o projeto exclusivo quando houver vaga no plano gratuito. Até a ativação, esta versão do painel fica em espera. O blog continua lendo o acervo inicial de `conteudo/blog/`.
 
-O editor funciona sem credenciais do banco. A Vercel executa `node portfolio-ab/preparar.mjs` na preparação do site. Esse comando valida os artigos, gera os índices do blog, inclui as três leituras mais recentes na página inicial e atualiza o material para mecanismos de busca. Edite os arquivos de origem em `conteudo/blog/`. Os dois textos originais mantêm as rotas `/decisoes.html` e `/caderno.html`. Uma edição conserva o endereço e usa o modelo editorial comum. Novos textos ficam em `/blog/<slug>.html`.
+Após ativar, entre em `/blog/gestao.html` com a conta editorial verificada. Abra um artigo ou crie um texto, revise a prévia e use **Publicar**. A revisão de uma publicação só substitui a edição pública após nova confirmação no painel. **Retirar do ar** devolve o texto à biblioteca privada. Antes de trocar de computador, importe os rascunhos locais da versão antiga ou exporte uma cópia em JSON.
+
+O Caderno usa as próprias variáveis de servidor. Nenhuma chave de administração das métricas ou do blog anterior concede acesso ao novo painel. As rotas `/decisoes.html` e `/caderno.html` foram preservadas. Novos artigos usam `/blog/<slug>.html`.
 
 ## Marca e atividade
 

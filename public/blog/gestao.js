@@ -1,10 +1,9 @@
-import {articlePath, brazilDate, documentText, issue, publication, readTags, renderMarkdown, slugify, validSlug} from './gestao-core.mjs';
+import {articlePath, brazilDate, documentText, issue, readTags, renderMarkdown, slugify, validSlug} from './gestao-core.mjs';
 
 const $ = id => document.getElementById(id);
 const keys = ['title','description','slug','published_at','tags','content'];
 const prefix='ab.editor.v1:';
 const byTime = (a,b)=>b.savedAt-a.savedAt;
-const makeId = ()=>crypto.randomUUID();
 const same = (a,b)=>a && b && documentText(a)===documentText(b);
 const date = value => value ? value.split('-').reverse().join('/') : '';
 const blank = ()=>({slug:'',title:'',description:'',tags:[],published_at:brazilDate(),content:''});
@@ -16,14 +15,23 @@ const readArticle = ()=>({
 const canRead = d=>d && typeof d.id==='string' && d.article && keys.every(k=>k==='tags'
   ? Array.isArray(d.article.tags)&&d.article.tags.every(t=>typeof t==='string')
   : typeof d.article[k]==='string') && Number.isFinite(d.savedAt);
-let catalog=[],draft={},posted=false,slugLocked=false,modified=false,preview=false;
-let saveTimer, listTimer, openEpoch=0, listEpoch=0;
-const query = new URLSearchParams(location.search);
-const mobile = matchMedia('(max-width:860px)');
+const mobile=matchMedia('(max-width:860px)');
+const query=new URLSearchParams(location.search);
+const endpoint='/api/caderno/';
+let user='', signedIn=false, busy=false, loginMode='login', configured=false, otpEnabled=false;
+let rows=[], current=null, preview=false, slugLocked=false;
+let modified=false, saving=null, saveTimer=0, stale=false;
+let confirmation=null;
 
-function notice(message='') {
+function status(message) {
+  $('sync').textContent=message;
+  $('syncMobile').textContent=message;
+}
+function notice(message='',success=false) {
+  $('warning').classList.toggle('success',success);
   $('warning').hidden=!message;
   $('warning').textContent=message;
+  $('conflictTools').hidden=!stale;
 }
 function problem(message,key) {
   notice(message);
@@ -34,6 +42,171 @@ function problem(message,key) {
   }
   $('warning').scrollIntoView({block:'center'});
 }
+
+async function api(resource, body) {
+  let response;
+  try {
+    response=await fetch(endpoint+resource,{
+      credentials:'same-origin', cache:'no-store', redirect:'error',
+      method:body?'POST':'GET', signal:AbortSignal.timeout(25000),
+      headers:body?{'Content-Type':'application/json'}:{},
+      body:body?JSON.stringify(body):undefined
+    });
+  } catch {
+    throw new Error('Não consegui acessar o servidor. Verifique a conexão e tente de novo.');
+  }
+  const data=await response.json().catch(()=>null);
+  if(!response.ok||!data) {
+    const error=new Error(typeof data?.error==='string'?data.error:'Não foi possível concluir a operação.');
+    error.status=response.status;
+    if(resource==='editor'&&[401,403].includes(response.status)) {
+      lock('A sessão terminou ou você está sem acesso. Entre novamente.');
+    }
+    throw error;
+  }
+  return data;
+}
+
+function loginMessage(message='') {
+  $('loginAlert').textContent=message;
+  $('loginAlert').hidden=!message;
+}
+function mode(next) {
+  if(!otpEnabled)next='login';
+  loginMode=next;
+  const verify=next==='verify';
+  $('email').readOnly=verify;
+  $('passField').hidden=$('password').disabled=next!=='login';
+  $('codeField').hidden=$('code').disabled=!verify;
+  $('password').value=$('code').value='';
+  $('signIn').textContent=verify?'Confirmar código':next==='otp'?'Enviar código':'Entrar';
+  $('loginHint').textContent=verify
+    ?'Digite o código recebido. Se o e-mail trouxe apenas um link, volte e use sua senha.'
+    :next==='otp'?'Use o e-mail autorizado para receber um código de acesso.'
+    :'Entre para escrever, revisar e publicar no blog de Alexandre Belo.';
+  $('alternate').hidden=!configured||!otpEnabled;
+  $('alternate').textContent=verify?'Voltar':next==='otp'?'Usar senha':'Receber um código por e-mail';
+  loginMessage();
+}
+function lock(message='') {
+  signedIn=false;
+  clearTimeout(saveTimer);
+  if($('confirmDialog').open) $('confirmDialog').close();
+  showLibrary(false);
+  $('desk').hidden=true;
+  $('gate').hidden=false;
+  $('retry').hidden=configured;
+  $('login').hidden=!configured;
+  mode('login');
+  loginMessage(message);
+}
+async function getRows() {
+  const {items}=await api('editor');
+  if(!Array.isArray(items)) throw Error('Não consegui abrir a biblioteca.');
+  return items;
+}
+async function enter(session) {
+  if(!configured||session.authenticated!==true||session.configured===false)
+    throw Error('Não foi possível confirmar a sessão editorial.');
+  const account=session.email||'Conta editorial';
+  const recover=modified&&user===account&&!!session.email;
+  const fresh=await getRows();
+  rows=fresh;
+  user=account;
+  signedIn=true;
+  $('identity').textContent=account;
+  $('published').setAttribute('aria-busy','false');
+  $('gate').hidden=true;
+  $('desk').hidden=false;
+  if(recover) {
+    const online=rows.find(row=>row.id===current?.id);
+    if(current&&online?.revision!==current.revision) {
+      stale=true;
+      problem('O texto mudou durante sua ausência. Salve uma cópia para comparar as duas versões.');
+    } else if(!stale) {
+      status('Edição recuperada');
+      schedule();
+    }
+    drawLibrary();
+  } else {
+    const slug=query.get('artigo');
+    select(slug?rows.find(row=>row.live_slug===slug||row.article.slug===slug):null);
+  }
+  layout();
+}
+async function start() {
+  configured=otpEnabled=signedIn=false;
+  $('gate').hidden=false;
+  $('desk').hidden=true;
+  $('waiting').hidden=true;
+  $('backToBlog').hidden=false;
+  $('alternate').hidden=true;
+  $('access-label').textContent='Acesso editorial';
+  $('retry').hidden=true;
+  $('login').hidden=true;
+  $('loginHint').textContent='Verificando seu acesso…';
+  loginMessage();
+  try {
+    const session=await api('session');
+    configured=session.configured===true;
+    otpEnabled=configured&&session.otp===true;
+    if(!configured) {
+      $('access-label').textContent='Painel editorial em preparação';
+      $('loginHint').textContent='A edição de textos ainda não está disponível. Você pode ler os artigos sobre inteligência artificial, automação e design de produto no blog.';
+      $('waiting').hidden=false;
+      $('backToBlog').hidden=true;
+      return;
+    }
+    if(session.authenticated===true) return await enter(session);
+    lock();
+    if(otpEnabled&&session.login==='otp') mode('otp');
+  } catch(error) {
+    if(!configured||![401,403].includes(error.status)) {
+      $('loginHint').textContent='Não foi possível abrir o painel.';
+      $('retry').hidden=false;
+      loginMessage(error.message);
+    } else {
+      lock(error.message);
+    }
+  }
+}
+$('retry').onclick=start;
+$('alternate').onclick=()=>{
+  if(!configured||!otpEnabled)return;
+  mode(loginMode==='login'?'otp':'login');
+  ($('email').value&&loginMode==='login'?$('password'):$('email')).focus();
+};
+$('login').onsubmit=async event=>{
+  event.preventDefault();
+  if($('signIn').disabled||!configured||signedIn||(!otpEnabled&&loginMode!=='login'))return;
+  const email=$('email').value.trim();
+  const action=loginMode;
+  const body={action,email};
+  if(action==='login') body.password=$('password').value;
+  if(action==='verify') body.token=$('code').value.trim();
+  $('signIn').disabled=$('alternate').disabled=true;
+  $('email').disabled=true;
+  $('signIn').setAttribute('aria-busy','true');
+  $('retry').hidden=true;
+  loginMessage();
+  try {
+    const session=await api('session',body);
+    if(otpEnabled&&session.sent) {
+      mode('verify');
+      $('code').focus();
+    }else if(session.authenticated) {
+      await enter(session.email?session:{...session,email});
+    }else throw Error('Não consegui confirmar seu acesso.');
+  } catch(error) {
+    loginMessage(error.message);
+    if(!signedIn&&error.status!==401&&error.status!==403)$('retry').hidden=false;
+  } finally {
+    $('password').value=$('code').value='';
+    $('signIn').disabled=$('alternate').disabled=$('email').disabled=false;
+    $('signIn').removeAttribute('aria-busy');
+  }
+};
+
 function listLocal() {
   const items=[];
   try {
@@ -45,39 +218,8 @@ function listLocal() {
         if (canRead(d) && key===prefix+d.id) items.push(d);
       } catch { /* Um rascunho ilegível não deve esconder os demais. */ }
     }
-  } catch { notice('Armazenamento local indisponível. Use Baixar JSON para guardar uma cópia.'); }
+  } catch { notice('Não consegui consultar os rascunhos antigos deste navegador.'); }
   return items.sort(byTime);
-}
-function storageIssue() {
-  $('sync').textContent='Falha ao salvar';
-  notice('Não consegui salvar neste navegador. Baixe o JSON para preservar o texto antes de trocar de artigo.');
-}
-function save(force=false) {
-  clearTimeout(saveTimer);
-  if (!modified && !force) return true;
-  const article=readArticle();
-  if (!modified && !draft.savedAt && same(article,draft.base)) {
-    $('sync').textContent='Sem alterações';
-    return true;
-  }
-  try {
-    if (draft.savedAt) {
-      const concurrent=JSON.parse(localStorage.getItem(prefix+draft.id));
-      if (!concurrent || concurrent.rev!==draft.rev) {
-        draft.id=makeId();
-        notice('O rascunho mudou em outra aba. Mantive sua versão em uma cópia separada.');
-      }
-    }
-    const next={...draft,article,rev:makeId(),savedAt:Date.now()};
-    localStorage.setItem(prefix+next.id,JSON.stringify(next));
-    draft=next;
-    modified=false;
-    $('sync').textContent='Salvo neste navegador';
-    $('kind').textContent='Rascunho local';
-    $('discard').hidden=false;
-    drawLibrary();
-    return true;
-  } catch { storageIssue(); return false; }
 }
 function resize(target) {
   if (CSS.supports('field-sizing','content')) return;
@@ -98,15 +240,22 @@ function count() {
   return result;
 }
 function showRoute() {
-  const slug=$('slug').value.trim();
-  const path=articlePath(slug);
-  const live=path && catalog.some(item=>item.slug===slug);
+  const article=readArticle();
+  const path=articlePath(article.slug);
+  const live=path&&rows.find(item=>item.published&&item.live_slug===article.slug);
   const link=$('routePath');
   $('articleRoute').hidden=!path;
-  $('routeStatus').textContent=live?(posted?'Versão publicada':'Endereço já em uso'):'Após a publicação';
+  $('routeStatus').textContent=live?(current?.id===live.id?'Versão publicada':'Endereço já em uso'):'Após a publicação';
   link.textContent=path;
-  if (live) link.setAttribute('href',path);
+  if(live)link.setAttribute('href',path);
   else link.removeAttribute('href');
+  $('snippetPath').textContent='alexandrebelo.com.br'+(path||'/blog');
+  $('snippetTitle').textContent=(article.title||'Título do artigo')+' | Caderno AB';
+  $('snippetDescription').textContent=article.description||'Escreva um resumo com a resposta principal.';
+  let hint='A busca pode exibir um trecho diferente.';
+  if(!article.description)hint='Responda à pergunta do leitor já na primeira frase.';
+  else if(article.description.length>160)hint='Priorize a resposta nas primeiras linhas. O resumo pode aparecer cortado.';
+  $('snippetHint').textContent=article.description.length+' caracteres no resumo. '+hint;
 }
 function setPreview(show) {
   const changed=preview!==show;
@@ -136,38 +285,7 @@ function showLibrary(open) {
   $('workspace').inert=open;
   $('backdrop').hidden=!open;
   if(open) $('closeLib').focus();
-  else if (mobile.matches) $('openLib').focus({preventScroll:true});
-}
-function openArticle(article=blank(),base=null,local=null) {
-  if(!save()) return false;
-  openEpoch++;
-  clearTimeout(saveTimer);
-  draft=local||{id:makeId(),base,article,savedAt:0};
-  modified=false;
-  posted=!!draft.base;
-  slugLocked=posted || article.slug!==slugify(article.title);
-  notice();
-  for (const k of keys) $(k).value=k==='tags'?article.tags.join(', '):article[k];
-  $('slug').readOnly=posted;
-  $('slug').title=posted?'Para usar outro endereço, duplique o artigo.':'';
-  $('kind').textContent=local?'Rascunho local':posted?'Publicado':'Novo artigo';
-  $('sync').textContent=local?'Salvo neste navegador':posted?'Sem alterações':'Salvamento local automático';
-  $('discard').hidden=!local;
-  $('prepare').disabled=false;
-  $('meta').open=!article.content;
-  setPreview(false);
-  count();
-  drawLibrary();
-  showLibrary(false);
-  window.scrollTo(0,0);
-  return true;
-}
-function edit() {
-  modified=true;
-  clearTimeout(saveTimer);
-  $('sync').textContent='Salvando…';
-  $('kind').textContent='Em edição';
-  saveTimer=setTimeout(()=>save(),440);
+  else if (mobile.matches&&signedIn&&$('closeLib').closest('aside').contains(document.activeElement)) $('openLib').focus({preventScroll:true});
 }
 function entry(article,caption,active,click) {
   const button=document.createElement('button');
@@ -181,58 +299,290 @@ function entry(article,caption,active,click) {
   button.addEventListener('click',click);
   return button;
 }
+function describe() {
+  $('kind').textContent=modified?'Em edição':!current?'Novo artigo'
+    :current.published?(current.dirty?'Publicado · revisão salva':'Publicado'):'Rascunho';
+  $('slug').readOnly=!!current?.live_slug;
+  $('slug').title=current?.live_slug?'Duplique o artigo para usar outro endereço.':'';
+  $('unpublish').hidden=!current?.published;
+  $('discard').hidden=!current||current.published&&!current.dirty&&!modified;
+  $('prepare').textContent=current?.published?'Atualizar':'Publicar';
+  $('prepare').setAttribute('aria-label',current?.published?'Publicar atualização':'Publicar artigo');
+  $('prepare').disabled=stale;
+}
+function select(item=null, article=item?.article||blank()) {
+  clearTimeout(saveTimer);
+  current=item;
+  modified=false;
+  stale=false;
+  slugLocked=!!item?.live_slug||article.slug!==slugify(article.title);
+  for(const key of keys)$(key).value=key==='tags'?article.tags.join(', '):article[key];
+  notice();
+  describe();
+  status(item?'Salvo na nuvem':'Salvamento automático');
+  $('meta').open=!article.content;
+  setPreview(false);
+  count();
+  drawLibrary();
+  showLibrary(false);
+  window.scrollTo(0,0);
+}
+
 function drawLibrary() {
   showRoute();
-  const items=listLocal();
-  $('countDraft').textContent='('+items.length+')';
+  const drafts=rows.filter(row=>!row.published||row.dirty);
+  const live=rows.filter(row=>row.published);
+  const open=id=>transition(()=>{
+    const item=rows.find(row=>row.id===id);
+    if(item) select(item);
+  });
+  $('countDraft').textContent='('+drafts.length+')';
   $('drafts').replaceChildren();
-  if(!items.length) $('drafts').textContent='Os textos em edição ficam aqui.';
-  for(const d of items) {
-    const label=new Date(d.savedAt).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
-    $('drafts').append(entry(d.article,label,d.id===draft.id,()=>{
-      if (d.id===draft.id && modified) { save(); showLibrary(false); return; }
-      const fresh=listLocal().find(v=>v.id===d.id);
-      if(fresh) openArticle(fresh.article,fresh.base,fresh);
-      else drawLibrary();
-    }));
+  if(!drafts.length)$('drafts').textContent='Os textos em edição ficam aqui.';
+  for(const item of drafts){
+    const when=new Date(item.updated_at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
+    $('drafts').append(entry(item.article,(item.published?'Revisão · ':'')+when,current?.id===item.id,()=>open(item.id)));
   }
-  $('countLive').textContent='('+catalog.length+')';
+  $('countLive').textContent='('+live.length+')';
   $('published').replaceChildren();
-  if (!catalog.length) $('published').textContent=$('published').getAttribute('aria-busy')==='true'?'Carregando…':'Nenhum artigo disponível. Use ↻ para atualizar.';
-  for(const post of catalog) {
-    $('published').append(entry(post,date(post.published_at),!draft.savedAt&&draft.base?.slug===post.slug,()=>openArticle(post,post)));
+  if(!live.length)$('published').textContent='Nenhuma publicação.';
+  for(const item of live){
+    const label=item.dirty?'Com revisão em rascunho':date(item.article.published_at);
+    $('published').append(entry(item.article,label,current?.id===item.id&&!item.dirty,()=>open(item.id)));
+  }
+  const old=listLocal();
+  $('legacy').hidden=!old.length;
+  $('legacyEntries').replaceChildren();
+  for(const d of old) {
+    $('legacyEntries').append(entry(d.article,'Importar cópia ↗',false,()=>confirmImport(d.article)));
   }
 }
-async function fetchList() {
-  const response=await fetch('/blog/artigos.json',{cache:'no-store',signal:AbortSignal.timeout(9000)});
-  if(!response.ok) throw Error('Falha ao carregar a lista de artigos.');
-  const data=await response.json();
-  if (!Array.isArray(data)||data.some(a=>issue(a))) throw Error('A lista de artigos está incompleta.');
-  return data;
+
+function replaceRow(item) {
+  rows=rows.filter(row=>row.id!==(item?.id||current?.id));
+  if(item)rows.unshift(item);
+  current=item;
 }
-async function refresh(initial=false) {
-  const seq=++listEpoch;
-  const current=openEpoch;
-  $('published').setAttribute('aria-busy','true');
-  $('refresh').disabled=true;
+async function mutate(action,article) {
+  const body={action};
+  if(current) {
+    body.id=current.id;
+    body.revision=current.revision;
+  }
+  if(article)body.article=article;
+  const {item}=await api('editor',body);
+  if(!item&&!(item===null&&action==='discard'))throw Error('Não consegui confirmar a alteração. Atualize a biblioteca.');
+  if(item&&(!item.id||!item.article||!Number.isInteger(item.revision)))throw Error('Resposta incompleta. Atualize a biblioteca.');
+  return item;
+}
+
+function handleError(error) {
+  if(!signedIn)return;
+  showLibrary(false);
+  if(error.status===409&&current)stale=true;
+  if(stale) {
+    status('Revisão pendente');
+    modified=true;
+    describe();
+    problem(error.message+' Salve uma cópia para preservar seu texto ou recarregue a versão mais recente.');
+  }else{
+    if(modified)status('Não salvo');
+    problem(error.message+(modified?' O texto continua aberto. Tente salvar novamente ou baixe o JSON.':''));
+  }
+}
+function schedule(){
+  clearTimeout(saveTimer);
+  if(!stale&&signedIn&&!busy)saveTimer=setTimeout(save,950);
+}
+function edit(){
+  modified=true;
+  describe();
+  if(stale)return;
+  status('Em edição');
+  schedule();
+}
+// Um único pedido por vez. Se o autor continuar digitando, a resposta
+// atualiza a revisão, sem escrever nos campos que ele acabou de alterar.
+function save() {
+  clearTimeout(saveTimer);
+  if(!signedIn||stale)return Promise.resolve(false);
+  if(saving)return saving;
+  if(!modified)return Promise.resolve(true);
+  document.body.classList.add('saving');
+  saving=(async()=>{
+    try{
+      while(modified&&signedIn&&!stale) {
+        const article=readArticle();
+        status('Salvando…');
+        const item=await mutate('save',article);
+        replaceRow(item);
+        modified=!same(article,readArticle());
+        drawLibrary();
+        describe();
+      }
+      status('Salvo na nuvem');
+      notice();
+      return true;
+    }catch(error){
+      clearTimeout(saveTimer);
+      handleError(error);
+      return false;
+    }finally{
+      document.body.classList.remove('saving');
+      saving=null;
+    }
+  })();
+  return saving;
+}
+async function transition(task,flush=true) {
+  if(!signedIn||busy)return;
+  if(stale&&flush){
+    showLibrary(false);
+    $('warning').scrollIntoView({block:'center'});
+    return;
+  }
+  busy=true;
+  clearTimeout(saveTimer);
+  const caller=document.activeElement;
+  $('desk').inert=true;
+  $('desk').setAttribute('aria-busy','true');
   try {
-    const data=await fetchList();
-    if(seq!==listEpoch) return;
-    catalog=data;
-    if(initial && current===openEpoch && !modified && !draft.savedAt && query.has('artigo')) {
-      const article=catalog.find(a=>a.slug===query.get('artigo'));
-      if(article) openArticle(article,article);
-    }
-  } catch {
-    if(seq===listEpoch) notice('Não consegui consultar os textos publicados. Continue o rascunho local e atualize a lista antes de publicar.');
-  } finally {
-    if(seq===listEpoch) {
-      $('published').setAttribute('aria-busy','false');
-      $('refresh').disabled=false;
-      drawLibrary();
+    if(saving&&!await saving)return;
+    if(flush&&modified&&!await save())return;
+    if(signedIn)await task();
+  }catch(error){handleError(error)}
+  finally {
+    busy=false;
+    $('desk').inert=false;
+    $('desk').removeAttribute('aria-busy');
+    if(signedIn&&mobile.matches&&document.body.classList.contains('open'))$('closeLib').focus();
+    else if(signedIn&&document.activeElement===document.body&&caller?.isConnected&&$('desk').contains(caller)){
+      caller.focus({preventScroll:true});
     }
   }
 }
+
+function ask(title,body,action,callback,{path='',danger=false}={}) {
+  if(!signedIn||busy||$('confirmDialog').open)return;
+  $('confirmTitle').textContent=title;
+  $('confirmBody').textContent=body;
+  $('confirmPath').textContent=path;
+  $('confirmPath').hidden=!path;
+  $('confirmAction').textContent=action;
+  $('confirmAction').className='button '+(danger?'danger':'blue');
+  confirmation=callback;
+  $('confirmDialog').showModal();
+}
+$('confirmAction').onclick=()=>{
+  const accept=confirmation;
+  $('confirmDialog').close();
+  if(accept)accept();
+};
+$('confirmDialog').onclose=()=>{confirmation=null};
+for(const button of document.querySelectorAll('[data-close]'))button.onclick=()=>$('confirmDialog').close();
+
+function prepare(){
+  const article=readArticle();
+  const error=issue(article);
+  if(error)return problem(error[1],error[0]);
+  if(article.published_at>brazilDate())return problem('Escolha a data de hoje ou uma data anterior para publicar agora.','published_at');
+  if(current?.published&&!modified&&!current.dirty)return problem('A última versão já está no ar.');
+  if(rows.some(row=>row.id!==current?.id&&row.live_slug===article.slug)) {
+    return problem('Escolha outro endereço. Já existe um artigo publicado com este identificador.','slug');
+  }
+  const update=current?.published;
+  ask(update?'Publicar atualização?':'Publicar agora?',
+    '“'+article.title+'” ficará disponível imediatamente. A data do artigo não agenda a publicação.',
+    update?'Publicar atualização':'Publicar agora',()=>transition(async()=>{
+      if(!same(article,readArticle()))throw Error('O texto mudou durante a revisão. Confira a prévia antes de publicar.');
+      const item=await mutate('publish',article);
+      replaceRow(item);
+      select(item);
+      notice('Artigo publicado. ',true);
+      const link=document.createElement('a');
+      link.className='inline-link';
+      link.textContent='Abrir artigo ↗';
+      link.href=articlePath(item.live_slug);
+      link.target='_blank';
+      link.rel='noopener noreferrer';
+      $('warning').append(link);
+    }),{path:articlePath(article.slug)});
+}
+function unpublish(){
+  if(!current?.published)return;
+  ask('Retirar do ar?','O artigo sairá do blog público e continuará na biblioteca como rascunho.',
+    'Retirar do ar',()=>transition(async()=>{
+      const item=await mutate('unpublish');
+      replaceRow(item);
+      select(item);
+      notice('Artigo retirado do ar e mantido como rascunho.',true);
+    }),{path:articlePath(current.live_slug),danger:true});
+}
+function discard(){
+  if(!current)return;
+  const live=current.published;
+  ask(live?'Descartar revisão?':'Excluir rascunho?',live?
+    'A versão publicada continuará no ar. As mudanças em rascunho serão descartadas.':
+    'O rascunho “'+(readArticle().title||'Sem título')+'” será excluído da nuvem.',
+    live?'Descartar revisão':'Excluir rascunho',()=>transition(async()=>{
+      const item=await mutate('discard');
+      replaceRow(item);
+      select(item);
+      notice(live?'Versão publicada restaurada.':'Rascunho excluído.',true);
+    },false),{danger:true});
+}
+function reloadRows(){
+  const id=current?.id;
+  return transition(async()=>{
+    rows=await getRows();
+    select(rows.find(row=>row.id===id));
+  },!stale);
+}
+function newSlug(article){
+  const base=validSlug(article.slug)?article.slug:slugify(article.title);
+  if(!base)return '';
+  const exists=value=>rows.some(r=>r.live_slug===value||r.article.slug===value);
+  let next=base, index=1;
+  while(!validSlug(next)||exists(next)){
+    const suffix='-'+(++index);
+    next=base.slice(0,90-suffix.length).replace(/-+$/,'')+suffix;
+  }
+  return next;
+}
+function copy(article,duplicate=false) {
+  const next=JSON.parse(documentText(article));
+  if(duplicate) {
+    next.title=next.title.slice(0,141)+' (cópia)';
+    next.slug=slugify(next.title);
+    next.published_at=brazilDate();
+  }
+  next.slug=newSlug(next);
+  select(null,next);
+  edit();
+  return save();
+}
+function confirmImport(article){
+  if(!canRead({article,id:'local',savedAt:0})||article.tags.join(', ').length>500||
+    article.tags.some(t=>t.includes(','))||keys.some(k=>k!=='tags'&&$(k).maxLength>0&&article[k].length>$(k).maxLength)) {
+    showLibrary(false);
+    return problem('Este texto não é compatível com o Caderno AB. Confira os campos do arquivo JSON.');
+  }
+  ask('Importar para a nuvem?','Uma cópia de “'+(article.title||'Sem título')+'” será salva como um novo rascunho. Os outros textos serão preservados.',
+    'Importar cópia',()=>transition(()=>copy(article)));
+}
+async function importFile() {
+  const file=$('inputFile').files[0];
+  $('inputFile').value='';
+  if(!file)return;
+  try {
+    if(file.size>1500000)throw Error();
+    confirmImport(JSON.parse(await file.text()));
+  }catch{
+    showLibrary(false);
+    problem('Selecione um arquivo JSON compatível com o Caderno AB, de até 1,5 MB.');
+  }
+}
+
 function format(action) {
   const field=$('content');
   let a=field.selectionStart,b=field.selectionEnd;
@@ -275,69 +625,12 @@ function download() {
   a.click();
   setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
-async function importFile() {
-  const file=$('inputFile').files[0];
-  $('inputFile').value='';
-  if(!file) return;
-  try {
-    if(file.size>1500000) throw Error();
-    const incoming=JSON.parse(await file.text());
-    const candidate={id:'import',savedAt:0,article:incoming};
-    if(!canRead(candidate)||incoming.tags.join(', ').length>500||incoming.tags.some(t=>t.includes(','))||
-      keys.some(k=>k!=='tags'&&$(k).maxLength>0&&incoming[k].length>$(k).maxLength)) throw Error();
-    const article=JSON.parse(documentText(incoming));
-    const existing=catalog.find(a=>a.slug===article.slug);
-    if(openArticle(article,existing||null)) {
-      edit();
-      save();
-      if(existing) notice('Este endereço já existe. Confira o texto antes de enviar uma atualização ou duplique para criar outro artigo.');
-    }
-  } catch {
-    showLibrary(false);
-    problem('Selecione um arquivo JSON compatível com o Caderno AB, de até 1,5 MB.');
-  }
-}
-async function prepare() {
-  const article=readArticle();
-  const error=issue(article);
-  if(error) return problem(error[1],error[0]);
-  const saved=save();
-  const epoch=openEpoch;
-  const base=draft.base;
-  $('prepare').disabled=true;
-  try {
-    const latest=await fetchList();
-    if(epoch!==openEpoch) return;
-    if(!same(article,readArticle())) return problem('O texto mudou durante a conferência. Revise e tente novamente.');
-    catalog=latest;
-    drawLibrary();
-    const existing=catalog.find(a=>a.slug===article.slug);
-    if (base && (!same(existing,base) || base.slug!==article.slug))
-      return problem('A versão publicada mudou. Seu rascunho está preservado. Baixe uma cópia e compare com a versão atual antes de continuar.');
-    if (!base && existing) return problem('Já existe um artigo neste endereço. Escolha outro para criar um texto novo.','slug');
-    if (same(article,existing)) return problem('Este artigo já está publicado com o mesmo conteúdo.');
-    const transfer=publication(article,!!existing);
-    $('json').value=transfer.body;
-    $('filePath').textContent=transfer.path;
-    $('publishTitle').textContent=existing?'Preparar atualização':'Preparar publicação';
-    $('howToPaste').textContent=existing?'Selecione todo o conteúdo do arquivo e substitua pela cópia.':transfer.prefill?
-      'Confira o texto sugerido no endereço. Se o arquivo vier vazio, cole a cópia.':'Cole o conteúdo no novo arquivo.';
-    $('go').href=transfer.href;
-    $('manual').open=false;
-    $('copyState').textContent=saved?'':'Falha ao salvar neste navegador. Guarde uma cópia do JSON.';
-    if (saved) notice();
-    $('publishDialog').showModal();
-  } catch {
-    problem('Não consegui conferir a última versão no blog. Baixe o JSON e tente de novo quando a conexão voltar.');
-  } finally { if(epoch===openEpoch) $('prepare').disabled=false; }
-}
-
 $('editor').addEventListener('input',e=>{
   const input=e.target;
   if(!keys.includes(input.id)) return;
   if (input.id==='slug') slugLocked=!!input.value;
   if (input.id==='title' && !slugLocked) $('slug').value=slugify(input.value);
-  if (input.id==='slug'||input.id==='title') showRoute();
+  if (['description','slug','title'].includes(input.id)) showRoute();
   if(input.tagName==='TEXTAREA') resize(input);
   if(input.id==='content') count();
   edit();
@@ -346,51 +639,50 @@ $('meta').addEventListener('toggle',layout);
 $('write').onclick=()=>setPreview(false);
 $('read').onclick=()=>setPreview(true);
 $('prepare').onclick=prepare;
-$('copy').onclick=async()=>{
-  try {
-    await navigator.clipboard.writeText($('json').value);
-    $('copyState').textContent='Copiado. Agora abra o GitHub.';
-  } catch {
-    $('manual').open=true;
-    $('json').focus();
-    $('json').select();
-    $('copyState').textContent='Selecione Copiar no seu dispositivo ou pressione Ctrl ou ⌘ + C.';
-  }
+
+$('save').onclick=()=>save();
+$('create').onclick=async()=>{
+  await transition(()=>select());
+  if(signedIn&&!busy&&!modified&&!current)$('title').focus();
 };
-$('publishDialog').onclose=()=>{ $('go').removeAttribute('href'); $('json').value=''; };
-$('save').onclick=()=>save(true);
-$('create').onclick=()=>{if(openArticle()) $('title').focus()};
-$('refresh').onclick=()=>refresh();
-$('duplicate').onclick=()=>{
-  const a=readArticle();
-  a.title=a.title.slice(0,141)+' (cópia)';
-  a.slug=slugify(a.title);
-  a.published_at=brazilDate();
-  if(openArticle(a)) {
-    edit();save();
-    $('title').focus();
-    $('title').select();
-  }
+$('refresh').onclick=()=>{
+  if(stale)return $('restore').click();
+  reloadRows();
 };
+$('duplicate').onclick=()=>transition(()=>copy(readArticle(),true));
 $('download').onclick=download;
 $('import').onclick=()=>$('inputFile').click();
 $('inputFile').onchange=importFile;
-$('discard').onclick=()=>{
-  if (!save()) return;
-  $('discardBody').textContent='O rascunho “'+(draft.article.title||'Sem título')+'” será removido deste navegador. O blog publicado permanece igual.';
-  $('deleteDialog').showModal();
+$('discard').onclick=discard;
+$('unpublish').onclick=unpublish;
+$('keepCopy').onclick=()=>transition(()=>copy(readArticle(),true),false);
+$('restore').onclick=()=>ask('Recarregar o artigo?','As mudanças que ainda não foram salvas serão perdidas. Baixe o JSON se quiser guardar esta versão.',
+  'Recarregar',reloadRows,{danger:true});
+async function logout(){
+  await api('session',{action:'logout'});
+  select();
+  rows=[];
+  user='';
+  $('email').value='';
+  $('identity').textContent='';
+  $('drafts').replaceChildren();
+  $('published').replaceChildren();
+  $('legacyEntries').replaceChildren();
+  $('previewBody').replaceChildren();
+  $('previewTitle').textContent=$('previewDescription').textContent=$('previewTags').textContent='';
+  lock();
+  $('email').focus();
+}
+$('logout').onclick=async()=>{
+  if(modified||saving){
+    if(!await save()){
+      if(signedIn) ask('Sair sem salvar?', 'A última alteração não chegou ao servidor. Cancele e baixe uma cópia do JSON para preservar o texto.',
+        'Sair sem salvar',()=>transition(logout,false),{danger:true});
+      return;
+    }
+  }
+  await transition(logout);
 };
-$('deleteDraft').onclick=()=>{
-  $('deleteDialog').close();
-  try {
-    const data=JSON.parse(localStorage.getItem(prefix+draft.id));
-    if (data && data.rev!==draft.rev) return problem('O rascunho mudou em outra aba. Reabra a versão mais recente antes de descartar.');
-    localStorage.removeItem(prefix+draft.id);
-    const base=draft.base && catalog.find(a=>a.slug===draft.base.slug);
-    openArticle(base||blank(),base||null);
-  } catch { problem('Não foi possível descartar o rascunho deste navegador.'); }
-};
-for(const button of document.querySelectorAll('[data-close]')) button.onclick=()=>button.closest('dialog').close();
 $('formats').onclick=e=>{
   const btn=e.target.closest('[data-fmt]');
   if(btn) format(btn.dataset.fmt);
@@ -399,25 +691,31 @@ $('openLib').onclick=()=>showLibrary(true);
 $('closeLib').onclick=$('backdrop').onclick=()=>showLibrary(false);
 mobile.addEventListener('change',()=>showLibrary(false));
 document.addEventListener('keydown',e=>{
-  if(document.querySelector('dialog[open]')) return;
+  if(!signedIn||busy||document.querySelector('dialog[open]')) return;
   if(e.key==='Escape' && document.body.classList.contains('open')) return showLibrary(false);
   if(!(e.ctrlKey||e.metaKey)||e.altKey) return;
   const key=e.key.toLowerCase();
-  if(key==='s') { e.preventDefault(); save(true); }
+  if(key==='s') { e.preventDefault(); save(); }
   const action={b:'bold',i:'italic',k:'link'}[key];
   if(action && e.target===$('content')) { e.preventDefault();format(action); }
 });
 window.addEventListener('resize',layout);
-window.addEventListener('pagehide',()=>save());
-document.addEventListener('visibilitychange',()=>{if(document.hidden) save()});
-window.addEventListener('beforeunload',e=>{ if(!save()) { e.preventDefault();e.returnValue=true; } });
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&modified&&!busy&&signedIn)save();
+});
+window.addEventListener('beforeunload',e=>{
+  if(modified||saving||busy){e.preventDefault();e.returnValue=true}
+});
 window.addEventListener('storage',e=>{
-  if(e.key===null||e.key.startsWith(prefix)) {
-    clearTimeout(listTimer);
-    listTimer=setTimeout(drawLibrary,100);
+  if(signedIn&&(e.key===null||e.key.startsWith(prefix)))drawLibrary();
+});
+window.addEventListener('pageshow',e=>{
+  if(e.persisted){
+    lock();
+    start();
   }
 });
-openArticle();
-refresh(true);
+start();
 document.fonts.ready.then(layout);
+
 
