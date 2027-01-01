@@ -6,6 +6,7 @@
   const c=q('#orbit'), ctx=c.getContext('2d',{alpha:false});
   const mark=q('.signature'),art=q('.neural'), copy=q('.copy'), header=q('.top'), selected=q('.selection');
   const hold=q('#accelerate'), pause=q('#pause'), sound=q('#sound');
+  const actions=Array.from(q('.actions').children),scrollHint=q('.scroll'),transport=q('.transport'),marker=q('.mark');
   const mobile=matchMedia('(max-width:760px) and (orientation:portrait), (max-width:620px)');
   const less=matchMedia('(prefers-reduced-motion:reduce)');
   const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
@@ -14,7 +15,7 @@
   const tau=Math.PI*2;
   let seed=8003;
   function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
-  let w,h,dpr,progress=0,grow=0,boost=0,pressed=false,mode=false;
+  let w,h,dpr,progress=0,grow=0,iris=0,boost=0,pressed=false,mode=false,dirty=true;
   let clock=0,prev=0,raf=0,paused=less.matches,onscreen=true,px=0,py=0,mx=0,my=0,drawOnce=true;
   const words=[
     'ALEXANDRE BELO   /   DESIGN E ENGENHARIA   *   ',
@@ -40,7 +41,10 @@
     });
   }
   // A profundidade logarítmica mantém quase constante o número de caracteres por volta.
+  // Na aproximação, as voltas têm menos letras. A troca gradual mantém
+  // os intervalos tipográficos quando os caracteres passam perto da câmera.
   const rows=27;
+  const fronts=['ALEXANDRE BELO   /   ','AB-LICI   /   ','DESIGN E ENGENHARIA   +   ','PESQUISA DE UX   /   '];
   for(let row=0;row<rows;row++){
     const main=row%5!==1 && row%5!==4;
     const scale=main?(row%3===0?1.07:1):.83;
@@ -60,13 +64,23 @@
       line.push({i,a,char,blue,alpha:clamp((main?.92:.65)+t*.27-rnd()*.20,.14,1)*(text?1:.52),
         sz:scale*(text?1:.57),jitter:text?0:(rnd()-.5)*.026});
     }
-    stream.push({line,rot});
+    const label=fronts[row%fronts.length];
+    const count=Math.round(100/label.length)*label.length;
+    const large=[];
+    for(let i=0;i<count;i++){
+      const char=label[(i+row*7)%label.length];
+      if(char===' ')continue;
+      const a=i/count*tau;
+      const alpha=clamp(.76+.32*Math.sin(a*2+arc)+.18*Math.cos(a*3+rot),.32,1);
+      large.push({i,a,char,alpha,blue:char==='+'||char==='/',sz:205/count,jitter:0});
+    }
+    stream.push({line,large,rot});
   }
   printAtlas();
   document.fonts.ready.then(()=>{printAtlas();requestDraw()});
   // Um SVG único permanece imóvel. A interação muda de cena, sem girar a órbita.
   let chosen=false, mix=0, pressStart=null;
-  const figure=()=>Math.max(mix, range(progress,.135,.295));
+  const figure=()=>Math.max(mix,range(progress,.258,.37));
   const glow=art.querySelector('canvas'),g=glow.getContext('2d');
   const samples=[];
   fetch('media/luz.bin').then(r=>{if(!r.ok)throw Error();return r.arrayBuffer()}).then(buf=>{
@@ -77,12 +91,12 @@
     requestDraw();
   }).catch(()=>{ /* O desenho principal funciona independentemente da camada de luz. */ });
   function neural(){
-    const reveal=figure(),fade=range(progress,.39,.615);
+    const reveal=figure(),fade=range(progress,.47,.641);
     mark.style.opacity=1-range(reveal,0,.63);
     art.style.opacity=range(reveal,.18,1)*(1-fade);
     if(reveal<.18||fade>=1)return;
     const pull=boost*.69+fade*.63+(1-reveal)*.65;
-    art.style.transform='translate(-50%,-50%) translate('+mx*6+'px,'+(my*6+Math.sin(clock*.92)*2.8)+'px) scale('+(1+grow*.15+fade+.05*boost)+')';
+    art.style.transform='translate(-50%,-50%) translate('+mx*6+'px,'+(my*6+Math.sin(clock*.92)*2.8)+'px) scale('+(1+grow*.06+fade*.57+.05*boost)+')';
     art.firstElementChild.style.opacity=1-.85*boost;
     g.clearRect(0,0,880,880);
     if(!samples.length)return;
@@ -107,12 +121,13 @@
     const ph=landscape?h:h*(.475+.525*grow);
     const cx=pw/2,cy=ph/2;
     const unit=Math.min(pw,ph);
-    const zoom=(1+1.75*range(progress,.38,.69)+1.95*range(progress,.68,.93))*(1+.68*boost);
-    const shrink=landscape?1:1.06;
-    const base=unit*(.197+.177*figure()-.192*range(progress,.41,.78))*shrink*zoom;
-    const dx=mx*unit*.034,dy=my*unit*.034;
-    const visible=Math.hypot(cx,cy)*1.36;
-    const spin=clock*.048+progress*1.56;
+    const near=range(progress,.46,.72), expansion=range(progress,.44,.86);
+    const inner=unit*(.197+.166*figure()*(1-near)+.143*expansion);
+    const base=(inner*(landscape?1:1.06)+iris*.60)*(1+.68*boost);
+    const drift=unit*.034*(1-near);
+    const dx=mx*drift,dy=my*drift;
+    const visible=Math.hypot(cx,cy)*1.26;
+    const spin=clock*.048+progress*.8;
     ctx.setTransform(dpr,0,0,dpr,0,0);
     ctx.globalAlpha=1;ctx.fillStyle='#101113';ctx.fillRect(0,0,pw+2,ph+2);
     const bx=cx+dx,by=cy+dy;
@@ -130,38 +145,44 @@
       const size=(.58+v*.99)*clamp(unit/570,.8,1.5);
       ctx.fillRect(x,y,size,size);
     }
-    const factor=mobile.matches?1.24:1.06;
-    const amp=.048+boost*.045;
+    const factor=(landscape?1.06:1.17)*(1-near*.08);
+    const amp=.048*(1-near*.83)+boost*.045;
+    const bend=unit*(1-near*.95);
     for(let j=0;j<rows;j++){
-      const z=j/(rows-1), {line,rot}=stream[j];
-      const r0=base*Math.exp(j*.068);
-      if(r0>visible*1.25)break;
+      const z=j/(rows-1), {line,large,rot}=stream[j];
+      const r0=base*Math.exp(j*(.068+.082*near));
+      if(r0>visible)break;
+      if(r0*1.19<iris)continue;
       const advance=spin*(.58+z*.87)+clock*.014*rot+rot*1.7;
-      const falloff=(.96-.33*figure())*clamp((j+1.6)/4,.34,1);
-      const tilt=.082*Math.sin(z*7+clock*.07);
-      const offX=dx*(1-1.8*z)+unit*.043*Math.sin(z*5.2-1.3)*Math.sin(z*3.2);
-      const offY=dy*(1-1.8*z)+unit*.04*Math.cos(z*6+.4)*Math.sin(z*3.2);
-      for(const e of line){
-        const a=e.a+advance;
-        const ca=Math.cos(a),sa=Math.sin(a);
-        const wave=2*a+z*8-clock*.075;
-        const rr=r0*(1+amp*Math.sin(wave)+.021*Math.sin(3*a+z*11)+e.jitter+.018*e.a/tau);
-        const x=cx+offX+rr*(ca+tilt*sa),y=cy+offY+rr*sa;
-        const sz=rr*(.032+.009*grow)*e.sz*factor;
-        if(x< -sz||x>pw+sz||y< -sz||y>ph+sz)continue;
-        const edgeFade=1-(.63+.33*(1-grow))*range(Math.abs(y-cy)/cy,.655,.91);
-        const alpha=e.alpha*falloff*edgeFade*(1-.48*range(z,.22,.82));
-        const blue=e.blue||(j%6===3&&Math.sin(e.a*4+z*6+clock*.37)>.34)||(boost>.08&&((e.i+j*4)%39)<boost*7);
-        if(sz<3.8||alpha<.09){
-          ctx.setTransform(dpr,0,0,dpr,0,0);
-          ctx.fillStyle=blue?'#4379f1':'#f4f3ed';ctx.globalAlpha=alpha;ctx.fillRect(x,y,1,1);
-        }else{
-          const slope=amp*2*Math.cos(wave)+.063*Math.cos(3*a+z*11);
-          const turn=a+Math.PI/2-slope+tilt*ca*ca;
-          const co=Math.cos(turn)*dpr*sz/48,si=Math.sin(turn)*dpr*sz/48;
-          ctx.setTransform(co,si,-si,co,dpr*x,dpr*y);
-          ctx.globalAlpha=alpha;
-          ctx.drawImage(atlas,look.get(e.char),blue?62:0,38,62,-19,-31,38,62);
+      const falloff=(.96-.28*figure()*(1-near))*clamp((j+1.6)/4+.6*near,.34,1);
+      const tilt=.082*Math.sin(z*7+clock*.07)*(1-near);
+      const offX=dx*(1-1.8*z)+bend*.043*Math.sin(z*5.2-1.3)*Math.sin(z*3.2);
+      const offY=dy*(1-1.8*z)+bend*.04*Math.cos(z*6+.4)*Math.sin(z*3.2);
+      for(let pass=0;pass<2;pass++){
+        const weight=pass?near:1-near;
+        if(weight<.025)continue;
+        for(const e of (pass?large:line)){
+          const a=e.a+advance;
+          const ca=Math.cos(a),sa=Math.sin(a);
+          const wave=2*a+z*8-clock*.075;
+          const rr=r0*(1+amp*Math.sin(wave)+.021*Math.sin(3*a+z*11)+e.jitter+.018*e.a/tau);
+          const x=cx+offX+rr*(ca+tilt*sa),y=cy+offY+rr*sa;
+          const sz=rr*(.034+.006*grow)*e.sz*factor;
+          if(x< -sz||x>pw+sz||y< -sz||y>ph+sz)continue;
+          const edgeFade=1-(.63+.33*(1-grow))*range(Math.abs(y-cy)/cy,.655,.91);
+          const alpha=weight*e.alpha*falloff*edgeFade*(1-.48*range(z,.22,.82));
+          const blue=e.blue||(j%6===3&&Math.sin(e.a*4+z*6+clock*.37)>.34)||(boost>.08&&((e.i+j*4)%39)<boost*7);
+          if(sz<3.8||alpha<.09){
+            ctx.setTransform(dpr,0,0,dpr,0,0);
+            ctx.fillStyle=blue?'#4379f1':'#f4f3ed';ctx.globalAlpha=alpha;ctx.fillRect(x,y,1,1);
+          }else{
+            const slope=amp*2*Math.cos(wave)+.063*Math.cos(3*a+z*11);
+            const turn=a+Math.PI/2-slope+tilt*ca*ca;
+            const co=Math.cos(turn)*dpr*sz/48,si=Math.sin(turn)*dpr*sz/48;
+            ctx.setTransform(co,si,-si,co,dpr*x,dpr*y);
+            ctx.globalAlpha=alpha;
+            ctx.drawImage(atlas,look.get(e.char),blue?62:0,38,62,-19,-31,38,62);
+          }
         }
       }
     }
@@ -169,12 +190,15 @@
     neural();
   }
   function schedule(){
-    if(!raf&&!document.hidden&&onscreen)raf=requestAnimationFrame(frame);
+    if(!raf&&!document.hidden&&(dirty||onscreen))raf=requestAnimationFrame(frame);
   }
   function requestDraw(){drawOnce=true;schedule()}
   function frame(now){
     raf=0;
-    if(!onscreen||document.hidden)return;
+    if(document.hidden)return;
+    // Painel, círculo e desenho avançam no mesmo quadro, inclusive na volta.
+    if(dirty){dirty=false;sync()}
+    if(!onscreen)return;
     const delta=Math.min(.06,(now-prev)/1000);
     if(!drawOnce&&delta<(pressed?.016:.032)){schedule();return}
     prev=now;
@@ -193,46 +217,56 @@
     if(!paused)schedule();
     if(mix>0&&mix<1)document.dispatchEvent(new Event('ab:scene'));
   }
+  // Ler a posição original dos botões só quando a coluna muda de tamanho.
+  // A cortina bloqueia o foco à medida que cada destino sai de vista.
+  let edges=[];
+  function measureActions(){
+    const vertical=mobile.matches;
+    edges=actions.map(el=>vertical
+      ? copy.offsetTop-copy.offsetHeight*.5+el.offsetTop+el.offsetHeight
+      : copy.offsetLeft+el.offsetLeft+el.offsetWidth);
+  }
   function size(){
-    w=intro.clientWidth;h=intro.clientHeight;
+    w=intro.clientWidth;h=intro.clientHeight;measureActions();
     dpr=clamp(Math.sqrt(3300000/(w*h)),1,Math.min(window.devicePixelRatio||1,2));
     c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);c.style.width=w+'px';c.style.height=h+'px';
-    drawOnce=true;sync();
+    dirty=true;requestDraw();
   }
   function sync(){
     const y=-story.getBoundingClientRect().top;
-    const rangeY=q('.mark').offsetTop;
+    const rangeY=Math.max(1,marker.offsetTop);
     mode=document.body.classList.contains('short');
-    progress=mode?0:clamp(y/Math.max(1,rangeY));
-    grow=range(progress,0,.30);
-    const fade=range(progress,0,.19);
-    intro.inert=progress>.18;
-    q('.how').inert=!mode&&progress<.64;
-    selected.style.setProperty('--print',mode?1:range(progress,.68,.998));
-    copy.style.opacity=1-fade;
-    copy.style.translate=(-fade*40)+'px 0';
-    q('.scroll').style.opacity=1-fade;
-    q('.transport').style.opacity=1-fade;
-    panel.style.left=mobile.matches?'0':50*(1-grow)+'%';
-    panel.style.top=mobile.matches?52.5*(1-grow)+'%':'0';
-    const iris=range(progress,.51,.93)*Math.hypot(w,h)*.505;
-    selected.style.opacity=mode||iris>0?'1':'0';
-    selected.style.clipPath=mode||progress>.93?'none':'circle('+iris+'px at 50% 50%)';
-    selected.inert=!mode&&progress<.69;
-    selected.firstElementChild.style.opacity=mode?1:range(progress,.63,.89);
-    selected.firstElementChild.style.transform=mode?'none':'translateY('+((1-range(progress,.64,.97))*48)+'px)';
+    const p=mode?0:clamp(y/rangeY);
+    const isOn=y<=(mode?intro.clientHeight:rangeY)&&y>=-h;
     header.classList.toggle('scrolled',y>32);
-    const isOn=y<=(mode?intro.clientHeight:rangeY*.95)&&y>=-h;
     if(isOn!==onscreen){
       onscreen=isOn;drawOnce=true;
-      if(!onscreen){resetPress();boost=0;chosen=false;mix=0;hold.setAttribute('aria-pressed','false');q('#hold span').textContent='Revelar o cérebro'}
+      if(!onscreen){resetPress();boost=0;mix=0;choose(false)}
     }
-    if(onscreen&&(!mode||!paused||drawOnce))requestDraw();
+    if(p===progress&&!drawOnce)return;
+    progress=p;
+    grow=range(p,0,.35);
+    // O painel encobre a coluna em vez de apagar o texto antes da passagem.
+    const vertical=mobile.matches;
+    const fade=range(p,.035,.23);
+    copy.style.translate=vertical?'0 '+(-grow*4.2)+'svh':(-grow*7)+'vw 0';
+    scrollHint.style.opacity=1-fade;
+    transport.style.opacity=1-fade;
+    panel.style.left=vertical?'0':50*(1-grow)+'%';
+    panel.style.top=vertical?52.5*(1-grow)+'%':'0';
+    const exposed=vertical?h*(.525-.483*grow):w*(.5-.43*grow);
+    actions.forEach((el,i)=>{el.inert=edges[i]>exposed+2&&p>0});
+    scrollHint.inert=fade>.88;
+    transport.inert=fade>.88;
+    intro.inert=p>.258;
+    // A segunda seção já está composta sob o túnel quando o recorte se abre.
+    iris=range(p,.611,1)*Math.hypot(w,h)*.505;
+    selected.style.opacity=mode||iris>0?'1':'0';
+    selected.style.clipPath=mode||p>=1?'none':'circle('+iris.toFixed(2)+'px at 50% 50%)';
+    selected.inert=!mode&&p<.97;
+    drawOnce=onscreen;
   }
-  let scrollFrame=0;
-  addEventListener('scroll',()=>{
-    if(!scrollFrame)scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;sync()});
-  },{passive:true});
+  addEventListener('scroll',()=>{dirty=true;schedule()},{passive:true});
   hold.addEventListener('pointermove',e=>{
     if(e.pointerType==='touch')return;
     const box=hold.getBoundingClientRect();
@@ -302,10 +336,13 @@
     renderState();layout();
   });
   function layout(){
-    document.body.classList.toggle('short',less.matches||innerHeight<(mobile.matches?695:560)||innerWidth<350);
-    size()
+    const small=innerWidth<=760;
+    const stable=parseFloat(getComputedStyle(marker,'::before').height)||innerHeight;
+    document.body.classList.toggle('short',less.matches||stable<(small?716:580)||innerWidth<350);
+    size();
   }
   addEventListener('resize',layout);addEventListener('pageshow',layout);
   new ResizeObserver(size).observe(pin);
+  new ResizeObserver(()=>{measureActions();dirty=true;requestDraw()}).observe(copy);
   layout();renderState();
 })();

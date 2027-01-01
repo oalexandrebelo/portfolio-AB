@@ -78,21 +78,91 @@
     ['O que o edital exige','?', 'A IA ajuda a localizar exigências no documento. O trecho de origem continua disponível para quem vai preparar a proposta.'],
     ['Participar ou passar','?', 'Antes de decidir, a equipe confere o trecho no edital original. É aqui que a triagem termina e começa a preparação da proposta.']
   ];
+  const marker=$('.mark'),pin=$('.pin'),slip=$('.slip'),receipt=$('.receipt');
+  const count=$('.stepcount'),digits=count.querySelector('span'),caseLink=$('.case-lici');
+  const controls=document.createElement('div');
+  controls.className='stage-rail mono';
+  controls.setAttribute('role','group');
+  controls.setAttribute('aria-label','Etapas do AB-LICI');
+  count.removeAttribute('aria-hidden');
+  digits.setAttribute('aria-hidden','true');
+  count.append(controls);
+  title.setAttribute('aria-live','polite');
+  title.setAttribute('aria-atomic','true');
   let manualStep=0;
+  const space=()=>Math.max(1,story.offsetHeight-pin.offsetHeight-marker.offsetTop);
+  function jumpToStep(i){
+    stop();manualStep=i;
+    if(!instant()){
+      const progress=i===figs.length-1 ? .97 : (i+.15)/figs.length;
+      const top=scrollY+marker.getBoundingClientRect().top+space()*progress;
+      scrollTo({top,behavior:'instant'});
+    }
+    requestUpdate();
+  }
+  const choices=figs.map((li,i)=>{
+    const choice=document.createElement('button');
+    choice.type='button';
+    choice.textContent=String(i+1).padStart(2,'0');
+    choice.setAttribute('aria-controls','how-title');
+    choice.setAttribute('aria-label','Etapa '+(i+1)+', '+li.querySelector('div').firstChild.textContent);
+    choice.onclick=()=>jumpToStep(i);
+    choice.onkeydown=event=>{
+      const keys={ArrowRight:Math.min(figs.length-1,i+1),ArrowLeft:Math.max(0,i-1),Home:0,End:figs.length-1};
+      if(!Object.hasOwn(keys,event.key))return;
+      event.preventDefault();
+      const index=keys[event.key];
+      choices[index].focus({preventScroll:true});jumpToStep(index);
+    };
+    controls.append(choice);
+    return choice;
+  });
   const buttons=figs.map((li,i)=>{
-    const b=document.createElement('button');
-    b.type='button';b.setAttribute('aria-controls','how-title');
-    b.setAttribute('aria-label','Etapa '+(i+1)+', '+li.querySelector('div').firstChild.textContent);
-    b.addEventListener('click',()=>{
-      stop();manualStep=i;
-      if(!instant()){
-        const marker=$('.mark'),room=story.offsetHeight-$('.pin').offsetHeight-marker.offsetTop;
-        scrollTo({top:scrollY+marker.getBoundingClientRect().top+room*(i+.35)/5,behavior:'instant'});
-      }
-      requestUpdate();
-    });
+    const b=choices[i].cloneNode(false);
+    b.setAttribute('aria-label','Ler '+li.querySelector('div').firstChild.textContent);
+    b.onclick=()=>{choices[i].focus({preventScroll:true});jumpToStep(i)};
     li.appendChild(b);return b;
   });
+
+  // Offset de cada linha no papel, medido após a composição das fontes.
+  // O motor não assume que linhas de texto tenham altura uniforme.
+  let geometry=null,printed=-1,previousCut=-1;
+  function paperGeometry(){
+    const height=receipt.offsetHeight;
+    const stops=figs.map(li=>Math.max(0,height-li.offsetTop-li.offsetHeight));
+    return {stops,header:Math.max(0,height-figs[0].offsetTop+6)};
+  }
+  function focusable(node,hidden,n){
+    if(hidden===node.inert)return;
+    if(hidden&&node.contains(document.activeElement))choices[n].focus({preventScroll:true});
+    node.inert=hidden;
+  }
+  const ease=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+  function printStep(p,n,manual){
+    if(!geometry)geometry=paperGeometry();
+    const {stops,header}=geometry, last=stops.length-1;
+    const local=p*stops.length-n;
+    const from=stops[n],to=n===last?0:stops[n+1];
+    const amount=n===last?ease(local/.68):ease((local-.26)/.74);
+    // Ao chegar pela âncora, a primeira linha está legível. Cada botão
+    // mantém seu destino mesmo ao inverter a rolagem no meio da impressão.
+    const distance=manual?0:p<0?from+(header-from)*ease(-p/.19):from+(to-from)*amount;
+    const cut=Math.round(distance*2)/2;
+    if(cut!==previousCut){
+      receipt.style.translate='0 '+cut+'px';
+      const ratio=stops[0]>0?1-cut/stops[0]:1;
+      slip.style.setProperty('--feed',Math.max(0,Math.min(1,ratio)).toFixed(4));
+      previousCut=cut;
+    }
+    const complete=manual||cut===0;
+    const visible=stops.findLastIndex(stop=>cut<=stop+.5);
+    const state=complete?last+2:visible+1;
+    if(state!==printed){
+      figs.forEach((li,i)=>focusable(li,i>visible,n));
+      focusable(caseLink,!complete,n);
+      printed=state;
+    }
+  }
   function openCase(id){
     const target=document.getElementById(id);if(!target)return;
     if(target.hidden)$('#projetos .empty button').click();
@@ -109,14 +179,21 @@
     const [message,end,body]=chapters[n],dot=document.createElement('span');
     dot.className='dot';dot.textContent=end;
     title.replaceChildren(message,dot);summary.textContent=body;
-    $('.stepcount span').textContent='0'+(n+1);
-    if(phase>=0&&!instant()){
-      for(const item of [title,summary,$('.stepcount span')]){
+    digits.textContent=String(n+1).padStart(2,'0');
+    if(phase>=0&&!instant()&&!document.body.classList.contains('paused')){
+      const direction=n>phase?1:-1;
+      for(const item of [title,summary,digits]){
         item.getAnimations().forEach(anim=>anim.cancel());
-        item.animate([{opacity:.4,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:290,easing:'cubic-bezier(.22,.7,.2,1)'});
+        const distance=item===digits?'.33em':'8px';
+        const offset=(direction<0?'-':'')+distance;
+        item.animate([{opacity:.5,transform:'translateY('+offset+')'},{opacity:1,transform:'none'}],{duration:250,easing:'cubic-bezier(.22,.7,.2,1)'});
       }
     }
-    figs.forEach((li,i)=>{li.classList.toggle('next',i>n);li.classList.toggle('now',i===n);buttons[i].setAttribute('aria-pressed',String(n===i))});
+    figs.forEach((li,i)=>{
+      li.classList.toggle('next',i>n);li.classList.toggle('now',i===n);
+      choices[i].setAttribute('aria-pressed',String(n===i));
+      buttons[i].setAttribute('aria-pressed',String(n===i));
+    });
     phase=n;
   }
   const layerNav=$('.camadas');
@@ -196,9 +273,11 @@
     }
     bar.classList.toggle('hide',all.at(-1)<h*.85||current==='inicio'||current==='projetos');
     if(innerWidth>760)window.abMini?.(idx,y/Math.max(1,span));
-    const room=Math.max(1,story.offsetHeight-$('.pin').offsetHeight-$('.mark').offsetTop);
-    const stage=instant()?manualStep:Math.max(0,Math.min(4,Math.floor(-all[ids.indexOf('processo')]/room*5)));
+    const manual=instant();
+    const progress=manual?1:Math.min(1,-all[ids.indexOf('processo')]/space());
+    const stage=manual?manualStep:Math.max(0,Math.min(figs.length-1,Math.floor(progress*figs.length)));
     if(stage!==phase)showStage(stage);
+    printStep(progress,stage,manual);
     if(all[ids.indexOf('entregas')]<h*1.2&&all[ids.indexOf('codigo')]>-50){
       const ys=caps.map(x=>x.getBoundingClientRect().top);
       const anchor=(innerWidth<=760?.51:.42)*h;
@@ -215,6 +294,8 @@
   addEventListener('scroll',requestUpdate,{passive:true});
   addEventListener('resize',requestUpdate);addEventListener('pageshow',requestUpdate);
   new ResizeObserver(requestUpdate).observe(document.body);
+  const measurePaper=new ResizeObserver(()=>{geometry=null;requestUpdate()});
+  [receipt,...figs].forEach(el=>measurePaper.observe(el));
   requestUpdate();
   let num=0;
   function note(delta){
