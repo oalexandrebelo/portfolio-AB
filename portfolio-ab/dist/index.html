@@ -36,6 +36,8 @@
   <script src="dobras.js" defer></script>
   <link rel="stylesheet" href="negocio.css">
   <script src="negocio.js" defer></script>
+  <link rel="stylesheet" href="refino-lp.css">
+  <script src="refino-lp.js" defer></script>
 <!-- metadados -->
 <link rel="canonical" href="https://alexandrebelo.com.br/">
 <meta name="ab:page" content="inicio">
@@ -84,11 +86,12 @@
         <a class="mobile-only" href="#decisoes">Decisões</a>
         <a class="mobile-only" href="#contratar">Proposta</a>
         <a class="mobile-only" href="#duvidas">Dúvidas</a>
+        <button type="button" id="mapa-menu" aria-controls="mapa" aria-expanded="false">Mapa da página <span aria-hidden="true">↗</span></button>
       </div>
     </nav>
 
   </header>
-  <button class="mini" aria-label="Abrir mapa da página" aria-controls="mapa" aria-expanded="false"><canvas width="192" height="108" aria-hidden="true"></canvas></button>
+  <button type="button" class="mini" title="Mapa das seções" aria-label="Mapa das seções" aria-controls="mapa" aria-expanded="false"><canvas width="192" height="108" aria-hidden="true"></canvas></button>
   <nav class="mono" id="mapa" aria-label="Mapa da página" hidden></nav>
   <a href="#contato" class="quick mono">Contato</a>
   <main>
@@ -102,6 +105,7 @@
             <div class="actions">
               <a class="btn solid entry" href="#projetos"><span><svg class="ico"><use href="#grid"/></svg></span>Ver projetos</a>
               <a class="btn clear talk" href="#contratar">Pedir proposta <span aria-hidden="true">↗</span></a>
+              <button type="button" id="hero-filme" class="mono" aria-label="Ver filme da marca, 8 segundos" aria-haspopup="dialog" aria-controls="reel" title="Ver filme da marca · 8 s"><svg class="ico" aria-hidden="true"><use href="#play"/></svg><span>Filme</span></button>
             </div>
           </div>
           <a class="scroll mono" href="#processo"><span class="mouse"></span> Como eu trabalho</a>
@@ -160,6 +164,7 @@
    <label class="finder"><svg class="ico"><use href="#search"/></svg><input aria-label="Buscar projetos" type="search" placeholder="Buscar projeto" autocomplete="off"><kbd>/</kbd></label>
   </div>
   <p class="pintro">No <a href="#obra-lici" class="under">AB-LICI</a>, a IA localiza requisitos em editais. No <a href="#obra-gestor" class="under">AB-GESTOR</a>, o painel mostra quais equipamentos precisam de atenção.</p>
+   <p class="orienta-projetos">Use <strong>Detalhes</strong> para ver as decisões de design. Onde houver acesso público, a imagem abre o projeto.</p>
   <div class="gallerybar">
     <div class="filters mono" role="group" aria-label="Filtrar por categoria">
       <button aria-pressed="true" data-filter="">Todos</button>
@@ -331,7 +336,7 @@
       <div class="controls mono"><span id="notepos">01 / 03</span><button id="prevnote" aria-label="Decisão anterior">‹</button><button id="nextnote" aria-label="Próxima decisão">›</button></div>
     </div>
     <div class="note-track" aria-live="polite">
-      <figure><div class="case-idea"><p class="mono label">AB-LICI / Licitações</p><h3>Onde está escrito esse requisito?</h3><p>Na leitura de um edital, uma resposta da IA é só o começo. Eu deixo o documento original por perto para que a equipe confira o trecho antes de enviar a proposta.</p></div><figcaption><a class="under mono" href="#obra-lici">Ver AB-LICI</a></figcaption></figure>
+      <figure><div class="case-idea"><p class="mono label">AB-LICI / Licitações</p><h3>Onde está escrito esse requisito?</h3><p>Na leitura de um edital, uma resposta da IA é só o começo. Eu deixo o documento original por perto para que a equipe confira o trecho antes de enviar a proposta.</p></div><figcaption><a class="under mono" href="#obra-lici">Ver AB-LICI</a><button type="button" id="examinar" class="mono" aria-haspopup="dialog" aria-controls="trecho">Conferir um exemplo +</button></figcaption></figure>
       <figure hidden><div class="case-idea"><p class="mono label">Dominet / Internet por fibra</p><h3>A fibra chega à minha rua?</h3><p>Antes de comparar planos, eu quero saber se posso contratar o serviço. Por isso, aproximo a consulta de cobertura da escolha do plano.</p></div><figcaption><a class="under mono" href="#obra-dominet">Ver Dominet</a></figcaption></figure>
       <figure hidden><div class="case-idea"><p class="mono label">DoneFitt / Treino</p><h3>Entre duas séries, o que você quer ver?</h3><p>Priorizo a última carga e o próximo exercício. Se a pessoa só tem alguns segundos, o relatório do mês pode esperar.</p></div><figcaption><a class="under mono" href="#obra-fitt">Ver DoneFitt</a></figcaption></figure>
     </div>
@@ -360,7 +365,7 @@
               <button type="button" aria-pressed="false">Conexão</button>
               <button type="button" aria-pressed="true">Criação</button>
             </div>
-            <button id="watch" type="button" class="mono"><svg class="ico"><use href="#play"/></svg> Filme · 8s</button>
+            <button id="watch" type="button" class="mono" aria-haspopup="dialog" aria-controls="reel"><svg class="ico"><use href="#play"/></svg> Filme · 8s</button>
           </div>
           <p class="meaning" aria-live="polite">O cérebro na palma da mão representa as duas partes do meu trabalho. Eu penso a solução com você e a construo até funcionar.</p>
         </div>
@@ -400,22 +405,31 @@
    <div class="offerhead"><h2>O que você quer<br>automatizar<span class="dot">?</span></h2><p>Escolha a tarefa. Eu preparo uma proposta com o escopo, o prazo e o investimento para testar a solução na sua empresa.</p></div>
    <div class="ticket">
     <div class="offerlead">
-      <div class="display-mode mono" role="group" aria-label="Objetivo do projeto"><button type="button" aria-pressed="true" aria-controls="plano" data-body="Sua equipe responde às mesmas perguntas todos os dias. Eu crio um assistente que consulta as informações da empresa e encaminha as exceções." data-list="Perguntas mais frequentes|Fontes de resposta aprovadas|Conexão com o canal de atendimento|Transferência para a equipe|Teste com conversas representativas" data-message="organizar o atendimento com IA.">Atender</button><button type="button" aria-pressed="false" aria-controls="plano" data-body="Conferir contratos, pedidos ou propostas leva horas. Eu organizo os dados para sua equipe revisar cada informação ao lado da fonte." data-list="Escolha dos documentos|Campos e critérios de leitura|Extração com indicação da fonte|Tela de conferência e correção|Teste de precisão com a equipe" data-message="usar IA para analisar documentos.">Analisar</button><button type="button" aria-pressed="false" aria-controls="plano" data-body="O mesmo pedido passa por mensagens, planilhas e sistemas. Eu conecto essas etapas para reduzir a digitação e manter as aprovações necessárias." data-list="Mapa do processo atual|Acessos e sistemas envolvidos|Regras de execução e aprovação|Tratamento de erros e duplicidades|Registro das operações" data-message="integrar sistemas e automatizar tarefas.">Integrar</button></div>
+      <div class="display-mode mono" role="group" aria-label="Objetivo do projeto"><button type="button" aria-pressed="true" aria-controls="plano prova-objetivo" data-body="Sua equipe responde às mesmas perguntas todos os dias. Eu crio um assistente que consulta as informações da empresa e encaminha as exceções." data-list="Perguntas mais frequentes|Fontes de resposta aprovadas|Conexão com o canal de atendimento|Transferência para a equipe|Teste com conversas representativas" data-message="organizar o atendimento com IA." data-objetivo="atender">Atender</button><button type="button" aria-pressed="false" aria-controls="plano prova-objetivo" data-body="Conferir contratos, pedidos ou propostas leva horas. Eu organizo os dados para sua equipe revisar cada informação ao lado da fonte." data-list="Escolha dos documentos|Campos e critérios de leitura|Extração com indicação da fonte|Tela de conferência e correção|Teste de precisão com a equipe" data-message="usar IA para analisar documentos." data-objetivo="analisar">Analisar</button><button type="button" aria-pressed="false" aria-controls="plano prova-objetivo" data-body="O mesmo pedido passa por mensagens, planilhas e sistemas. Eu conecto essas etapas para reduzir a digitação e manter as aprovações necessárias." data-list="Mapa do processo atual|Acessos e sistemas envolvidos|Regras de execução e aprovação|Tratamento de erros e duplicidades|Registro das operações" data-message="integrar sistemas e automatizar tarefas." data-objetivo="integrar">Integrar</button></div>
       <div id="plano" aria-live="polite" aria-atomic="true"><div class="offername">Atender<span class="dot">.</span></div>
       <p class="offerintro">Sua equipe responde às mesmas perguntas todos os dias. Eu crio um assistente que consulta as informações da empresa e encaminha as exceções.</p></div>
       <details class="effort">
         <summary>Quanto tempo essa tarefa ocupa?</summary>
         <div class="effort-grid">
-          <label>Vezes por mês<input id="volume" type="number" inputmode="numeric" min="1" max="1000000" step="1" placeholder="Ex. 120"></label>
-          <label>Minutos por vez<input id="minutes" type="number" inputmode="numeric" min="1" max="43200" step="1" placeholder="Ex. 5"></label>
+          <label>Vezes por mês<input id="volume" type="number" inputmode="numeric" min="1" max="1000000" step="1" placeholder="Ex. 120" aria-describedby="effort-note"></label>
+          <label>Minutos por vez<input id="minutes" type="number" inputmode="numeric" min="1" max="43200" step="1" placeholder="Ex. 5" aria-describedby="effort-note"></label>
         </div>
-        <output for="volume minutes" id="hours" class="mono" aria-live="polite">Preencha os dois campos.</output>
-        <label class="attach"><input type="checkbox" id="share-hours" disabled>Incluir a estimativa no WhatsApp</label>
+        <div class="effort-results">
+          <output for="volume minutes" id="hours" class="mono" aria-live="polite">Preencha os dois campos.</output>
+          <span id="hours-year" class="mono" aria-live="polite" hidden></span>
+        </div>
+        <p id="effort-note">O cálculo usa os dados que você informou. O total anual supõe o mesmo volume por 12 meses.</p>
+        <label class="attach"><input type="checkbox" id="share-hours" disabled>Incluir o esforço mensal no WhatsApp</label>
       </details>
     </div>
     <div class="offerbody">
       <p class="mono">O que está incluído</p>
       <ol class="mono"><li>Perguntas mais frequentes</li><li>Fontes de resposta aprovadas</li><li>Conexão com o canal de atendimento</li><li>Transferência para a equipe</li><li>Teste com conversas representativas</li></ol>
+      <div id="prova-objetivo" class="goal-evidence">
+        <a id="proof-project" href="#obra-mente" class="mono">Projeto · Master Mente</a>
+        <p id="proof-context">Agenda para organizar o atendimento da recepção.</p>
+        <a id="proof-reading" href="/blog">Ler no Caderno AB</a>
+      </div>
       <div class="offeractions">
         <a href="https://wa.me/5564999271254?text=Oi%2C%20Alexandre!%20Quero%20organizar%20o%20atendimento%20com%20IA." target="_blank" rel="noopener" class="btn white">Pedir proposta ↗</a>
         <a href="#contato" class="under mono">Outro projeto</a>
@@ -488,6 +502,24 @@
     </div>
     </div>
   </footer>
+  <dialog id="trecho" aria-labelledby="ex-titulo">
+ <div class="ex-head"><img src="media/marca.svg" alt="" width="52"><button type="button" id="fechar-trecho" aria-label="Fechar exemplo" autofocus>×</button></div>
+ <div class="ex-body">
+  <p class="label mono"><svg class="ico"><use href="#burst"/></svg> AB-LICI / Exemplo ilustrativo</p>
+  <h2 id="ex-titulo">Dá para conferir a resposta<span class="dot">?</span></h2>
+  <p>Escolha uma pergunta para localizar o trecho que sustenta a resposta. Usei um edital fictício para mostrar a lógica de conferência.</p>
+  <div class="ex-tabs mono" role="group" aria-label="Selecionar pergunta">
+    <button type="button" aria-pressed="true">Prazo</button><button type="button" aria-pressed="false">Documento</button><button type="button" aria-pressed="false">Canal</button>
+  </div>
+  <div class="ex-answer" aria-live="polite"><p id="ex-pergunta">Até quando posso participar?</p><strong id="ex-resposta">Até as 14h de 27 de março, no horário de Brasília.</strong></div>
+  <div class="ex-page"><p class="mono">Edital fictício / Item 4.2</p>
+   <p>As propostas serão recebidas <mark>até as 14h de 27 de março, no horário de Brasília</mark>, exclusivamente <mark>pelo portal eletrônico de compras</mark>. Cada proposta deverá incluir <mark>a declaração de capacidade técnica</mark>.</p>
+   <p class="mono">Fonte / Página 03</p>
+  </div>
+  <p>Antes do envio, a equipe compara o trecho com o edital vigente e verifica se houve retificações.</p>
+  <button type="button" id="levar-plano" class="btn solid">Quero analisar documentos</button>
+ </div>
+</dialog>
   <dialog id="detalhes" aria-labelledby="case-title">
     <div class="drawer">
       <div class="caption mono"><span id="case-meta"></span><button class="dismiss" aria-label="Fechar projeto"><svg class="ico"><use href="#close"/></svg></button></div>
@@ -566,12 +598,12 @@
       </div>
     </dialog>
 
-  <dialog id="reel" aria-label="Inteligência em trajetória"><button class="dismiss" aria-label="Fechar filme">×</button><video controls playsinline muted preload="none" src="media/filme.mp4" aria-label="A marca AB se transforma em partículas e forma um cérebro. Filme sem áudio."></video></dialog>
+  <dialog id="reel" aria-label="Inteligência em trajetória"><button type="button" class="dismiss" aria-label="Fechar filme" autofocus>×</button><video controls playsinline muted preload="none" src="media/filme.mp4" aria-label="A marca AB se transforma em partículas e forma um cérebro. Filme sem áudio."></video></dialog>
   <dialog id="uso" aria-labelledby="usetitle">
     <div class="drawer"><form method="dialog"><button class="dismiss" aria-label="Fechar">×</button></form>
     <h2 id="usetitle">Uso e privacidade<span class="dot">.</span></h2>
     <div class="case-text"><p>Esta página apresenta meu trabalho. As marcas e os conteúdos dos projetos pertencem aos respectivos titulares. As capturas retratam as páginas públicas em dezembro de 2026 e podem diferir da versão atual.</p>
-      <p>A busca funciona no seu navegador. O texto do contato só vai para o WhatsApp quando você pede para abri-lo. Uso o Web Analytics da Vercel para acompanhar as visitas. Quando a coleta adicional está ativa, conto aberturas de projetos, seções vistas e cliques por dia, sem salvar o que você digita. Respeito os sinais DNT e GPC.</p>
+      <p>A busca e o cálculo de esforço funcionam neste navegador. Ao abrir o WhatsApp, você pode revisar a mensagem antes de enviar. A estimativa mensal entra na mensagem quando você seleciona essa opção. Uso o Web Analytics da Vercel para acompanhar as visitas. Quando a coleta adicional está ativa, conto aberturas de projetos, seções vistas e cliques por dia, sem salvar o que você digita. Respeito os sinais DNT e GPC.</p>
       <p>Sites externos e a plataforma de hospedagem têm suas próprias políticas de dados. Para dúvidas, escreva para <a class="under" href="mailto:contato@alexandrebelo.com.br">contato@alexandrebelo.com.br</a>.</p>
     </div></div>
   </dialog>

@@ -1,3 +1,10 @@
+// Enquanto a gestão fica na prévia privada, as telas e APIs antigas não recebem tráfego.
+const editorOnly = [
+  "/blog/admin/:path*", "/blog/gestao", "/blog/gestao.html",
+  "/blog/gestao.css", "/blog/gestao.js", "/blog/gestao-core.mjs",
+  "/api/blog/posts/:path*", "/api/caderno/editor/:path*", "/api/caderno/session/:path*",
+];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   typescript: {
@@ -12,6 +19,7 @@ const nextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
+        ...editorOnly.map(source => ({ source, destination: "/api/editorial-indisponivel" })),
         { source: "/", destination: "/api/portfolio" },
         { source: "/.well-known/search", destination: "/api/search" },
         { source: "/llms.txt", destination: "/api/llms" },
@@ -58,7 +66,6 @@ const nextConfig = {
         destination: "https://alexandrebelo.com.br/:path*",
         permanent: true,
       },
-      { source: "/blog/admin/:path*", destination: "/blog/gestao.html", permanent: false },
       { source: "/blog/decisoes-de-interface.html", destination: "/decisoes.html", permanent: true },
       { source: "/blog/ferramentas-de-ia.html", destination: "/caderno.html", permanent: true },
       { source: "/index.html", destination: "/", permanent: true },

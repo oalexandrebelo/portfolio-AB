@@ -21,7 +21,7 @@
   mapButton.onclick=()=>{map.hidden=!map.hidden;mapButton.setAttribute('aria-expanded',String(!map.hidden));if(!map.hidden)map.querySelector('a[aria-current]')?.focus({preventScroll:true})};
   document.addEventListener('click',e=>{if(!e.target.closest('.menu,.mini,#mapa'))close()});
   document.addEventListener('focusin',e=>{if(!e.target.closest('.dock,.mini,#mapa'))close()});
-  document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!map.hidden)mapButton.focus();else if(menu.getAttribute('aria-expanded')==='true')menu.focus();close()});
+  document.addEventListener('keydown',e=>{if(e.key!=='Escape'||e.defaultPrevented)return;if(!map.hidden)mapButton.focus();else if(menu.getAttribute('aria-expanded')==='true')menu.focus();close()});
   let anim=0;
   function stop(){cancelAnimationFrame(anim);anim=0}
   for(const ev of ['wheel','pointerdown','touchstart','keydown','popstate','hashchange'])addEventListener(ev,stop,{passive:true});
@@ -288,16 +288,22 @@
   const plans=$$('.offerlead button'), card=$('#plano');
   const effort=$('.effort'),volume=$('#volume'),minutes=$('#minutes'),include=$('#share-hours');
   const format=new Intl.NumberFormat('pt-BR');
+  const annual=$('#hours-year');
   const timeByPlan=new Map();
   let activePlan=plans.find(btn=>btn.getAttribute('aria-pressed')==='true');
+  function durationLabel(total){
+    const hours=Math.floor(total/60),remainder=total%60;
+    return [hours?format.format(hours)+' h':'',remainder?remainder+' min':''].filter(Boolean).join(' ');
+  }
   function estimate(){
     const times=volume.valueAsNumber,duration=minutes.valueAsNumber;
     const valid=[volume,minutes].every(el=>el.value!==''&&el.validity.valid);
     const total=valid?times*duration:0;
-    const hours=Math.floor(total/60),remainder=total%60;
-    const durationText=[hours?format.format(hours)+' h':'',remainder?remainder+' min':''].filter(Boolean).join(' ');
+    const durationText=durationLabel(total);
     $('#hours').textContent=valid?durationText+' por mês hoje':
       [volume,minutes].some(el=>!el.validity.valid)?'Use quantidades inteiras positivas dentro dos limites.':'Preencha os dois campos.';
+    annual.hidden=!valid;
+    annual.textContent=valid?durationLabel(total*12)+' por ano no ritmo informado':'';
     include.disabled=!valid;
     if(!valid)include.checked=false;
     const message='Oi, Alexandre! Quero '+activePlan.dataset.message;
@@ -338,8 +344,20 @@
     emit('contact_click',{channel:'briefing'});
   };
   const reel=$('#reel'),clip=$('#reel video');
-  $('#watch').onclick=()=>{reel.showModal();clip.currentTime=0;clip.play().catch(()=>{clip.controls=true})};
-  $('#reel button').onclick=()=>reel.close();reel.onclose=()=>clip.pause();
+  let reelOpener;
+  for (const trigger of [$('#hero-filme'),$('#watch')]) {
+    trigger.addEventListener('click',()=>{
+      reelOpener=trigger;
+      reel.showModal();
+      clip.currentTime=0;
+      clip.play().catch(()=>{clip.controls=true});
+    });
+  }
+  $('#reel button').onclick=()=>reel.close();
+  reel.addEventListener('close',()=>{
+    clip.pause();
+    reelOpener?.focus({preventScroll:true});
+  });
   $('.usage').onclick=()=>$('#uso').showModal();
   $('.copy-mail').onclick=async()=>{
     const out=$('.copied'),mail=$('.reach a');
