@@ -18,12 +18,12 @@
   let w,h,dpr,progress=0,grow=0,iris=0,boost=0,pressed=false,mode=false,dirty=true;
   let clock=0,prev=0,raf=0,paused=less.matches,onscreen=true,px=0,py=0,mx=0,my=0,drawOnce=true;
   const words=[
-    'ALEXANDRE BELO   /   DESIGN E ENGENHARIA   *   ',
+    'ALEXANDRE BELO   /   IA E AUTOMAÇÃO   *   ',
     'DESIGN DE PRODUTO   +   PESQUISA DE UX   +   ',
     'NEXUX LEND   /   AB-LICI   /   AB-GESTOR   /   DONEFITT   /   ',
-    'PESQUISA   :   DESIGN   :   CÓDIGO   :   ',
-    'ALEXANDRE BELO   —   DESIGN E TECNOLOGIA   /   ',
-    'DESIGN E ENGENHARIA  <>  ALEXANDRE BELO  <>  ',
+    'PESQUISA   /   PROTÓTIPO   /   TESTE   :   ',
+    'ALEXANDRE BELO   —   INTELIGÊNCIA ARTIFICIAL   /   ',
+    'IA E AUTOMAÇÃO  <>  ALEXANDRE BELO  <>  ',
     'INTERFACE   —   DADOS   —   INTELIGÊNCIA   —   '
   ];
   const codes='...:++/..01::#*+=%/{}-.:*.', font='DM, monospace';
@@ -44,7 +44,7 @@
   // Na aproximação, as voltas têm menos letras. A troca gradual mantém
   // os intervalos tipográficos quando os caracteres passam perto da câmera.
   const rows=27;
-  const fronts=['ALEXANDRE BELO   /   ','AB-LICI   /   ','DESIGN E ENGENHARIA   +   ','PESQUISA DE UX   /   '];
+  const fronts=['ALEXANDRE BELO   /   ','AB-LICI   /   ','IA E AUTOMAÇÃO   +   ','PESQUISA DE UX   /   '];
   for(let row=0;row<rows;row++){
     const main=row%5!==1 && row%5!==4;
     const scale=main?(row%3===0?1.07:1):.83;

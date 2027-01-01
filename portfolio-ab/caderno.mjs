@@ -28,6 +28,7 @@ export function articleHTML({post:p,file}) {
   const href=canonical+'/'+file;
   const schema={'@context':'https://schema.org','@type':'BlogPosting',headline:p.title,
     description:p.description,datePublished:p.published_at,author:{'@type':'Person',name:'Alexandre Belo',url:canonical+'/'},
+    isPartOf:{'@type':'Blog','@id':canonical+'/blog#caderno',name:'Caderno AB',url:canonical+'/blog'},
     mainEntityOfPage:href,inLanguage:'pt-BR',keywords:p.tags, image:canonical+'/media/ab-portfolio.jpg'};
   let count=0;const toc=[];
   const content=renderMarkdown(p.content).replace(/<h2>(.*?)<\/h2>/g,(_,text)=>{
@@ -39,6 +40,8 @@ export function articleHTML({post:p,file}) {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escape(p.title)} | Caderno AB</title>
 <link rel="canonical" href="${href}"><meta name="description" content="${escape(p.description)}">
+<meta name="author" content="Alexandre Belo"><meta property="article:published_time" content="${p.published_at}">
+<meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Caderno AB">
 <meta property="og:title" content="${escape(p.title)}"><meta property="og:type" content="article">
 <meta property="og:url" content="${href}"><meta property="og:description" content="${escape(p.description)}">
 <meta property="og:image" content="${canonical}/media/ab-portfolio.jpg">
@@ -48,11 +51,11 @@ export function articleHTML({post:p,file}) {
 <header><a class="brand-ab" href="/"><img src="/media/marca.svg" alt="Alexandre Belo" width="62" height="35"></a>
 <nav><a href="/blog">Caderno</a><a href="/#projetos">Projetos</a><a href="/#contato">Contato ↗</a></nav></header>
 <progress aria-label="Progresso de leitura" max="1" value="0"></progress>
-<main><article><div class="ed-head"><p class="meta">Alexandre Belo &nbsp; / &nbsp; <time datetime="${p.published_at}">${p.published_at.split('-').reverse().join('/')}</time> &nbsp; / &nbsp; ${minutes(p)} min</p>
+<main><article><div class="ed-head"><p class="meta"><a href="/#sobre" rel="author">Alexandre Belo</a> &nbsp; / &nbsp; <time datetime="${p.published_at}">${p.published_at.split('-').reverse().join('/')}</time> &nbsp; / &nbsp; ${minutes(p)} min</p>
 <h1>${escape(p.title)}</h1><p>${escape(p.description)}</p></div>
 <div class="reader"><aside>${toc.length?'<nav aria-label="Neste artigo"><b class="meta">Neste artigo</b>'+toc.join('')+'</nav>':''}</aside>
 <div class="body-post">${content}</div></div></article></main>
-<footer><a href="/blog">← Todas as leituras</a><a href="/#contratar">Fale sobre seu projeto ↗</a></footer></body></html>`;
+<footer><a href="/blog">← Voltar ao blog</a><a href="/#contratar">Pedir proposta ↗</a></footer></body></html>`;
 }
 
 export function publishPosts(source, dest) {
@@ -68,9 +71,11 @@ export function publishPosts(source, dest) {
   }
   save('blog/artigos.json',JSON.stringify(rows.map(r=>r.post)));
   save('blog/indice.json',JSON.stringify(index.map(({content,...meta})=>meta)));
-  const cards=index.slice(0,3).map(({title,href,description,minutes})=>{
+  const cards=index.slice(0,3).map(({title,href,description,minutes,tags,published_at},i)=>{
     const text=escape(title),last=/[?!.]$/.test(text)?text.slice(-1):'';
-    return '<a class="article-link" data-deck="'+escape(description)+'" href="'+href+'"><h2>'+
+    const info='data-index="'+String(i+1).padStart(2,'0')+'" data-tag="'+escape(tags[0]||'Produto')+
+      '" data-date="'+published_at+'" data-minutes="'+minutes+'" data-deck="'+escape(description)+'"';
+    return '<a class="article-link" '+info+' href="'+href+'"><h2>'+
       (last?text.slice(0,-1)+'<span class="dot">'+last+'</span>':text)+'</h2><span class="under">Ler · '+minutes+' min</span></a>';
   });
   const landing=read('ab-inicio.html');

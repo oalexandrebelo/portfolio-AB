@@ -31,4 +31,10 @@ O editor funciona sem credenciais do banco. A Vercel executa `node portfolio-ab/
 
 O arquivo `portfolio-ab/dist/media/trajeto.bin` traz os pares de pontos do AB e da mão com o cérebro. Para reproduzi-lo a partir do pacote V11, execute `node portfolio-ab/arte/compactar-v11.mjs /caminho/para/assets/data/particles.bin` na raiz. O arquivo já gerado acompanha o código. O monograma do menu permanece fixo.
 
-A seção de atividade é um recorte de 2026. Os commits públicos e o total de contribuições do perfil se sobrepõem. Mantenha as duas origens separadas e preserve a indicação de dias sem informação quando atualizar a visualização.
+O gráfico histórico de atividade de 2026 fica apenas no repositório. A página direciona ao perfil no rodapé e o leitor de código só inicia sob demanda. As fontes dos artigos e os links da gestão editorial são independentes da exibição desse gráfico.
+
+## Fluxo comercial
+
+A página apresenta o processo de design, os projetos, os serviços de IA e a proposta. O recibo usa a mesma coleção de cinco etapas para o avanço por rolagem e por teclado. Cada opção de serviço em `index.html` reúne o texto, as cinco entregas e a frase usada no link para WhatsApp. Não inclua dados de clientes nessas frases.
+
+O menu **Blog** abre `/blog`. A âncora `#caderno` mostra as três leituras mais recentes na página principal. A primeira visita sem âncora exibe a marca enquanto os recursos chegam. O movimento respeita a preferência de redução e pode ser interrompido com um toque, uma tecla ou a rolagem.

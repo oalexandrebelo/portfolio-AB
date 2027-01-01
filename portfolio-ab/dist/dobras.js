@@ -12,7 +12,7 @@
     open.type='button';open.className='note-shot';
     open.setAttribute('aria-label','Detalhes de '+link.textContent.replace(/^Ver /,''));
     shot.alt='';shot.loading='lazy';shot.src=src.getAttribute('src');
-    text.className='mono';text.textContent='Abrir projeto ↗';
+    text.className='mono';text.textContent='Ver detalhes +';
     open.append(shot,text);open.onclick=()=>link.click();figure.append(open);
   }
 
@@ -24,6 +24,13 @@
     const h=link.querySelector('h2'),body=document.createElement('div');
     const p=document.createElement('p');p.className='article-deck';p.textContent=link.dataset.deck||titles[i]||'';
     h.replaceWith(body);body.append(h,p);
+    const tag=document.createElement('span');
+    tag.className='mono topic';
+    tag.textContent=(link.dataset.index||String(i+1).padStart(2,'0'))+' / '+(link.dataset.tag||'Caderno AB');
+    body.prepend(tag);
+    const arrow=document.createElement('span');
+    arrow.className='read-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='↗';
+    link.append(arrow);
   });
   const clean=value=>value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
   const field=$('.faq-find input'),results=$('.faq-status output'),expand=$('.faq-status button');
@@ -56,12 +63,12 @@
   const paper='#f5f4ef', ink='#101116', gallery='#101115';
   const borders=[
     ['#projetos',paper,gallery,'NEXUX LEND   AB-LICI   AB-GESTOR   DONEFITT   PROJETOS   GO   '],
-    ['#decisoes',gallery,paper,'PESQUISA   PRAZO   ESCOLHA   TREINO   DESIGN   EXPERIÊNCIA   '],
+    ['#decisoes',gallery,paper,'PESQUISA   DADOS   ESCOLHA   IA   DESIGN   EXPERIÊNCIA   '],
     ['#entregas',paper,ink,'AB   PESQUISA   PROTÓTIPO   AGENTES   DADOS   CÓDIGO   TESTES   '],
-    ['#contratar',ink,paper,'ALEXANDRE BELO   CRIAR   EVOLUIR   ESCOPO   PRAZO   '],
+    ['#contratar',ink,paper,'ALEXANDRE BELO   ANÁLISE   INTEGRAÇÃO   ESCOPO   PRAZO   '],
     ['#duvidas',paper,ink,'?   EQUIPE   MÉTODO   PRAZO   CÓDIGO   IA   PRODUTO   ?   '],
-    ['#caderno',ink,paper,'CADERNO AB   INTERFACE   EXPERIÊNCIA   PESQUISA   FERRAMENTAS   '],
-    ['#atividade',paper,ink,'GIT   COMMIT   DESIGN   REPOSITÓRIO   DESENVOLVIMENTO   '],
+    ['#caderno',ink,paper,'BLOG   CADERNO AB   AUTOMAÇÃO   EXPERIÊNCIA   IA   FERRAMENTAS   '],
+    ['#contato',paper,ink,'ALEXANDRE BELO   SUA EQUIPE   INTELIGÊNCIA ARTIFICIAL   AUTOMAÇÃO   '],
     ['.foot-paper',ink,paper,'ALEXANDRE BELO   CONTATO   AB   DESIGN DE PRODUTO   GOIÁS   BR   ']
   ];
   const scenes=new Map(),seen=new Set();
@@ -142,9 +149,9 @@
       if(!paused()&&entry.boundingClientRect.top>=0)entry.target.classList.add('view-reveal');
     }
   },{rootMargin:'0% 0% -4% 0%'});
-  all('.heading,.project,.notetop,.about h2,#entregas h2,.cap-list article,.ab-source-intro,.offerhead,.ticket,.article-link,.gh-heading,.brief').forEach(el=>intro.observe(el));
+  all('.heading,.project,.notetop,.about h2,#entregas h2,.cap-list article,.offerhead,.ticket,.article-link,.fale,.caderno-title,.profile-links').forEach(el=>intro.observe(el));
 
-  const plans=all('.offeractions button');
+  const plans=all('.offerlead button');
   plans.forEach(btn=>btn.addEventListener('click',()=>{
     if(paused())return;
     all('.offerbody li').forEach((el,i)=>{
@@ -153,14 +160,7 @@
     });
   }));
 
-  const input=$('#challenge');
   for(const item of all('.article-link'))item.addEventListener('focus',()=>item.classList.remove('view-reveal'));
-  input.oninput=()=>input.setCustomValidity('');
-  $('#briefing').addEventListener('submit',e=>{
-    if(!input.value.trim()){
-      e.preventDefault();input.setCustomValidity('Escreva uma frase sobre seu projeto.');input.reportValidity();
-    }
-  },true);
 
   // O título tipográfico ganha cor de acordo com a posição do leitor.
   const text=$('#lettering'),pen=text.getContext('2d');

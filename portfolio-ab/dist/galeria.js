@@ -105,13 +105,13 @@ const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 const format=n=>String(n).padStart(2,'0');
 const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const search=$('.finder input'),filters=$$('[data-filter]');
-const queryIndex=items.map((el,i)=>clean([el.textContent,data[i].name.replace(/[^\p{L}\d]/gu,''),data[i].field,el.querySelector('a')?.hostname||'',data[i].detail].join(' ')));
+const queryIndex=items.map((el,i)=>clean([el.textContent,data[i].name.replace(/[^\p{L}\d]/gu,''),data[i].field,el.querySelector('a')?.hostname||'',data[i].detail,data[i].note].join(' ')));
 let category='';
 function filter(){
-  const tokens=clean(search.value).split(/\s+/);
+  const tokens=clean(search.value).replace(/\binteligencia artificial\b/g,'ia').split(/\s+/);
   let total=0;
   items.forEach((el,i)=>{
-    el.hidden=(category!==''&&el.dataset.kind!==category)||!tokens.every(t=>queryIndex[i].includes(t));
+    el.hidden=(category!==''&&el.dataset.kind!==category)||!tokens.every(t=>t==='ia'?/\b(?:ia|inteligencia artificial)\b/.test(queryIndex[i]):queryIndex[i].includes(t));
     if(!el.hidden)total++;
   });
   filters.forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===category));

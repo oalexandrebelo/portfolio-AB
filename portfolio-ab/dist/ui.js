@@ -9,7 +9,7 @@
   clock();setInterval(clock,1000);
   const emit=(event,fields)=>document.dispatchEvent(new CustomEvent('ab:portfolio',{detail:{event,...fields}}));
   const menu=$('.menu'),mapButton=$('.mini'),map=$('#mapa'),bar=$('.quick'),story=$('.story');
-  const sections={inicio:'Início',processo:'Processo',projetos:'Projetos',decisoes:'Decisões',sobre:'Sobre',entregas:'Serviços',codigo:'Código',contratar:'Contratar',duvidas:'Dúvidas',caderno:'Blog',atividade:'GitHub',contato:'Contato'};
+  const sections={inicio:'Início',processo:'Processo',projetos:'Projetos',decisoes:'Decisões',sobre:'Sobre',entregas:'Serviços',contratar:'Contratar',duvidas:'Dúvidas',caderno:'Blog',contato:'Contato'};
   const ids=Object.keys(sections);
   ids.forEach((id,index)=>{
     let a=document.createElement('a');a.href='#'+id;a.textContent=sections[id];
@@ -24,7 +24,7 @@
   document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!map.hidden)mapButton.focus();else if(menu.getAttribute('aria-expanded')==='true')menu.focus();close()});
   let anim=0;
   function stop(){cancelAnimationFrame(anim);anim=0}
-  for(const ev of ['wheel','touchstart','keydown'])addEventListener(ev,stop,{passive:true});
+  for(const ev of ['wheel','pointerdown','touchstart','keydown','popstate','hashchange'])addEventListener(ev,stop,{passive:true});
   function go(id){
     const el=document.getElementById(id);
     if(!el)return;
@@ -47,6 +47,7 @@
     const h=a.getAttribute('href');
     if(!h)return;
     if(!h.startsWith('#')){
+      if(h==='/blog')emit('nav_click',{target:'caderno'});
       if(a.closest('.project'))emit('project_link',{name:a.closest('.project').id,destination:a.hostname});
       else if(a.hostname==='wa.me'||a.protocol==='mailto:')emit('contact_click',{channel:a.hostname||'email'});
       return;
@@ -71,19 +72,13 @@
      a.onpointerleave=()=>{clearInterval(tick);a.textContent=name};
   });
   const title=$('#how-title'),summary=$('.how p:not(.mono)');
-  const chapters=[
-    ['Por onde começar','?', 'No AB-LICI, comecei pela rotina de quem lê editais. A primeira pergunta da equipe era simples. Ainda dá tempo de participar?'],
-    ['Primeiro, o prazo','.', 'Levei a data de encerramento para a lista de oportunidades. Assim, quem está na triagem consegue descartar um edital vencido sem abrir o documento.'],
-    ['O que vale a leitura','?', 'Depois do prazo, vem o interesse da empresa. Desenhei filtros para a equipe separar as oportunidades que fazem sentido para ela.'],
-    ['Onde a IA ajuda','?', 'Usei a IA para localizar exigências em documentos longos. Deixei a avaliação de cada requisito com quem prepara a proposta.'],
-    ['A decisão é da equipe','.', 'Antes de participar, a equipe pode conferir o trecho no edital original. É assim que eu projeto com IA quando uma decisão exige precisão.']
-  ];
+  const chapters=figs.map(item=>[item.dataset.title,'?',item.dataset.paragraph]);
   const marker=$('.mark'),pin=$('.pin'),slip=$('.slip'),receipt=$('.receipt');
-  const count=$('.stepcount'),digits=count.querySelector('span'),caseLink=$('.case-lici');
+  const count=$('.stepcount'),digits=count.querySelector('span');
   const controls=document.createElement('div');
   controls.className='stage-rail mono';
   controls.setAttribute('role','group');
-  controls.setAttribute('aria-label','Etapas do AB-LICI');
+  controls.setAttribute('aria-label','Etapas de um projeto de IA');
   count.removeAttribute('aria-hidden');
   digits.setAttribute('aria-hidden','true');
   count.append(controls);
@@ -94,7 +89,7 @@
   function jumpToStep(i){
     stop();manualStep=i;
     if(!instant()){
-      const progress=i===figs.length-1 ? .97 : (i+.15)/figs.length;
+      const progress=(i+.42)/figs.length;
       const top=scrollY+marker.getBoundingClientRect().top+space()*progress;
       scrollTo({top,behavior:'instant'});
     }
@@ -104,7 +99,7 @@
     const choice=document.createElement('button');
     choice.type='button';
     choice.textContent=String(i+1).padStart(2,'0');
-    choice.setAttribute('aria-controls','how-title');
+    choice.setAttribute('aria-controls','how-title como-explico');
     choice.setAttribute('aria-label','Etapa '+(i+1)+', '+li.querySelector('div').firstChild.textContent);
     choice.onclick=()=>jumpToStep(i);
     choice.onkeydown=event=>{
@@ -120,7 +115,13 @@
   const buttons=figs.map((li,i)=>{
     const b=choices[i].cloneNode(false);
     b.setAttribute('aria-label','Ler '+li.querySelector('div').firstChild.textContent);
-    b.onclick=()=>{choices[i].focus({preventScroll:true});jumpToStep(i)};
+    b.onclick=()=>jumpToStep(i);
+    b.onkeydown=e=>{
+      const to={ArrowDown:i+1,ArrowUp:i-1,Home:0,End:figs.length-1}[e.key];
+      if(to==null)return;
+      e.preventDefault();const index=Math.max(0,Math.min(figs.length-1,to));
+      buttons[index].focus({preventScroll:true});jumpToStep(index);
+    };
     li.appendChild(b);return b;
   });
 
@@ -137,7 +138,10 @@
     target.querySelector('.case-btn').click();
     if(invoker&&invoker!==document.body)$('#detalhes').addEventListener('close',()=>invoker.focus({preventScroll:true}),{once:true});
   }
-  $('.case-lici').onclick=()=>openCase('obra-lici');
+  $('#projetos .pintro').addEventListener('click',e=>{
+    const a=e.target.closest('a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();e.stopPropagation();openCase(a.hash.slice(1));
+  });
   $('.note-track').addEventListener('click',e=>{
     const a=e.target.closest('a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
     e.preventDefault();e.stopPropagation();openCase(a.hash.slice(1));
@@ -160,6 +164,7 @@
       li.classList.toggle('next',i>n);li.classList.toggle('now',i===n);
       choices[i].setAttribute('aria-pressed',String(n===i));
       buttons[i].setAttribute('aria-pressed',String(n===i));
+      li.querySelector('i').textContent=i===n?'●':i<n?'✓':'↗';
     });
     phase=n;
   }
@@ -185,7 +190,7 @@
   const layers=document.createElement('canvas');layers.width=99;layers.height=55;
   let mask,drawn=-1;
   // Desenho da camada selecionada na mesma malha da marca.
-  const words=['AB','IA','PT / EN','DADOS','UI','API','CMS','SEO','LCP','GIT'];
+  const words=['AB','IA','PDF','BUSCA','AUTO','API','UX','APP','TESTE','USO'];
   const letters=words.map(word=>{
     const plane=document.createElement('canvas');plane.width=69;plane.height=47;
     const brush=plane.getContext('2d');
@@ -234,7 +239,7 @@
     if(current!==ids[idx]){
       current=ids[idx];
       nav.forEach(a=>{
-        const id=a.hash.slice(1),parent={processo:'inicio',atividade:'codigo',decisoes:'projetos',contratar:'contato',duvidas:'contato'}[current];
+        const id=a.getAttribute('href')==='/blog'?'caderno':a.hash.slice(1),parent={decisoes:'projetos',contratar:'contato',duvidas:'contato'}[current];
         if(id===(a.closest('#mapa')?current:parent||current))a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
       });
     }
@@ -245,7 +250,7 @@
     const stage=manual?manualStep:Math.max(0,Math.min(figs.length-1,Math.floor(progress*figs.length)));
     if(stage!==phase)showStage(stage);
     printStep(progress,stage,manual);
-    if(all[ids.indexOf('entregas')]<h*1.2&&all[ids.indexOf('codigo')]>-50){
+    if(all[ids.indexOf('entregas')]<h*1.2&&all[ids.indexOf('contratar')]>-50){
       const ys=caps.map(x=>x.getBoundingClientRect().top);
       const anchor=(innerWidth<=760?.51:.42)*h;
       const n=ys.reduce((best,y,i)=>Math.abs(y-anchor)<Math.abs(ys[best]-anchor)?i:best,0);
@@ -266,26 +271,39 @@
   let num=0;
   function note(delta){
     const cards=$$('.note-track figure');num=(num+delta+cards.length)%cards.length;
-    cards.forEach((n,i)=>n.hidden=i!==num);$('#notepos').textContent='0'+(num+1)+' / 03';
+    cards.forEach((n,i)=>n.hidden=i!==num);$('#notepos').textContent='0'+(num+1)+' / 0'+cards.length;
+    cards[num].dispatchEvent(new CustomEvent('ab:note',{bubbles:true,detail:{delta}}));
   }
   $('#prevnote').onclick=()=>note(-1);$('#nextnote').onclick=()=>note(1);
   $('.controls').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')note(-1);if(e.key==='ArrowRight')note(1)});
   let startX=0;$('.note-track').ontouchstart=e=>startX=e.touches[0].clientX;
   $('.note-track').ontouchend=e=>{const diff=e.changedTouches[0].clientX-startX;if(Math.abs(diff)>70)note(diff<0?1:-1)};
-  const plans=$$('.offeractions button'),first=$$('.offerbody li').map(el=>el.textContent),lead=$('.offerintro').textContent;
-  const second=['Diagnóstico da experiência','Revisão dos fluxos críticos','Ajustes de interface','Integrações e migração de dados','Monitoramento e novas versões'];
-  plans.forEach((btn,i)=>btn.onclick=()=>{
-     plans.forEach(b=>b.setAttribute('aria-pressed',b===btn));
-     $('.offername').firstChild.textContent=btn.textContent;
-     $('.offername').classList.remove('changed');requestAnimationFrame(()=>$('.offername').classList.add('changed'));
-     $('.offerintro').textContent=i?'Para equipes que já têm um produto e precisam corrigir um fluxo, conectar sistemas ou atender a um novo público.':lead;
-     $$('.offerbody li').forEach((li,j)=>li.textContent=(i?second:first)[j]);
-     $('.offeractions a').href='https://wa.me/5564999271254?text='+encodeURIComponent('Oi, Alexandre! Quero '+(i?'melhorar um produto que já está no ar.':'criar um produto.'));
+  const plans=$$('.offerlead button'), card=$('#plano');
+  function setPlan(btn){
+    plans.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+    $('.offername').firstChild.textContent=btn.textContent;
+    $('.offerintro').textContent=btn.dataset.body;
+    const items=btn.dataset.list.split('|');
+    $$('.offerbody li').forEach((li,j)=>li.textContent=items[j]);
+    $('.offeractions a').href='https://wa.me/5564999271254?text='+encodeURIComponent('Oi, Alexandre! Quero '+btn.dataset.message);
+    if(!instant()&&!document.body.classList.contains('paused')){
+      card.getAnimations().forEach(a=>a.cancel());
+      card.animate([{opacity:.2,transform:'translateY(10px)'},{opacity:1,transform:'translateY(0)'}],{duration:360,easing:'cubic-bezier(.2,.7,.2,1)'});
+    }
+  }
+  plans.forEach((btn,i)=>{
+    btn.onclick=()=>setPlan(btn);
+    btn.onkeydown=e=>{
+      const offset={ArrowLeft:-1,ArrowRight:1}[e.key];
+      if(!offset)return;
+      e.preventDefault();const dest=plans[(i+offset+plans.length)%plans.length];
+      dest.focus({preventScroll:true});dest.click();
+    };
   });
   $('#briefing').onsubmit=e=>{
-    e.preventDefault();const input=$('#challenge'),s=input.value.trim();
-    if(!s){input.focus();return}
-    window.open('https://wa.me/5564999271254?text='+encodeURIComponent('Olá, Alexandre! '+s),'_blank','noopener,noreferrer');
+    e.preventDefault();
+    const phrase=$('#challenge').value.trim()||'Quero avaliar uma solução de IA para a minha empresa.';
+    window.open('https://wa.me/5564999271254?text='+encodeURIComponent('Oi, Alexandre! '+phrase),'_blank','noopener,noreferrer');
     emit('contact_click',{channel:'briefing'});
   };
   const reel=$('#reel'),clip=$('#reel video');
@@ -300,8 +318,8 @@
   };
   function ascii(){
     const out=$('#lettering'), label=$('.ascii-type span');
-    const cols=Math.round(Math.min(390,out.clientWidth/3.1)),rows=Math.round(cols*.082);
-    if(cols<230){out.parentElement.classList.remove('ready');out.width=0;return}
+    const cols=Math.round(Math.min(340,out.clientWidth/2.42)),rows=Math.round(cols*.082);
+    if(cols<135){out.parentElement.classList.remove('ready');out.width=0;return}
     const buffer=document.createElement('canvas');buffer.width=cols;buffer.height=rows;
     const b=buffer.getContext('2d');b.font='700 '+(cols*.11)+'px Inter,sans-serif';
     b.textBaseline='alphabetic';const metrics=b.measureText(label.textContent);
@@ -313,7 +331,7 @@
     const letters='AB#/.X0%*+';
     for(let i=0;i<cols*rows;i++){
       if(alpha[i*4+3]<42)continue;
-      g.fillStyle=i%cols>cols*.937?'#77aaff':'#ffffff';g.globalAlpha=alpha[i*4+3]/255;
+      g.fillStyle=i%cols>cols*.675?'#1758e7':'#17181b';g.globalAlpha=alpha[i*4+3]/255;
       g.fillText(letters[(i*13+Math.floor(i/cols))%letters.length],i%cols*7,Math.floor(i/cols)*11);
     }
     out.parentElement.classList.add('ready');

@@ -71,7 +71,7 @@
           },750));
         }
       },{rootMargin:'-20% 0px -20% 0px'});
-      document.querySelectorAll('#projetos,#sobre,#entregas,#codigo,#contratar,#caderno,#atividade,#contato').forEach(el=>io.observe(el));
+      document.querySelectorAll('#projetos,#sobre,#entregas,#codigo,#contratar,#caderno,#contato').forEach(el=>io.observe(el));
     }
     // LCP e maior janela de deslocamentos de layout. Uma faixa por carregamento.
     if(!window.PerformanceObserver)return;

@@ -13,6 +13,8 @@ for (const entry of readdirSync(src,{withFileTypes:true,recursive:true})) {
   if (!entry.isFile()) continue;
   const origin = join(entry.parentPath,entry.name);
   const path = relative(src,origin).replaceAll('\\','/');
+  // Os dados e a visualização histórica de 2026 ficam no repositório.
+  if (path==='activity.js'||path==='activity.css') continue;
   if (/^(server\/|\.openai\/|qa.*\.html|robots\.txt|sitemap\.xml)/.test(path)) continue;
   if (!/^(?:[\w-]+\.(?:js|css)|(?:index|caderno|decisoes)\.html|llms\.txt|(?:media|fonts)\/[\w./-]+\.(?:svg|bin|mp4|jpg|webp|woff|txt))$/.test(path)) throw Error('Recurso fora da lista pública: '+path);
   const target = join(dest,path==='index.html'?'ab-inicio.html':path);

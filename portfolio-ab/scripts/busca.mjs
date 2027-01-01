@@ -27,13 +27,16 @@ const catalog=JSON.parse(get('../catalogo.json'));
 const items=catalog.map((p,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'CreativeWork',name:p.name,description:p.desc,url:base+'#obra-'+p.id,...(p.url?{sameAs:p.url}:{}),creator:{'@id':person['@id']}}}));
 const work={'@type':'ItemList','@id':base+'#projetos',name:'Projetos selecionados',numberOfItems:items.length,itemListElement:items};
 const faq={'@type':'FAQPage','@id':base+'#duvidas',inLanguage:'pt-BR',mainEntity:questions};
+const services=[...pages[0].doc.matchAll(/<article><h3 class="mono"><span>\d+ \/<\/span> (.+?)<\/h3><p>(.*?)<\/p><\/article>/g)].map(([,name,details])=>({'@type':'Offer',itemOffered:{'@type':'Service',name:text(name),description:text(details),provider:{'@id':person['@id']}}}));
+if(services.length!==10) throw Error('Confira as entregas publicadas');
+const serviceList={'@type':'OfferCatalog','@id':base+'#entregas',name:'Design, automação e inteligência artificial',itemListElement:services};
 const outputs=new Map();
 for(const {filename,id,doc,title,headline,desc,url} of pages){
  const home=id==='inicio';
  const article={'@type':'BlogPosting','@id':url+'#artigo',url,mainEntityOfPage:url,headline,description:desc,inLanguage:'pt-BR',author:{'@id':person['@id']},image:photo,isPartOf:{'@id':website['@id']}};
- const profile={'@type':'ProfilePage','@id':base+'#inicio',url,name:title,description:desc,inLanguage:'pt-BR',isPartOf:{'@id':website['@id']},mainEntity:{'@id':person['@id']},hasPart:[{'@id':work['@id']},{'@id':faq['@id']},...pages.slice(1).map(p=>({'@type':'BlogPosting',url:p.url,headline:p.headline}))]};
- const breadcrumb={'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Alexandre Belo',item:base},{'@type':'ListItem',position:2,name:'Caderno AB',item:base+'#caderno'},{'@type':'ListItem',position:3,name:headline,item:url}]};
- const json={'@context':'https://schema.org','@graph':[website,person,...(home?[profile,work,faq]:[article,breadcrumb])]};
+ const profile={'@type':'ProfilePage','@id':base+'#inicio',url,name:title,description:desc,inLanguage:'pt-BR',isPartOf:{'@id':website['@id']},mainEntity:{'@id':person['@id']},hasPart:[{'@type':'Blog',name:'Caderno AB',url:base+'blog'},{'@id':work['@id']},{'@id':faq['@id']},...pages.slice(1).map(p=>({'@type':'BlogPosting',url:p.url,headline:p.headline}))]};
+ const breadcrumb={'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Alexandre Belo',item:base},{'@type':'ListItem',position:2,name:'Caderno AB',item:base+'blog'},{'@type':'ListItem',position:3,name:headline,item:url}]};
+ const json={'@context':'https://schema.org','@graph':[website,person,...(home?[profile,work,serviceList,faq]:[article,breadcrumb])]};
  const tags=[
    '<!-- metadados -->',
    '<link rel="canonical" href="'+url+'">',

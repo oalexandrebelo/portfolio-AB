@@ -29,8 +29,12 @@ assert(!home.includes('ab-orbit')&&!ler('orbit.js').includes('updateOrbit'));
 assert(!/ruralin/i.test(home+js+JSON.stringify(catalogo)));
 assert(catalogo.some(p=>p.id==='rural'));
 assert(home.indexOf('id="projetos"')<home.indexOf('id="entregas"'));
-assert(home.indexOf('id="atividade"')>home.indexOf('id="caderno"'));
-assert(home.indexOf('id="contato"')>home.indexOf('id="atividade"'));
+assert(!/id="atividade"|href="#atividade"|src="activity.js"|href="activity.css"/.test(home));
+assert(home.includes('id="abrir-codigo"') && home.includes('<dialog id="codigo"'));
+assert(home.indexOf('id="contato"')>home.indexOf('id="caderno"'));
+assert(home.includes('href="/blog">Blog</a>') && home.includes('id="challenge"'));
+assert(!home.includes('Vamos conversar?'));
+for(const file of ['entrada','negocio'])assert(home.includes('src="'+file+'.js"')&&home.includes('href="'+file+'.css"'));
 assert.equal(statSync(resolve(dir,'media/trajeto.bin')).size,28000 * 11);
 assert(home.includes('src="trajeto.js"') && home.includes('href="#contratar"'));
 const daily=JSON.parse(ler('../arte/dias.json')).daily;
@@ -39,7 +43,7 @@ const commits=Object.entries(source.public_by_repo).filter(([,repo])=>repo.year_
 const shown=new Map(JSON.parse(ler('activity.js').match(/const byDate = new Map\((.*)\);/)[1]));
 assert.equal(Object.keys(daily).length,365);
 assert.equal(commits.length,9);
-assert(home.includes('id="gh-title">'+source.public_commits_2026+' '));
+assert(home.includes('href="https://github.com/oalexandrebelo"'));
 for (const [date,sample] of Object.entries(daily)) {
   const values=shown.get(date)??{};
   assert.equal(Object.values(values).reduce((n,x)=>n+x,0),sample.total);
@@ -48,7 +52,7 @@ for (const [date,sample] of Object.entries(daily)) {
 for(const [id,[name,r]] of commits.entries()){
   const totalRepo=[...shown.values()].reduce((n,x)=>n+(x[id]||0),0);
   assert.equal(totalRepo,r.year_2026);
-  assert(home.includes('<span>'+name.split('/')[1]+'</span><b>'+totalRepo+'</b>'));
+  assert.ok(name.startsWith('oalexandrebelo/'));
 }
 assert.equal(Object.values(daily).reduce((total,d)=>total+d.total,0),source.public_commits_2026);
 const esperado = gerar(catalogo, home, js);
@@ -93,13 +97,15 @@ for (const seletor of ['case-title','case-meta','case-copy','case-text','case-ac
 assert(js.includes('dialog.showModal()') && js.includes('dialog.close()'));
 assert(home.includes('src="galeria.js"') && home.includes('src="ui.js"'));
 const etapas = trecho(home, /<div class="receipt mono">[\s\S]*?<\/ol>/, 'etapas');
+assert.deepEqual([...etapas.matchAll(/<div>([^<]+)<small>/g)].map(m=>m[1]),['Empatia','Definição','Ideação','Prototipagem','Teste']);
+assert(!etapas.includes('AB-LICI'));
 assert.equal(contar(etapas, /<li\b/g), 5, 'Plano de trabalho');
 const entregas = trecho(home, /<section id="entregas"[\s\S]*?<\/section>/, 'entregas');
 assert.equal(contar(entregas, /<article\b/g), 10, 'Entregas');
 const faq = trecho(home, /<section [^>]*id="duvidas"[\s\S]*?<\/section>/, 'perguntas');
 assert.equal(contar(faq, /<details\b/g), 18, 'Perguntas');
 assert.equal(contar(faq, /<summary\b/g), 18, 'Resumos das perguntas');
-assert(home.includes('href="caderno.html"') && blog.includes('href="index.html#caderno"'));
+assert(home.includes('href="caderno.html"') && blog.includes('href="/blog"') && ler('decisoes.html').includes('href="/blog"'));
 const sumario = trecho(blog, /<nav class="contents"[\s\S]*?<\/nav>/, 'sumário do blog');
 const ferramentas = [...blog.matchAll(/<section class="article-tool" id="([^"]+)"/g)];
 assert.equal(ferramentas.length, 10);

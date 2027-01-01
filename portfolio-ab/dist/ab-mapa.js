@@ -20,7 +20,7 @@
   const layers = [...document.querySelectorAll('main > section,footer#contato')].map(root => ({
     root, floating: root.querySelector('.cap-art,.fixfaq'), boxes:null
   }));
-  const areas = '.receipt,.preview,.screen,.ticket,.ab-ide,.ab-tools,#ab-tree,#ab-terminal,.gh-grid,.gh-projects button,.foot-paper,.btn,.controls,.display-mode,.finder,.filters,.barcode,.cap-legend,.footnav a,#briefing div';
+  const areas = '.receipt,.preview,.screen,.ticket,.ab-ide,.ab-tools,#ab-tree,#ab-terminal,.foot-paper,.btn,.controls,.display-mode,.finder,.filters,.barcode,.cap-legend,.footnav a,#briefing div';
   const texts = 'h1,h2,h3,p,blockquote,summary,.stepcount,.offername,.offerbody li,.receipt li,.rec-end,.rec-head,#briefing label,.reach>a:first-child';
   const thumbs = new WeakMap();
   const lines = document.createRange();
@@ -134,7 +134,7 @@
     if (!select.inert) drawBoxes(measure(select,null,0,false),0);
     ctx.restore();
   }
-  const occupied = [...document.querySelectorAll('.gallerybar .display-mode,#projetos .finder,.controls, .ab-tools,.gh-heading a,.case-lici,.endhead .local')];
+  const occupied = [...document.querySelectorAll('.gallerybar .display-mode,#projetos .finder,.controls, .ab-tools,.ver-projetos,.endhead .local')];
   function paint() {
     raf = 0;
     if (!desktop.matches || document.hidden) return;

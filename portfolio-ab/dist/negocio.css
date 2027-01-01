@@ -1,0 +1,215 @@
+/* Alexandre Belo — IA na operação */
+#hero-title em,#entregas h2 em,.caderno-title em,.fale h2 em{
+  font:italic 400 1.02em/1 Bodoni,Georgia,serif;letter-spacing:-.052em;-webkit-text-stroke:0;
+}
+#hero-title em{display:inline-block;line-height:1.04;padding-right:.13em}
+#inicio .lead{max-width:23.8em}
+#inicio .actions{position:relative}
+#inicio .scroll{cursor:pointer}
+.scroll:hover{color:var(--blue)}
+#main-links a[href="/blog"]{display:flex;align-items:center;gap:.45em}
+#main-links a[href="/blog"]::before{content:"↗";letter-spacing:0;font:1em Inter,sans-serif;width:auto;height:auto;order:1;position:static;border-radius:0;background:none;transform:none}
+#main-links a[href="/blog"]:hover::before{transform:translate(2px,-2px)}
+.js #inicio .how h2{max-width:12.4ch;line-height:1.015;letter-spacing:-.066em}
+#como-explico{max-width:42ch;text-wrap:pretty}
+.js #inicio .receipt li{position:relative}
+.js #inicio .receipt li i{font:1.15em/1 Inter,sans-serif;opacity:1;justify-self:center}
+.js #inicio .receipt li.now i{font-size:.8em}
+.js #inicio .receipt li.next i{color:#707f96}
+.js #inicio .receipt li button{cursor:pointer}
+#inicio .receipt li:before{border-radius:2px}
+#inicio .receipt .ver-projetos{min-height:36px;display:flex;align-items:center;position:relative;color:#124bc0}
+.ver-projetos:after{content:"";position:absolute;inset:auto 0 6px;height:1px;background:currentColor;transform-origin:left;transition:transform .24s}
+.ver-projetos:hover:after{transform:scaleX(.5)}
+.js #inicio .barcode{position:relative;overflow:hidden}
+.barcode:after{content:"";position:absolute;inset:0 auto 0 0;width:20%;background:linear-gradient(90deg,transparent,#6295ff 82%,#154eff 83%,transparent 89%);transform:translateX(-110%)}
+.barcode.scan:after{animation:leitura .62s var(--curve)}
+@keyframes leitura{to{transform:translateX(530%)}}
+#inicio .selection .how .label{letter-spacing:.025em}
+#inicio .receipt .rec-end{font-size:.96em}
+#inicio .how .stepcount>small{font-size:clamp(.76rem,1.05vw,1.15rem)}
+#inicio .stage-rail button{position:relative}
+#inicio .stage-rail button:is(:focus-visible,:hover){color:#1152cc;background:#dce6ff}
+#inicio .stage-rail button[aria-pressed=true]{background:#1859ea;border-color:transparent;color:white}
+#decisoes .note-shot{isolation:isolate}
+#decisoes .note-shot:after{content:"";position:absolute;inset:0;background:var(--blue);transform:scaleX(0);transform-origin:right;pointer-events:none}
+#decisoes .note-shot.reveal:after{animation:mascara .51s var(--curve)}
+@keyframes mascara{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+#entregas h2{max-width:16ch}
+#entregas h2 em,.fale em{color:#8db1ff}
+#entregas .para-proposta{margin-top:1.6rem;color:#b8ceff;font-size:.91rem;display:inline-block;padding-block:.55em}
+#entregas .para-proposta:hover{color:#fff}
+#entregas .cap-list article{max-width:41ch}
+#entregas .cap-list article p{line-height:1.48;margin-top:.75em}
+#entregas .cap-list article.current h3 button span{color:#91b7ff}
+#entregas .cap-list h3 button{text-align:left}
+#entregas .cap-list h3 button:after{content:' ↗';font:1em Inter,sans-serif;opacity:0;color:#89afff}
+#entregas .cap-list h3 button:hover:after{opacity:1}
+#entregas .cap-list article .pedir-servico{color:#a2c2ff;font-size:.8rem;opacity:0;display:inline-flex;align-items:center;padding:10px 0;gap:.7rem;transition:opacity .26s}
+#entregas .cap-list article:is(.current,:hover,:focus-within) .pedir-servico{opacity:1}
+#entregas .pedir-servico:hover{text-decoration:underline;text-underline-offset:4px}
+#entregas .camadas button{transition:background .27s,color .27s}
+#contratar .ticket{background:#14161c}
+#contratar .offerlead{gap:clamp(2.2rem,4vw,5.6rem);justify-content:space-between;min-width:0}
+#contratar .display-mode{width:max-content;max-width:100%;border-color:#41444e;align-self:start;display:inline-grid;grid-template-columns:repeat(3,1fr);gap:.15rem}
+#contratar .display-mode button{position:relative;white-space:nowrap;padding:.78rem clamp(.47rem,1.08vw,1.35rem);min-height:44px;font-size:clamp(.75rem,.94vw,1rem);color:#dcdee9;transition:background .28s var(--curve), color .24s}
+#contratar .display-mode button:hover{background:#313841}
+#contratar .display-mode button[aria-pressed=true]{color:white;background:#1a55e3}
+#plano .offername{font-size:clamp(2.5rem,7.75vw,10rem);margin-bottom:.28em;line-height:1.05}
+#plano .offername .dot{color:#669bff}
+#plano .offerintro{color:#d3d5dc;text-wrap:pretty}
+#contratar .offerbody>p{color:#97b8fe;margin-bottom:1.35rem}
+#contratar .offerbody li{font-size:clamp(.79rem,1vw,1.12rem);line-height:1.35;padding-block:1.08em}
+#contratar .offerbody ol{margin-bottom:1.9rem;border-color:#373a42}
+#contratar .offeractions a{margin:0}
+#contratar .offeractions .under{font-size:.79rem}
+#contratar .btn{min-height:50px;transition:background .25s,color .25s}
+#contratar .btn:hover,#briefing button:hover,#briefing button:focus-visible{background:#215cf3;color:white}
+#duvidas .questions details summary{line-height:1.35;padding-block:1.46em}
+#duvidas .questions details p{line-height:1.52}
+#duvidas .questions details[open] summary{color:#a7c6ff}
+#duvidas .questions summary:after{transition:transform .32s var(--curve), background .32s}
+/* Caderno. As miniaturas editoriais são desenhadas em caracteres na própria página. */
+#caderno{border-top:0;padding-bottom:clamp(48px,6vw,116px)}
+#caderno .label{margin-bottom:1.45rem}
+#caderno .caderno-title{font-size:clamp(3.5rem,6.05vw,8rem);line-height:1;letter-spacing:-.074em;margin:0 0 .72em}
+#caderno .caderno-title em{color:var(--blue)}
+#caderno .all-posts{top:clamp(70px,6vw,122px);line-height:1.45;letter-spacing:.01em}
+#caderno .article-link{
+  display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;
+  gap:clamp(17px,3.4vw,68px);margin:0;padding:clamp(26px,3vw,67px) 0;
+  border-top:1px solid #c9c9c3;color:var(--ink);
+}
+#caderno .article-link.glyph{grid-template-columns:clamp(144px,16.25vw,302px) minmax(0,1fr) auto auto}
+#caderno .article-link:last-child{border-bottom:1px solid #c9c9c3}
+#caderno .article-link canvas{align-self:center;width:100%;aspect-ratio:1.54;border-radius:4px;background:#0c101c}
+#caderno .topic{display:block;color:#1651c9;font-size:clamp(.7rem,.9vw,1rem);margin-bottom:1em;letter-spacing:.03em}
+#caderno .article-link h2{font-size:clamp(1.65rem,2.47vw,3.3rem);line-height:1.12;letter-spacing:-.049em;max-width:33ch;text-wrap:pretty;transition:color .26s}
+#caderno .article-link:is(:hover,:focus-visible) h2{color:#1753d4}
+#caderno .article-link .article-deck{font-size:clamp(1rem,1.17vw,1.34rem);margin-top:.7em;max-width:60ch}
+#caderno .article-link .under{white-space:nowrap;color:#47474b;border:0;margin:0;line-height:1.25;letter-spacing:0}
+#caderno .article-link .under:after{display:none}
+#caderno .article-link .read-arrow{box-sizing:border-box;display:grid;place-items:center;border-radius:50%;width:clamp(42px,4vw,75px);aspect-ratio:1;border:1px solid #b5b5b5;font-size:clamp(1.2rem,1.5vw,2rem);transition:background .27s,color .27s,border-color .27s,transform .27s}
+#caderno .article-link:is(:hover,:focus-visible) .read-arrow{background:#1654e9;border-color:#1654e9;color:white;transform:rotate(45deg)}
+/* Contato compacto, com uma única mensagem editável */
+#contato{border:0;background:#101116;padding-top:clamp(66px,6.5vw,120px)}
+#contato>.inner{padding-bottom:clamp(52px,6vw,112px)}
+#contato .endhead{border-bottom:1px solid #363840;padding-bottom:1.3rem}
+#contato .endhead p{margin:0}
+#contato .endhead .local{color:#bec1cb;font-size:clamp(.7rem,.98vw,1rem)}
+#contato .fale{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;margin-top:clamp(2rem,3.6vw,4.8rem)}
+#contato .fale h2{font-size:clamp(2.65rem,4.18vw,5.6rem);letter-spacing:-.062em;line-height:1.06}
+#contato .reach{margin-top:1.4rem;position:relative;gap:12px}
+#contato .reach>a:first-child{font-size:clamp(1.02rem,1.44vw,1.79rem);letter-spacing:-.023em}
+#contato .copy-mail{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#22252c}
+#contato .copy-mail:hover{background:#1e5ef1}
+#contato .copied{font-size:.85rem;color:#90b3ff;position:absolute;inset:auto 0 -1.45rem}
+#contato #briefing{max-width:660px;width:100%;display:grid;gap:1rem;justify-self:end;grid-template-columns:minmax(0,1fr)}
+#briefing label{color:white;font-size:clamp(1.22rem,1.63vw,1.95rem)}
+#briefing #challenge{display:block;resize:vertical;min-height:90px;background:#1b1d24;color:#fff;border:1px solid #393c46;border-radius:6px;padding:1em;font:400 clamp(1rem,1.13vw,1.29rem)/1.4 Inter,sans-serif;letter-spacing:-.012em}
+#briefing #challenge:focus{outline:2px solid #6998ff;outline-offset:2px}
+#briefing #challenge::placeholder{color:#afb1bb}
+#briefing div{border:0;justify-content:space-between;margin:0;padding:0;gap:1rem;flex-wrap:wrap}
+#briefing small{color:#c0c1cb;font-size:.9rem}
+#briefing button.btn{font:400 .87rem/1 DM,monospace;height:auto;min-height:49px;padding-inline:1.2rem;background:#f4f3ed;color:#15171c;width:auto;margin:0}
+#briefing button.btn:hover{background:#215cf3;color:#fff}
+#contato .foot-paper{padding-top:clamp(35px,4vw,94px)}
+#contato .foot{margin-top:clamp(28px,4.6vw,80px);padding-block:1.75rem 3.1rem}
+#contato .footnav{gap:3.8vw;grid-template-columns:2.2fr 1fr 1fr}
+#contato .sinal{align-self:center}
+#contato .ascii-type{display:block;width:100%;font-size:min(5.4vw,6.2rem);letter-spacing:-.067em;line-height:1.15;white-space:nowrap;margin:0;min-height:1.2em}
+#contato .ascii-type canvas{width:100%;height:100%}
+#abrir-codigo:hover{color:var(--blue)}
+.no-js #abrir-codigo,.no-js .offerlead .display-mode{display:none}
+.no-js #contato #briefing{display:grid}
+@media(min-width:761px){
+  #inicio #hero-title{font-size:clamp(3.5rem,min(8.1vw,14.1svh),12.75rem);letter-spacing:-.083em}
+  #inicio .lead{margin-top:clamp(18px,2.7svh,38px)}
+  #inicio .selection .how p:not(.mono){min-height:5.6em}
+  #entregas .cap-list article{margin-inline-start:0;border-top:1px solid #373940;padding-top:2rem;margin-bottom:3.55rem;width:95%;position:relative}
+  #entregas .cap-list article:before{content:"";background:#6f9fff;position:absolute;inset:-1px auto auto 0;height:1px;width:100%;transform:scaleX(0);transform-origin:left;transition:transform .55s var(--curve)}
+  #entregas .cap-list article.current:before{transform:scaleX(1)}
+}
+@media(max-width:990px){
+  #caderno .article-link.glyph{grid-template-columns:138px minmax(0,1fr) 52px}
+  #caderno .article-link.glyph .under{display:none}
+  #contratar .display-mode button{padding-inline:.6rem}
+  #contato .endhead .local{display:flex}
+}
+@media(max-width:760px){
+  #inicio .intro .copy #hero-title{line-height:.96;font-size:min(15.5vw,7.55svh)}
+  #inicio .lead{margin-top:1.65svh;line-height:1.34}
+  #inicio .how .label{margin-bottom:.8rem}
+  #inicio .how h2{font-size:clamp(1.83rem,4.1svh,2.45rem);max-width:100%;min-height:0;line-height:1.03}
+  .js #inicio .how h2{max-width:100%;letter-spacing:-.064em}
+  .js #inicio .how #como-explico{margin-top:.7rem;min-height:5.25em;line-height:1.34}
+  .js #inicio .receipt li{padding-top:.6em;padding-bottom:.6em}
+  #inicio .receipt li small{font-size:.97em;line-height:1.25;margin-top:.18em}
+  #inicio .receipt .rec-end{font-size:1em}
+  #entregas .cap-list article{max-width:none}
+  #entregas .cap-list article .pedir-servico{opacity:1;min-height:44px}
+  #contratar .offerlead{gap:1.8rem}
+  #contratar .offerlead,#contratar .offerbody{padding:clamp(18px,5vw,30px)}
+  #contratar .offerbody li{padding-block:.86em}
+  #contratar .display-mode{width:100%;align-self:stretch;grid-template-columns:repeat(3,1fr);gap:0}
+  #contratar .display-mode button{padding-inline:0;font-size:clamp(.68rem,2.93vw,.89rem)}
+  #plano .offername{font-size:clamp(3rem,13.85vw,5rem)}
+  #contratar .offeractions{justify-content:center}
+  #contratar .offeractions .under{min-height:40px;display:grid;place-items:center}
+  #caderno .caderno-title{font-size:clamp(2.6rem,11.9vw,4.5rem);letter-spacing:-.062em;margin-bottom:.42em}
+  #caderno .label{margin-bottom:1.4rem}
+  #caderno .all-posts{margin-bottom:2.2rem;font-size:.8rem}
+  #caderno .article-link.glyph{grid-template-columns:minmax(0,1fr) auto;gap:1.25rem 1rem}
+  #caderno .article-link.glyph canvas{grid-column:1/-1;aspect-ratio:2.8;width:100%}
+  #caderno .article-link.glyph>div{grid-column:1/-1}
+  #caderno .article-link.glyph .under{display:block;justify-self:start;font-size:.8rem}
+  #caderno .article-link h2{font-size:clamp(1.5rem,6.2vw,2.2rem)}
+  #caderno .article-link .article-deck{margin-top:.6em;line-height:1.4}
+  #caderno .topic{margin-bottom:.7rem}
+  #contato .fale{grid-template-columns:minmax(0,1fr);gap:2.3rem}
+  #contato .fale h2{font-size:clamp(2.15rem,9.9vw,3.6rem)}
+  #contato .reach{margin-top:.8rem;gap:5px}
+  #contato .reach>a:first-child{font-size:clamp(.9rem,4.6vw,1.23rem)}
+  #contato .endhead .local{display:flex;gap:.4rem}
+  #contato #briefing{justify-self:stretch;max-width:none;gap:.9rem}
+  #briefing button.btn{width:100%}
+  #briefing div{gap:1.2rem}
+  #contato .footnav{grid-template-columns:1fr 1fr;gap:2rem}
+  #contato .sinal{grid-column:1/-1}
+  #contato .ascii-type{font-size:10vw;max-width:430px}
+  #contato .footnav nav{gap:0}
+  #contato .footnav nav :is(button,a){min-height:38px;display:flex;align-items:center;text-align:left}
+}
+@media(max-width:760px) and (min-height:716px) and (max-height:800px){
+  #inicio .how .label{margin-bottom:.65rem}
+  .js #inicio .how #como-explico{font-size:.92rem;margin-top:.55rem}
+  .js #inicio .receipt li{padding-block:.46em}
+  .js #inicio .selection-inner{padding-top:60px;gap:1.1svh}
+}
+@media(max-width:760px) and (max-height:715px){
+  #inicio .lead{font-size:clamp(.9rem,2.33svh,1rem)}
+  #inicio .actions{margin-top:12px}
+  .short #inicio .selection-inner{padding-block:5rem 3rem}
+}
+@media(prefers-reduced-motion:reduce){.barcode.scan:after,#decisoes .note-shot.reveal:after{animation:none}}
+
+@media(max-width:360px){
+  #inicio .actions{gap:4px;flex-wrap:nowrap}
+  #inicio .actions .entry{padding-inline:9px;min-width:0;gap:9px}
+  #inicio .actions .entry span:after{display:none}
+  #inicio .actions .entry{mask:none}
+  #inicio .actions .btn{font-size:.69rem}
+  #inicio .actions .talk{padding-inline:4px}
+}
+@media(max-width:330px){#inicio .actions .entry .ico{display:block}}
+@media(min-width:761px) and (max-width:960px){
+  #inicio .how .label{font-size:.75rem}
+  #inicio .how .stage-rail{font-size:.75rem}
+  #inicio .receipt small{font-size:.9em}
+  #inicio .receipt{padding-inline:1.25rem}
+}
+
+#projetos .pintro .under{display:inline;line-height:1.55;color:#a5c1ff;border-color:#517fc7;padding:0}
+#projetos .pintro .under:is(:hover,:focus-visible){color:white}
+#rever:hover{color:var(--blue)}
+#rever[hidden]{display:none}

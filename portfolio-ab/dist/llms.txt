@@ -1,10 +1,10 @@
 # Alexandre Belo
 
-> Conheça o trabalho de Alexandre Belo em pesquisa de UX, design de produto, desenvolvimento e IA aplicada a sistemas, aplicativos e sites em Goiás.
+> Crio assistentes de IA, automatizo o atendimento e conecto sistemas. Conheça os projetos de Alexandre Belo e peça uma proposta para a sua empresa.
 
 ## Páginas
 
-- [Alexandre Belo | Design de produto, UX e engenharia](https://alexandrebelo.com.br/)
+- [Alexandre Belo | IA, automação e design de produto](https://alexandrebelo.com.br/)
 - [O que vem primeiro numa interface? | Caderno AB](https://alexandrebelo.com.br/decisoes.html)
 - [10 ferramentas de IA para design e desenvolvimento | Caderno AB](https://alexandrebelo.com.br/caderno.html)
 
@@ -28,77 +28,77 @@
 
 ## Perguntas e respostas
 
-### Que tipo de projeto você desenvolve?
+### O que posso automatizar com IA?
 
-Trabalho com produtos digitais, aplicativos, sites e sistemas de operação. Posso começar pela pesquisa ou entrar em uma equipe que já tem um produto no ar.
+Posso ajudar a organizar pedidos, localizar informações em documentos ou preparar respostas a clientes. Começo por uma tarefa frequente em que sua equipe consegue conferir o resultado.
 
-### Como você pesquisa a experiência do usuário?
+### Como saber se a IA vale o investimento?
 
-Observo pessoas fazendo uma tarefa real e converso com quem atende as dúvidas. Comparo os relatos com os dados de uso e testo mudanças em um protótipo.
+Comparamos o tempo gasto hoje, o volume de tarefas e o custo de corrigir erros. No piloto, meço esses mesmos pontos com a solução em uso, incluindo o custo de operação.
 
-### Como escolhemos a primeira versão?
+### Preciso de uma equipe técnica?
 
-Escolhemos uma tarefa que tenha valor do início ao fim. No caso de uma licitação, por exemplo, a equipe precisa encontrar o edital, conferir o prazo e decidir se vai participar. Esse percurso orienta a primeira entrega.
+Preciso da participação de alguém que conheça a rotina. Eu cuido do desenho e da implementação e trabalho junto com a sua equipe técnica, se você já tiver uma.
 
-### Você assume um sistema existente?
+### Posso começar com um piloto?
 
-Sim. Começo mapeando dependências, testes, acessos e os pontos mais frágeis da experiência. A primeira mudança deve poder ser verificada e revertida.
+Sim. Escolhemos uma tarefa, combinamos como avaliar o resultado e testamos com um grupo pequeno. Ao fim, decidimos se faz sentido ajustar, ampliar ou interromper.
 
-### Quais tecnologias você usa?
+### A IA pode atender pelo WhatsApp?
 
-Uso Figma, TypeScript, React, Next.js e bancos relacionais, entre outras ferramentas. Para sites de conteúdo, avalio também Astro, WordPress e editores como o Sanity. A escolha considera a manutenção pela sua equipe.
+Posso integrar um assistente a um canal autorizado da empresa. Definimos as perguntas que ele pode responder, quais dados pode consultar e quando deve chamar uma pessoa.
 
-### Posso contratar apenas uma etapa?
+### O que acontece se a IA errar?
 
-Sim. Pesquisa, prototipação, revisão de interface, engenharia e consultoria de TI podem ter escopos próprios. Combinamos como a próxima equipe receberá o material.
+Projeto formas de conferir a fonte, corrigir a sugestão e encaminhar exceções. Para ações sensíveis, como aprovar uma proposta, incluo uma etapa de aprovação humana.
 
-### Quem publica o conteúdo e as traduções?
+### Que dados preciso disponibilizar?
 
-Em um site com painel editorial, a equipe indicada por você pode revisar, visualizar e publicar. Definimos as permissões, os idiomas e o que precisa de aprovação antes de configurar o painel.
+Na primeira conversa, basta descrever a tarefa. Para o piloto, escolhemos exemplos sem dados sensíveis e definimos as permissões antes de conectar qualquer sistema.
 
-### Preciso ter uma equipe técnica?
+### Você conecta a IA ao sistema que já uso?
 
-Você precisa de alguém que conheça o processo e possa validar decisões. Se houver uma equipe técnica, combinamos as responsabilidades. Se o produto ficar sob minha gestão, definimos o acompanhamento na proposta.
+Verifico as opções de integração, permissões e limites do sistema. Antes de liberar uma alteração, testo o que acontece se faltar um dado ou a conexão cair.
 
-### Como funciona a integração com outros sistemas?
+### Preciso treinar um modelo próprio?
 
-Primeiro identifico a origem de cada dado e as permissões necessárias. Depois valido a integração com dados de teste, incluindo perda de conexão, reenvio e registros duplicados.
+Muitas vezes, basta organizar boas fontes e ensinar o assistente a consultá-las. Só proponho um modelo específico quando os testes indicam que ele traz uma vantagem para a sua operação.
 
-### Onde a inteligência artificial entra no produto?
+### Como você protege as informações da empresa?
 
-Ela pode ajudar a localizar informações em um edital, classificar solicitações ou preparar um rascunho. Antes de adotar o recurso, avalio exemplos reais, custo por uso, erros possíveis e como uma pessoa pode corrigi-los.
+Mapeio os dados necessários, quem pode consultar cada fonte e o que o fornecedor do modelo recebe. Combino com a sua equipe como limitar acessos, registrar ações e revisar permissões.
 
-### Como agentes de IA ajudam no desenvolvimento?
+### Qual é o custo mensal de uma automação?
 
-Registro convenções, exemplos e critérios de aceite no repositório. Agentes podem então propor alterações e executar verificações. Eu reviso o resultado, inclusive no navegador, antes de integrar a mudança.
+Depende da quantidade de mensagens ou documentos, do modelo e das ferramentas conectadas. Separo o investimento de implantação dos custos recorrentes e estimo o uso com base no seu volume.
 
-### Como você acompanha a conversão de uma página?
+### Quanto tempo leva um projeto?
 
-Partimos de uma ação concreta, como solicitar uma proposta. Comparamos quem chega à página, quem inicia o contato e quantas conversas têm aderência ao serviço. O plano de medição é definido com o cliente.
+O prazo depende da tarefa, dos sistemas envolvidos e da disponibilidade da equipe para testar. Na proposta, separo o piloto da implantação e indico o que precisa estar pronto em cada etapa.
 
-### O que eu recebo ao final?
+### Você também cria sites e aplicativos?
 
-A proposta identifica os arquivos e ambientes de cada etapa. Isso pode incluir síntese da pesquisa, protótipo, componentes, código, documentação e uma sessão prática com a equipe.
+Sim. Faço pesquisa, design de produto e desenvolvimento. Se uma mudança na interface resolver o problema, posso entregar essa melhoria por conta própria.
 
-### Onde ficam o código e os acessos?
+### Posso contratar apenas o diagnóstico?
 
-Definimos com antecedência a organização do repositório, a hospedagem, os responsáveis e as permissões. Licenças de terceiros e direitos de uso são registrados na proposta. Projetos privados mantêm acesso restrito.
+Sim. Você recebe um mapa do processo, os pontos em que a equipe perde tempo e uma recomendação de qual teste fazer primeiro. A implementação pode ficar com a sua equipe.
 
-### Há acompanhamento após a publicação?
+### O que recebo na entrega?
 
-Podemos combinar uma fase de estabilização ou ciclos contínuos de melhoria. O acordo registra o que será acompanhado, os canais de atendimento e a frequência das revisões.
+Combinamos os materiais na proposta. Eles podem incluir o protótipo, o sistema em funcionamento, a documentação, os resultados dos testes e o treinamento de quem vai operar a solução.
 
-### Como você trata uma falha em produção?
+### Quem fica com o código e os acessos?
 
-Confiro o impacto, tento reproduzir o erro e avalio se é preciso restaurar a versão anterior. Depois valido a correção e acrescento uma verificação para o mesmo cenário. Os prazos de atendimento dependem do acordo.
+Definimos a titularidade e as permissões na proposta. Registro as contas, as licenças e os procedimentos para que a equipe responsável consiga manter o projeto.
 
-### Como são definidos o preço e o prazo?
+### Existe acompanhamento depois da entrega?
 
-Considero os fluxos, as integrações, o conteúdo disponível e as dependências externas. A proposta detalha etapas, investimento e critérios de aceite. Mudanças de escopo são estimadas antes da execução.
+Podemos combinar um período de acompanhamento ou uma rotina de melhoria. Revisamos situações em que a IA pediu ajuda, erros recorrentes, custos e resultados.
 
-### O que preciso enviar para começarmos?
+### Como peço uma proposta?
 
-Conte quem usa o produto, como resolve a tarefa hoje e qual dificuldade aparece com mais frequência. Se já houver um site público, inclua o link. Deixe dados pessoais, credenciais e documentos internos fora da mensagem.
+Me conte qual tarefa toma tempo, quem a executa e quais ferramentas vocês usam. Eu retorno com as perguntas necessárias para estimar o trabalho. Não envie senhas nem documentos internos.
 
 ## Contato
 

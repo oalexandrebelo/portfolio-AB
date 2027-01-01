@@ -1,0 +1,100 @@
+/* Antes do primeiro quadro, a mesma marca do hero. Nenhum bloqueio de rolagem. */
+html[data-ab-start="1"]::before,
+#ab-entrada {
+  --ab-sign: min(21vmin, 174px);
+  position: fixed;
+  inset: 0;
+  z-index: 105;
+  background: #0c0e14;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+}
+html[data-ab-start="1"]::before,
+#ab-entrada::before {
+  content: "";
+  background-image: url("media/negativo.svg");
+  background-position: center;
+  background-size: var(--ab-sign) auto;
+  background-repeat: no-repeat;
+}
+/* O CSS se retira mesmo se o arquivo assíncrono não chegar. */
+html[data-ab-start="1"]::before,
+#ab-entrada {
+  animation: ab-expira 100ms 1600ms both;
+}
+#ab-entrada::before {
+  position: absolute;
+  inset: 0;
+}
+#ab-entrada canvas {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: calc(4.5 * var(--ab-sign));
+  max-width: none;
+  height: auto;
+  animation: ab-forma 840ms cubic-bezier(.12,.62,.16,1) both;
+}
+#ab-entrada .ab-contagem {
+  display: flex;
+  position: absolute;
+  inset-inline: 0;
+  bottom: max(env(safe-area-inset-bottom), 6svh, 16px);
+  align-items: center;
+  justify-content: center;
+  gap: 1.3em;
+  color: #efece6;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font: 400 clamp(11px, .88vw, 15px)/1.2 DM, monospace;
+}
+#ab-entrada .ab-contagem::after {
+  content: attr(data-passos);
+  letter-spacing: .02em;
+  color: #80aaff;
+}
+#ab-entrada.ab-aberto {
+  animation: ab-desvela 740ms cubic-bezier(.67,.04,.26,1) both;
+}
+#ab-entrada.ab-aberto::before,
+#ab-entrada.ab-aberto .ab-contagem {
+  animation: ab-expira 145ms 96ms ease-out both;
+}
+#ab-entrada.ab-aberto canvas {
+  animation: ab-dispersao 615ms cubic-bezier(.4,0,.44,1) both;
+}
+@property --ab-raio {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+#ab-entrada.ab-aberto.ab-iris {
+  mask-image: radial-gradient(circle at center, transparent var(--ab-raio), #000 calc(var(--ab-raio) + 1px));
+}
+@keyframes ab-expira {
+  from {opacity: 1}
+  to {opacity: 0; visibility: hidden}
+}
+@keyframes ab-forma {
+  from {transform: scale(1.15); opacity: .76}
+  to {transform: scale(1); opacity: 1}
+}
+@keyframes ab-dispersao {
+  from {transform: scale(var(--ab-escala, 1)); opacity: var(--ab-luz, 1)}
+  to {transform: scale(1.9); opacity: 0}
+}
+@keyframes ab-desvela {
+  0% {--ab-raio: 0px; opacity: 1}
+  19% {--ab-raio: 0px; opacity: 1}
+  100% {--ab-raio: 73vmax; opacity: 0; visibility: hidden}
+}
+@media print, (prefers-reduced-motion: reduce) {
+  html[data-ab-start="1"]::before, #ab-entrada {display: none}
+}
+
+#ab-entrada.ab-replay.ab-aberto,
+#ab-entrada.ab-replay.ab-aberto canvas{animation-delay:460ms}
+#ab-entrada.ab-replay.ab-aberto::before,
+#ab-entrada.ab-replay.ab-aberto .ab-contagem{animation-delay:565ms}
+#ab-entrada.ab-replay .ab-contagem:after{display:none}
