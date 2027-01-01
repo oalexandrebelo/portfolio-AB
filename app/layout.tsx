@@ -34,11 +34,11 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "48x48" },
-      { url: "/favicon.svg", type: "image/svg+xml" },
-      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+      { url: "/favicon.ico?ab=2", sizes: "16x16 24x24 32x32 48x48 64x64" },
+      { url: "/favicon-96x96.png?ab=2", sizes: "96x96", type: "image/png" },
+      { url: "/favicon.svg?ab=2", sizes: "any", type: "image/svg+xml" },
     ],
-    apple: "/apple-touch-icon.png",
+    apple: "/apple-touch-icon.png?ab=2",
   },
   manifest: "/site.webmanifest",
   openGraph: {

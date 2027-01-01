@@ -53,7 +53,13 @@ nav{height:100%;gap:22px;margin-right:auto}
 nav button{height:100%;border-bottom:2px solid transparent;color:var(--text);font-size:15px}
 nav button[aria-pressed=true]{border-color:var(--blue);color:var(--blue)}
 .page{max-width:856px;margin:0 auto;padding:clamp(38px,5vw,80px) 40px 30vh}
-.heading{margin-bottom:38px;flex-wrap:wrap}
+.heading{margin-bottom:12px;flex-wrap:wrap}
+.heading:has(+ [hidden]){margin-bottom:38px}
+#articleRoute{margin-bottom:30px;font-size:13px;color:var(--text);overflow-wrap:anywhere}
+#routePath{font:12px/1.5 var(--mono);color:var(--ink)}
+#routePath[href]{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+#routePath[href]::after{content:' ↗'}
+#prepare{gap:0;white-space:nowrap}
 #kind{color:var(--blue)}
 #kind::before{content:'✳';font:20px/1 Arial;margin-right:8px;vertical-align:middle}
 .tools button{min-height:36px}
@@ -70,10 +76,8 @@ summary{padding:16px 0;font-size:14px}
 summary::marker{color:var(--blue)}
 .grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(152px,.8fr) minmax(0,1fr);gap:18px;margin:2px 0 28px}
 label{display:block;min-width:0;font-size:13px;color:var(--text)}
-input,.address{display:flex;align-items:center;width:100%;height:40px;border-bottom:1px solid #aeaea8;color:var(--ink);font-size:15px}
-input:focus,.address:focus-within{border-color:var(--blue);outline:none;box-shadow:0 1px var(--blue)}
-.address span{color:var(--text)}
-#slug{border:0;box-shadow:none;outline:0}
+input{display:block;width:100%;height:40px;border-bottom:1px solid #aeaea8;color:var(--ink);font-size:15px}
+input:focus{border-color:var(--blue);outline:none;box-shadow:0 1px var(--blue)}
 #slug:read-only{cursor:default}
 .format{position:sticky;top:var(--bar);border-block:1px solid var(--line);padding:7px 0;margin-bottom:24px;background:var(--paper);z-index:1}
 .format div{gap:2px}
@@ -118,18 +122,21 @@ body:has(dialog[open]){overflow:hidden}
   #backdrop{position:fixed;inset:0;width:100%;height:100%;z-index:8}
   .bar{padding-inline:12px;gap:12px}
   .page{padding:30px clamp(18px,6vw,40px) 25vh}
-  input,.address{font-size:16px}
-  .heading{margin-bottom:26px}
+  input{font-size:16px}
+  .heading:has(+ [hidden]){margin-bottom:26px}
+  #articleRoute{margin-bottom:24px}
 }
 @media(max-width:600px){
   :root{--bar:58px}
   .bar,nav{gap:10px}
   .bar{padding:0 8px}
   .bar button{font-size:14px}
-  #prepare{font-size:11px;min-height:38px;padding-inline:12px;gap:5px}
+  #prepare{font-size:11px;min-height:38px;padding-inline:10px}
   #sync{display:none}
   .page{padding-top:20px}
-  .heading{display:block;margin-bottom:18px}
+  .heading{display:block;margin-bottom:4px}
+  .heading:has(+ [hidden]){margin-bottom:18px}
+  #articleRoute{margin-bottom:18px}
   .tools{gap:16px}
   .grid{grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:16px}
   .format{flex-wrap:wrap;gap:0;margin-bottom:18px}

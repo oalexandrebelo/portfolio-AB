@@ -213,3 +213,24 @@
 #projetos .pintro .under:is(:hover,:focus-visible){color:white}
 #rever:hover{color:var(--blue)}
 #rever[hidden]{display:none}
+
+/* A estimativa é opcional e pertence à tarefa em foco. */
+.no-js .effort{display:none}
+#contratar .offerlead{gap:clamp(1.5rem,2.4vw,3rem)}
+.effort{border:0;border-top:1px dashed #4d535f;min-width:0}
+.effort summary{font-size:clamp(1rem,1.2vw,1.32rem);letter-spacing:-.025em;cursor:pointer;gap:10px;padding:1rem 0 .25rem}
+.effort summary:after{font-size:1.2rem;color:#8fb5ff}
+.effort summary:hover,.effort[open] summary{color:#b9d0ff}
+.effort-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.35rem}
+.effort label{font-size:.9rem;color:#dddfe6;line-height:1.35}
+.effort input[type=number]{display:block;width:100%;min-height:44px;border:1px solid #555e72;border-radius:5px;background:#1c2029;color:#fff;appearance:textfield;font:1rem var(--mono);padding:.6rem .7rem;margin-top:.55rem}
+.effort input::placeholder{color:#a9b0bd}
+.effort input:focus-visible,.effort summary:focus-visible{outline:2px solid #8db7ff;outline-offset:3px}
+.effort output{display:block;font-size:clamp(.85rem,1.07vw,1.25rem);color:#99bcff;margin:1.25rem 0 .25rem;text-transform:none}
+.effort .attach{display:flex;gap:.65rem;align-items:center;cursor:pointer;min-height:44px}
+.effort .attach:has(:disabled){color:#adb2bf;cursor:default}
+.effort input[type=checkbox]{appearance:auto;accent-color:#1859ea;flex:none;width:18px;height:18px;margin:0}
+@media(prefers-reduced-motion:no-preference){
+  body:not(.paused) .effort[open] .effort-grid{animation:ab-estimar .32s var(--curve)}
+}
+@keyframes ab-estimar{from{opacity:.1;transform:translateY(-6px)}}

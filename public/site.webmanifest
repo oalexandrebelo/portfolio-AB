@@ -1,21 +1,23 @@
 {
-  "name": "Alexandre Belo | Design Engineer",
+  "name": "Alexandre Belo | IA, automação e design de produto",
   "short_name": "AB",
   "icons": [
     {
-      "src": "/web-app-manifest-192x192.png",
+      "src": "/web-app-manifest-192x192.png?ab=2",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     },
     {
-      "src": "/web-app-manifest-512x512.png",
+      "src": "/web-app-manifest-512x512.png?ab=2",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     }
   ],
-  "theme_color": "#1a1a1a",
-  "background_color": "#1a1a1a",
-  "display": "standalone"
+  "theme_color": "#f5f3ec",
+  "background_color": "#ffffff",
+  "display": "standalone",
+  "start_url": "/",
+  "lang": "pt-BR"
 }

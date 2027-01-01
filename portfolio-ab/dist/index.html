@@ -6,7 +6,10 @@
   <title>Alexandre Belo | IA, automação e design de produto</title>
   <meta name="description" content="Crio assistentes de IA, automatizo o atendimento e conecto sistemas. Conheça os projetos de Alexandre Belo e peça uma proposta para a sua empresa.">
   <meta name="theme-color" content="#f5f3ec">
-  <link rel="icon" href="media/ab.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico?ab=2" sizes="16x16 24x24 32x32 48x48 64x64">
+  <link rel="icon" href="/favicon.svg?ab=2" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?ab=2">
+  <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="fonts/Inter_400Regular.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="fonts/DMMono_400Regular.woff" as="font" type="font/woff" crossorigin>
   <script>try{if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!sessionStorage.getItem('ab:entrada:1'))document.documentElement.dataset.abStart='1'}catch{}</script>
@@ -400,6 +403,15 @@
       <div class="display-mode mono" role="group" aria-label="Objetivo do projeto"><button type="button" aria-pressed="true" aria-controls="plano" data-body="Sua equipe responde às mesmas perguntas todos os dias. Eu crio um assistente que consulta as informações da empresa e encaminha as exceções." data-list="Perguntas mais frequentes|Fontes de resposta aprovadas|Conexão com o canal de atendimento|Transferência para a equipe|Teste com conversas representativas" data-message="organizar o atendimento com IA.">Atender</button><button type="button" aria-pressed="false" aria-controls="plano" data-body="Conferir contratos, pedidos ou propostas leva horas. Eu organizo os dados para sua equipe revisar cada informação ao lado da fonte." data-list="Escolha dos documentos|Campos e critérios de leitura|Extração com indicação da fonte|Tela de conferência e correção|Teste de precisão com a equipe" data-message="usar IA para analisar documentos.">Analisar</button><button type="button" aria-pressed="false" aria-controls="plano" data-body="O mesmo pedido passa por mensagens, planilhas e sistemas. Eu conecto essas etapas para reduzir a digitação e manter as aprovações necessárias." data-list="Mapa do processo atual|Acessos e sistemas envolvidos|Regras de execução e aprovação|Tratamento de erros e duplicidades|Registro das operações" data-message="integrar sistemas e automatizar tarefas.">Integrar</button></div>
       <div id="plano" aria-live="polite" aria-atomic="true"><div class="offername">Atender<span class="dot">.</span></div>
       <p class="offerintro">Sua equipe responde às mesmas perguntas todos os dias. Eu crio um assistente que consulta as informações da empresa e encaminha as exceções.</p></div>
+      <details class="effort">
+        <summary>Quanto tempo essa tarefa ocupa?</summary>
+        <div class="effort-grid">
+          <label>Vezes por mês<input id="volume" type="number" inputmode="numeric" min="1" max="1000000" step="1" placeholder="Ex. 120"></label>
+          <label>Minutos por vez<input id="minutes" type="number" inputmode="numeric" min="1" max="43200" step="1" placeholder="Ex. 5"></label>
+        </div>
+        <output for="volume minutes" id="hours" class="mono" aria-live="polite">Preencha os dois campos.</output>
+        <label class="attach"><input type="checkbox" id="share-hours" disabled>Incluir a estimativa no WhatsApp</label>
+      </details>
     </div>
     <div class="offerbody">
       <p class="mono">O que está incluído</p>

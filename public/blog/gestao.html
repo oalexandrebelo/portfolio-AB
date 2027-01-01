@@ -7,7 +7,9 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; font-src 'self'; style-src 'self'; img-src 'self' https:; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
   <title>Gestão do blog · Alexandre Belo</title>
-  <link rel="icon" href="/media/ab.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico?ab=2" sizes="16x16 24x24 32x32 48x48 64x64">
+  <link rel="icon" href="/favicon.svg?ab=2" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?ab=2">
   <link rel="stylesheet" href="/blog/gestao.css">
   <script type="module" src="/blog/gestao.js"></script>
 </head>
@@ -28,7 +30,7 @@
       <div id="published" aria-busy="true">Carregando…</div>
     </div>
     <footer>
-      <p>Salvo neste navegador. Para trocar de dispositivo, baixe uma cópia do texto e importe o arquivo.</p>
+      <p>Os rascunhos ficam só neste navegador. Para continuar em outro dispositivo, baixe o JSON e importe a cópia. Para publicar, confirme a alteração no GitHub.</p>
       <input type="file" id="inputFile" hidden accept=".json,application/json">
       <div class="row">
         <button type="button" id="import">Importar JSON</button>
@@ -50,7 +52,7 @@
       <button id="save" type="button" class="icon" aria-label="Salvar rascunho no navegador" title="Salvar rascunho · Ctrl ou ⌘ + S">
         <svg width="19" height="19" viewBox="0 0 20 20" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.4"><path d="M2 2h12l4 4v12H2zM6 2v5h7V2M6 18v-7h8v7"/></svg>
       </button>
-      <button type="button" id="prepare" class="button blue">Publicar <span aria-hidden="true">↗</span></button>
+      <button type="button" id="prepare" class="button blue" aria-haspopup="dialog" aria-label="Preparar envio ao GitHub">Preparar<span>&nbsp;envio</span></button>
     </header>
     <div class="page">
       <noscript>Ative o JavaScript para usar o editor neste navegador.</noscript>
@@ -62,6 +64,7 @@
           <button type="button" id="discard" hidden>Descartar</button>
         </div>
       </div>
+      <p id="articleRoute" hidden><span id="routeStatus"></span> <a id="routePath" target="_blank" rel="noopener noreferrer"></a></p>
       <div id="warning" role="alert" hidden></div>
       <section id="editor" aria-label="Editar artigo">
         <h1 class="sr">Editor do blog</h1>
@@ -70,8 +73,8 @@
         <details id="meta" open>
           <summary class="micro">Endereço, data e temas</summary>
           <div class="grid">
-            <label>Endereço do artigo
-              <span class="address"><span>/blog/</span><input type="text" id="slug" placeholder="titulo-do-artigo" autocapitalize="none" spellcheck="false" maxlength="90"></span>
+            <label>Identificador do artigo
+              <input type="text" id="slug" aria-describedby="articleRoute" placeholder="titulo-do-artigo" autocapitalize="none" spellcheck="false" maxlength="90">
             </label>
             <label>Data do artigo<input type="date" id="published_at" required></label>
             <label>Temas separados por vírgula<input type="text" id="tags" placeholder="Design, IA" maxlength="500"></label>
@@ -109,14 +112,14 @@
       <p class="micro">Caderno AB · GitHub</p>
       <button class="icon" data-close type="button" aria-label="Fechar">×</button>
     </div>
-    <h2 id="publishTitle">Enviar ao GitHub</h2>
+    <h2 id="publishTitle">Preparar envio</h2>
     <p class="filename" id="filePath"></p>
     <ol class="instructions">
       <li>Copie o arquivo completo.</li>
       <li>Abra o GitHub com acesso ao repositório. <span id="howToPaste"></span></li>
-      <li>Confira o texto e confirme em <strong>Commit changes</strong>. A Vercel atualiza o blog quando a alteração chega à <strong>main</strong>.</li>
+      <li>Confira o texto e confirme em <strong>Commit changes</strong>. Se abrir uma proposta de alteração, conclua a revisão no GitHub. A Vercel atualiza o blog após publicar a versão da <strong>main</strong>.</li>
     </ol>
-    <p class="note">O arquivo ficará público no GitHub. A data indica quando o artigo foi escrito e não agenda a publicação.</p>
+    <p class="note">Nada foi enviado ainda. A data registra quando você escreveu o artigo. Ela não agenda a publicação.</p>
     <details id="manual">
       <summary>Ver e copiar o JSON manualmente</summary>
       <textarea aria-label="Arquivo completo para copiar" id="json" readonly spellcheck="false" rows="6"></textarea>

@@ -119,6 +119,10 @@ function verificar(origem, ref) {
   if (/^(?:https:|mailto:|tel:|data:)/i.test(ref)) return;
   assert(!/^(?:[a-z]+:|\/\/)/i.test(ref), 'Destino inesperado: ' + ref);
   if(ref==='/blog'){assert(existsSync(resolve(dir,'../../app/blog/page.tsx')));return}
+  if(/^\/(?:favicon\.ico|favicon\.svg|apple-touch-icon\.png|site\.webmanifest)(?:\?ab=\d+)?$/.test(ref)){
+    assert(statSync(resolve(dir,'../../public',ref.slice(1).split('?')[0])).size>0,ref);
+    return;
+  }
   const [caminho, id] = ref.split('#');
   const arquivo = caminho ? resolve(dir,dirname(origem),decodeURIComponent(caminho.split('?')[0])) : resolve(dir,origem);
   assert(arquivo.startsWith(dir) && !arquivo.slice(dir.length).startsWith(sep), 'Fora da pasta pública: ' + ref);

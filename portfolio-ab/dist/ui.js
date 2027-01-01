@@ -286,13 +286,37 @@
   let startX=0;$('.note-track').ontouchstart=e=>startX=e.touches[0].clientX;
   $('.note-track').ontouchend=e=>{const diff=e.changedTouches[0].clientX-startX;if(Math.abs(diff)>70)note(diff<0?1:-1)};
   const plans=$$('.offerlead button'), card=$('#plano');
+  const effort=$('.effort'),volume=$('#volume'),minutes=$('#minutes'),include=$('#share-hours');
+  const format=new Intl.NumberFormat('pt-BR');
+  const timeByPlan=new Map();
+  let activePlan=plans.find(btn=>btn.getAttribute('aria-pressed')==='true');
+  function estimate(){
+    const times=volume.valueAsNumber,duration=minutes.valueAsNumber;
+    const valid=[volume,minutes].every(el=>el.value!==''&&el.validity.valid);
+    const total=valid?times*duration:0;
+    const hours=Math.floor(total/60),remainder=total%60;
+    const durationText=[hours?format.format(hours)+' h':'',remainder?remainder+' min':''].filter(Boolean).join(' ');
+    $('#hours').textContent=valid?durationText+' por mês hoje':
+      [volume,minutes].some(el=>!el.validity.valid)?'Use quantidades inteiras positivas dentro dos limites.':'Preencha os dois campos.';
+    include.disabled=!valid;
+    if(!valid)include.checked=false;
+    const message='Oi, Alexandre! Quero '+activePlan.dataset.message;
+    const extra=valid&&include.checked&&effort.open?' Hoje são '+format.format(times)+' vezes por mês, com '+format.format(duration)+' min por vez ('+durationText+' por mês).':'';
+    $('.offeractions a').href='https://wa.me/5564999271254?text='+encodeURIComponent(message+extra);
+  }
+  effort.addEventListener('input',estimate);
+  effort.addEventListener('toggle',estimate);
+  window.addEventListener('pageshow',estimate);
   function setPlan(btn){
+    timeByPlan.set(activePlan,[volume.value,minutes.value,include.checked]);
+    activePlan=btn;
+    [volume.value,minutes.value,include.checked]=timeByPlan.get(btn)||['','',false];
     plans.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
     $('.offername').firstChild.textContent=btn.textContent;
     $('.offerintro').textContent=btn.dataset.body;
     const items=btn.dataset.list.split('|');
     $$('.offerbody li').forEach((li,j)=>li.textContent=items[j]);
-    $('.offeractions a').href='https://wa.me/5564999271254?text='+encodeURIComponent('Oi, Alexandre! Quero '+btn.dataset.message);
+    estimate();
     if(!instant()&&!document.body.classList.contains('paused')){
       card.getAnimations().forEach(a=>a.cancel());
       card.animate([{opacity:.2,transform:'translateY(10px)'},{opacity:1,transform:'translateY(0)'}],{duration:360,easing:'cubic-bezier(.2,.7,.2,1)'});

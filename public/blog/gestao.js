@@ -1,4 +1,4 @@
-import {brazilDate, documentText, issue, publication, readTags, renderMarkdown, slugify, validSlug} from './gestao-core.mjs';
+import {articlePath, brazilDate, documentText, issue, publication, readTags, renderMarkdown, slugify, validSlug} from './gestao-core.mjs';
 
 const $ = id => document.getElementById(id);
 const keys = ['title','description','slug','published_at','tags','content'];
@@ -73,7 +73,7 @@ function save(force=false) {
     draft=next;
     modified=false;
     $('sync').textContent='Salvo neste navegador';
-    $('kind').textContent='Rascunho salvo';
+    $('kind').textContent='Rascunho local';
     $('discard').hidden=false;
     drawLibrary();
     return true;
@@ -96,6 +96,17 @@ function count() {
   const result=words.toLocaleString('pt-BR')+(words===1?' palavra':' palavras')+' · '+Math.ceil(words/200)+' min';
   $('stats').textContent=result;
   return result;
+}
+function showRoute() {
+  const slug=$('slug').value.trim();
+  const path=articlePath(slug);
+  const live=path && catalog.some(item=>item.slug===slug);
+  const link=$('routePath');
+  $('articleRoute').hidden=!path;
+  $('routeStatus').textContent=live?(posted?'Versão publicada':'Endereço já em uso'):'Após a publicação';
+  link.textContent=path;
+  if (live) link.setAttribute('href',path);
+  else link.removeAttribute('href');
 }
 function setPreview(show) {
   const changed=preview!==show;
@@ -140,7 +151,7 @@ function openArticle(article=blank(),base=null,local=null) {
   $('slug').readOnly=posted;
   $('slug').title=posted?'Para usar outro endereço, duplique o artigo.':'';
   $('kind').textContent=local?'Rascunho local':posted?'Publicado':'Novo artigo';
-  $('sync').textContent=local?'Salvo neste navegador':posted?'Sem alterações':'Salva automaticamente';
+  $('sync').textContent=local?'Salvo neste navegador':posted?'Sem alterações':'Salvamento local automático';
   $('discard').hidden=!local;
   $('prepare').disabled=false;
   $('meta').open=!article.content;
@@ -171,6 +182,7 @@ function entry(article,caption,active,click) {
   return button;
 }
 function drawLibrary() {
+  showRoute();
   const items=listLocal();
   $('countDraft').textContent='('+items.length+')';
   $('drafts').replaceChildren();
@@ -289,7 +301,7 @@ async function prepare() {
   const article=readArticle();
   const error=issue(article);
   if(error) return problem(error[1],error[0]);
-  save();
+  const saved=save();
   const epoch=openEpoch;
   const base=draft.base;
   $('prepare').disabled=true;
@@ -307,13 +319,13 @@ async function prepare() {
     const transfer=publication(article,!!existing);
     $('json').value=transfer.body;
     $('filePath').textContent=transfer.path;
-    $('publishTitle').textContent=existing?'Atualizar artigo':'Publicar artigo';
+    $('publishTitle').textContent=existing?'Preparar atualização':'Preparar publicação';
     $('howToPaste').textContent=existing?'Selecione todo o conteúdo do arquivo e substitua pela cópia.':transfer.prefill?
       'Confira o texto sugerido no endereço. Se o arquivo vier vazio, cole a cópia.':'Cole o conteúdo no novo arquivo.';
     $('go').href=transfer.href;
     $('manual').open=false;
-    $('copyState').textContent='';
-    notice();
+    $('copyState').textContent=saved?'':'Falha ao salvar neste navegador. Guarde uma cópia do JSON.';
+    if (saved) notice();
     $('publishDialog').showModal();
   } catch {
     problem('Não consegui conferir a última versão no blog. Baixe o JSON e tente de novo quando a conexão voltar.');
@@ -325,6 +337,7 @@ $('editor').addEventListener('input',e=>{
   if(!keys.includes(input.id)) return;
   if (input.id==='slug') slugLocked=!!input.value;
   if (input.id==='title' && !slugLocked) $('slug').value=slugify(input.value);
+  if (input.id==='slug'||input.id==='title') showRoute();
   if(input.tagName==='TEXTAREA') resize(input);
   if(input.id==='content') count();
   edit();

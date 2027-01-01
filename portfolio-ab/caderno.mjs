@@ -1,12 +1,12 @@
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
-import { issue, renderMarkdown, documentText } from '../public/blog/gestao-core.mjs';
+import { articlePath, issue, renderMarkdown, documentText } from '../public/blog/gestao-core.mjs';
 
 const canonical='https://alexandrebelo.com.br';
 const originals={
-  'decisoes-de-interface':['decisoes.html','8a68a328d02299db9e71a38bc460df273a3539089a176747d31eb9182293551a'],
-  'ferramentas-de-ia':['caderno.html','ab85e80580cacede1d38a302f77a40776da937ccd94800d0ce29ac4e2ef098cd']
+  'decisoes-de-interface':'8a68a328d02299db9e71a38bc460df273a3539089a176747d31eb9182293551a',
+  'ferramentas-de-ia':'ab85e80580cacede1d38a302f77a40776da937ccd94800d0ce29ac4e2ef098cd'
 };
 const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const minutes=p=>Math.max(1,Math.ceil(p.content.trim().split(/\s+/).length/200));
@@ -17,7 +17,8 @@ export function readPosts(source) {
     const error=issue(post);
     if(error)throw Error(n+' · '+error.join(' / '));
     if(n!==post.slug+'.json')throw Error('Arquivo e endereço diferentes em '+n);
-    const [file,digest]=originals[post.slug]||['blog/'+post.slug+'.html',null];
+    const file=articlePath(post.slug).slice(1);
+    const digest=originals[post.slug];
     // Os dois ensaios mantêm sua composição editorial até a primeira revisão.
     const designed=digest && digest===createHash('sha256').update(raw).digest('hex');
     return { post:JSON.parse(documentText(post)), file, designed };
@@ -45,7 +46,10 @@ export function articleHTML({post:p,file}) {
 <meta property="og:title" content="${escape(p.title)}"><meta property="og:type" content="article">
 <meta property="og:url" content="${href}"><meta property="og:description" content="${escape(p.description)}">
 <meta property="og:image" content="${canonical}/media/ab-portfolio.jpg">
-<link rel="icon" href="/media/ab.svg"><link rel="stylesheet" href="/blog/caderno.css">
+<link rel="icon" href="/favicon.ico?ab=2" sizes="16x16 24x24 32x32 48x48 64x64">
+  <link rel="icon" href="/favicon.svg?ab=2" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?ab=2">
+  <link rel="manifest" href="/site.webmanifest"><link rel="stylesheet" href="/blog/caderno.css">
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>
 <script src="/blog/leitura.js" defer></script></head><body class="ab-journal">
 <header><a class="brand-ab" href="/"><img src="/media/marca.svg" alt="Alexandre Belo" width="62" height="35"></a>
@@ -81,7 +85,17 @@ export function publishPosts(source, dest) {
   const landing=read('ab-inicio.html');
   const slot=/(<a class="under mono all-posts"[^>]*>[^<]*<\/a>)[\s\S]*?(?=\s*<\/div>\s*<\/section>)/;
   if(!slot.test(landing))throw Error('Bloco do Caderno AB ausente');
-  save('ab-inicio.html',landing.replace(slot,(_,link)=>link+'\n        '+cards.join('\n        ')));
+  const withCards=landing.replace(slot,(_,link)=>link+'\n        '+cards.join('\n        '));
+  // O catálogo editorial usado no build também alimenta os dados estruturados da LP.
+  const metadata=/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/;
+  save('ab-inicio.html',withCards.replace(metadata,(_,open,json,close)=>{
+    const data=JSON.parse(json);
+    const profile=data['@graph'].find(node=>node['@type']==='ProfilePage');
+    profile.hasPart=profile.hasPart.filter(node=>node['@type']!=='BlogPosting').concat(
+      index.slice(0,3).map(p=>({'@type':'BlogPosting',url:canonical+p.href,headline:p.title,datePublished:p.published_at}))
+    );
+    return open+JSON.stringify(data).replaceAll('<','\\u003c')+close;
+  }));
   save('llms.txt',read('llms.txt').split('## Páginas')[0]+'## Páginas\n\n- [Portfólio]('+canonical+'/)\n- [Caderno AB]('+canonical+'/blog)\n'+
     index.map(p=>'- ['+p.title+']('+canonical+p.href+')').join('\n')+'\n\n## Projetos'+read('llms.txt').split('## Projetos').at(-1));
 }

@@ -221,10 +221,18 @@ function openCase(i,button){
  img.src=card.querySelector('img').src;img.alt=url?'Página inicial de '+p.name:'AB-GESTOR com dados ocultados'
  $('#case-copy').textContent=p.focus;
  $('.case-text').replaceChildren(...[p.detail,p.note].filter(Boolean).map(t=>{const el=document.createElement('p');el.textContent=t;return el}));
- const contact='https://wa.me/5564999271254?text='+encodeURIComponent('Oi, Alexandre! Vi o projeto '+p.name+' no seu portfólio e gostaria de conversar.');
- $('.case-actions').replaceChildren(
-  url?link('Visitar projeto',url):link('Conversar sobre o projeto',contact),
-  p.system?link('Entrar no sistema',p.system,false):url?link('Falar comigo',contact,false):link('Enviar e-mail','mailto:contato@alexandrebelo.com.br?subject='+encodeURIComponent(p.name),false));
+ const request=p.system?' e quero avaliar uma solução parecida para a minha equipe.':' no seu portfólio e gostaria de conversar.';
+ const contact='https://wa.me/5564999271254?text='+encodeURIComponent('Oi, Alexandre! Vi o projeto '+p.name+request);
+ const actions=$('.case-actions');
+ if(!url){
+  actions.replaceChildren(link('Conversar sobre o projeto',contact),link('Enviar e-mail','mailto:contato@alexandrebelo.com.br?subject='+encodeURIComponent(p.name),false));
+ }else if(p.system){
+  const ask=link('Quero algo assim ↗',contact);
+  ask.setAttribute('aria-label','Quero algo assim para a minha equipe, pelo WhatsApp');
+  actions.replaceChildren(ask,link('Visitar projeto',url,false),link('Entrar no sistema',p.system,false));
+ }else{
+  actions.replaceChildren(link('Visitar projeto',url),link('Falar comigo',contact,false));
+ }
  $('.next-project').textContent='Próximo projeto / '+data[(i+1)%data.length].name;
  dialog.scrollTop=0;$('.dismiss').focus({preventScroll:true});
  document.dispatchEvent(new CustomEvent('ab:portfolio',{detail:{event:'project_open',name:card.id.slice(5)}}));

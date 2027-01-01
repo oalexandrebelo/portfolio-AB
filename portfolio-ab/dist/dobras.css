@@ -40,6 +40,8 @@
 .case-lici{border-bottom:1px solid currentColor;text-transform:uppercase;color:#174cd1;letter-spacing:.03em;line-height:1.65}
 .case-lici:after{content:'+';margin-left:.65rem}
 .case-lici:hover{color:#101216}
+#detalhes .case-actions .btn:first-child:nth-last-child(3){flex-basis:100%}
+#detalhes .case-actions .btn:first-child:nth-last-child(3)~.btn{flex:1 1 auto}
 .js .how h2{min-height:2.04em;max-width:14ch;text-wrap:balance}
 .js .how p:not(.mono){min-height:5.6em}
 .stepcount{margin-top:4.4svh}

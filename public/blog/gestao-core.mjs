@@ -28,6 +28,14 @@ export function validSlug(slug) {
     && !['admin', 'gestao', 'artigos', 'api'].includes(slug);
 }
 
+// Os ensaios da primeira edição mantêm os links compartilhados antes do blog.
+export function articlePath(slug) {
+  if (!validSlug(slug)) return '';
+  if (slug==='decisoes-de-interface') return '/decisoes.html';
+  if (slug==='ferramentas-de-ia') return '/caderno.html';
+  return '/blog/'+slug+'.html';
+}
+
 export function issue(a) {
   if (!a || typeof a!=='object') return ['title','Arquivo inválido.'];
   if (typeof a.title!=='string' || !a.title.trim() || a.title.length>150) return ['title','Informe um título de até 150 caracteres.'];

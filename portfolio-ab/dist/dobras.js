@@ -34,7 +34,11 @@
   });
   const clean=value=>value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
   const field=$('.faq-find input'),results=$('.faq-status output'),expand=$('.faq-status button');
-  const faq=all('.questions details'),phrases=faq.map(d=>clean(d.textContent));
+  const faq=all('.questions details');
+  const phrases=faq.map(d=>clean(d.textContent));
+  const matchesTerm=(phrase,term)=>term==='ia'
+    ? /\b(?:ia|inteligencia\s+artificial)\b/.test(phrase)
+    : phrase.includes(term);
   function updateFaq(){
     const shown=faq.filter(d=>!d.hidden);
     results.value=shown.length===1?'1 pergunta':shown.length+' perguntas';
@@ -43,11 +47,21 @@
     expand.textContent=shown.every(d=>d.open)?'Recolher todas':'Expandir todas';
   }
   field.addEventListener('input',()=>{
-    const terms=clean(field.value).split(/\s+/);
-    faq.forEach((d,i)=>d.hidden=terms.some(t=>!phrases[i].includes(t)));
+    const terms=clean(field.value).replace(/\binteligencia\s+artificial\b/g,'ia').split(/[^a-z0-9]+/).filter(Boolean);
+    faq.forEach((d,i)=>d.hidden=!terms.every(t=>matchesTerm(phrases[i],t)));
     updateFaq();
     const area=$('#duvidas');
     if(area.getBoundingClientRect().top<-innerHeight*.25)area.scrollIntoView({block:'start'});
+  });
+  field.setAttribute('enterkeyhint','go');
+  field.addEventListener('keydown',event=>{
+    if(event.key!=='Enter'||event.isComposing||event.repeat)return;
+    const first=faq.find(d=>!d.hidden);
+    if(!first)return;
+    event.preventDefault();
+    first.open=true;
+    first.querySelector('summary').focus({preventScroll:true});
+    first.scrollIntoView({block:'start'});
   });
   expand.onclick=()=>{
     const show=faq.some(d=>!d.hidden&&!d.open);
