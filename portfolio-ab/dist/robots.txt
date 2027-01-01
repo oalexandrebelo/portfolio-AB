@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /insights
+Sitemap: https://alexandrebelo.com.br/sitemap.xml

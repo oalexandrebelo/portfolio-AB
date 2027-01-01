@@ -24,6 +24,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    ...["caderno.html", "decisoes.html"].map(path => ({
+      url: `https://alexandrebelo.com.br/${path}`,
+      changeFrequency: "monthly" as const, priority: 0.8,
+    })),
     ...blogEntries,
   ];
 }

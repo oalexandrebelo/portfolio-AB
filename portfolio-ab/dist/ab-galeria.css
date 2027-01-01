@@ -1,0 +1,60 @@
+#detalhes {
+  --case-gutter:clamp(20px,3.4vw,48px);
+  scroll-padding-top:5.5rem;
+}
+#detalhes .drawer {padding:0 var(--case-gutter) max(34px, env(safe-area-inset-bottom))}
+#detalhes .case-pager {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:3;
+  background:var(--paper);
+  padding:12px var(--case-gutter);
+  margin-inline:calc(-1 * var(--case-gutter));
+  border-bottom:1px solid var(--line);
+  font-size:.875rem;
+  gap:8px;
+}
+#detalhes .case-pager::after {
+  content:'';
+  position:absolute;
+  bottom:-1px;
+  left:0;
+  right:0;
+  height:2px;
+  background:var(--blue);
+  transform-origin:left;
+  transform:scaleX(var(--case-progress,0));
+  transition:transform .36s var(--curve);
+}
+#detalhes .case-pager [role=group] {display:flex;align-items:center;gap:clamp(14px,3.3vw,32px);flex-wrap:wrap}
+#detalhes .case-count {font-variant-numeric:tabular-nums;color:var(--blue);white-space:nowrap}
+#detalhes .case-pager [role=group] button,
+#detalhes .case-share {min-height:44px;text-transform:inherit}
+#detalhes .case-pager button:not(.dismiss):hover,#detalhes .case-share:hover {color:var(--blue)}
+#detalhes .dismiss {flex:none;width:44px;height:44px}
+#detalhes .caption {margin:1.25rem 0 .75rem;gap:1.2rem;font-size:.875rem;flex-wrap:wrap}
+#detalhes #case-meta {flex:1 1 8rem;overflow-wrap:anywhere}
+#detalhes .case-share {white-space:nowrap;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#8e908c}
+#detalhes .case-url {display:block;padding:10px;border:1px solid var(--line);background:white;margin-bottom:1rem;width:100%;font-size:1rem}
+#detalhes #case-title {overflow-wrap:anywhere;text-wrap:balance}
+#detalhes .visual {touch-action:pan-y pinch-zoom;user-select:none}
+#detalhes .visual img {pointer-events:none}
+#detalhes .case-live {position:absolute;inset:0 auto auto 0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#detalhes .next-project {font-size:.875rem}
+@media(max-width:420px){
+  #detalhes .case-pager {padding-block:8px}
+  #detalhes .case-pager [role=group] {gap:12px}
+  #detalhes .caption {margin-block:1rem .5rem}
+  #detalhes .case-actions .btn {width:100%;font-size:.875rem}
+}
+@media(max-width:345px){
+  #detalhes {--case-gutter:14px}
+  #detalhes .case-pager [role=group] {gap:8px}
+  #detalhes .case-pager {font-size:.8125rem}
+}
+@media(prefers-reduced-motion:reduce){
+  #detalhes .case-pager::after {transition:none}
+}

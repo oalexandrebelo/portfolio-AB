@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>O que vem primeiro numa interface? | Caderno AB</title>
+  <meta name="description" content="Alexandre Belo explica como a próxima decisão de quem usa um produto orienta a hierarquia da interface, com exemplos de AB-LICI, AB-GESTOR e DoneFitt.">
+  <link rel="icon" href="media/ab.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="decisoes.css">
+<link rel="stylesheet" href="ab-leitura.css">
+<script src="ab-leitura.js" defer></script>
+<!-- metadados -->
+<link rel="canonical" href="https://alexandrebelo.com.br/decisoes.html">
+<meta name="ab:page" content="decisoes">
+<meta name="author" content="Alexandre Belo">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:title" content="O que vem primeiro numa interface? | Caderno AB">
+<meta property="og:description" content="Alexandre Belo explica como a próxima decisão de quem usa um produto orienta a hierarquia da interface, com exemplos de AB-LICI, AB-GESTOR e DoneFitt.">
+<meta property="og:url" content="https://alexandrebelo.com.br/decisoes.html">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Alexandre Belo">
+<meta property="og:image" content="https://alexandrebelo.com.br/media/ab-portfolio.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Alexandre Belo. Design com DNA técnico.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://alexandrebelo.com.br/media/ab-portfolio.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://alexandrebelo.com.br/#website","name":"Alexandre Belo","url":"https://alexandrebelo.com.br/","inLanguage":"pt-BR","author":{"@id":"https://alexandrebelo.com.br/#alexandre-belo"}},{"@type":"Person","@id":"https://alexandrebelo.com.br/#alexandre-belo","name":"Alexandre Belo","url":"https://alexandrebelo.com.br/","jobTitle":"Designer de produto e desenvolvedor","email":"contato@alexandrebelo.com.br","knowsAbout":["Pesquisa de UX","Design de produto","Desenvolvimento de software","Inteligência artificial aplicada"],"sameAs":["https://github.com/oalexandrebelo","https://www.linkedin.com/in/alexandrebelo/"]},{"@type":"BlogPosting","@id":"https://alexandrebelo.com.br/decisoes.html#artigo","url":"https://alexandrebelo.com.br/decisoes.html","mainEntityOfPage":"https://alexandrebelo.com.br/decisoes.html","headline":"O que vem primeiro numa interface?","description":"Alexandre Belo explica como a próxima decisão de quem usa um produto orienta a hierarquia da interface, com exemplos de AB-LICI, AB-GESTOR e DoneFitt.","inLanguage":"pt-BR","author":{"@id":"https://alexandrebelo.com.br/#alexandre-belo"},"image":"https://alexandrebelo.com.br/media/ab-portfolio.jpg","isPartOf":{"@id":"https://alexandrebelo.com.br/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Alexandre Belo","item":"https://alexandrebelo.com.br/"},{"@type":"ListItem","position":2,"name":"Caderno AB","item":"https://alexandrebelo.com.br/#caderno"},{"@type":"ListItem","position":3,"name":"O que vem primeiro numa interface?","item":"https://alexandrebelo.com.br/decisoes.html"}]}]}</script>
+<script src="medir.js" defer></script>
+<!-- fim dos metadados -->
+</head>
+<body class="abds-page" id="topo">
+  <a class="abds-skip" href="#leitura">Pular para o artigo</a>
+  <header class="abds-bar">
+    <div class="abds-shell abds-bar-inner">
+      <a class="abds-brand" href="index.html#inicio">
+        <img src="media/marca.svg" width="60" height="34" alt="Alexandre Belo, início">
+      </a>
+      <nav class="abds-nav" aria-label="Principal">
+        <a href="index.html#projetos">Projetos</a>
+        <a href="index.html#sobre">Sobre</a>
+        <a href="index.html#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="abds-shell abds-main" id="leitura" tabindex="-1">
+    <article aria-labelledby="titulo-artigo">
+      <header class="abds-hero">
+        <a class="abds-journal" href="index.html#caderno">Caderno AB</a>
+        <h1 class="abds-title" id="titulo-artigo">O que vem primeiro numa interface<span>?</span></h1>
+        <p class="abds-deck">O prazo de um edital, o estado de um radar e a próxima série de treino mostram como eu organizo uma tela a partir do que a pessoa precisa decidir.</p>
+        <a class="abds-byline" href="index.html#sobre">Alexandre Belo</a>
+      </header>
+
+      <div class="abds-layout">
+        <nav class="abds-contents" aria-labelledby="sumario-titulo">
+          <p id="sumario-titulo">Neste artigo</p>
+          <ul>
+            <li><a href="#prazo">O prazo do edital</a></li>
+            <li><a href="#radar">O estado do radar</a></li>
+            <li><a href="#treino">A próxima série</a></li>
+            <li><a href="#teste">Como testar a ordem</a></li>
+          </ul>
+        </nav>
+
+        <div class="abds-reading">
+          <div class="abds-opening">
+            <p class="abds-lede">Quando desenho uma tela, procuro descobrir o que a pessoa precisa resolver ao abri-la. Essa pergunta ajuda até quando todo mundo na equipe concorda que o painel precisa de busca, filtros e histórico. Ainda falta decidir o que a pessoa deve encontrar primeiro.</p>
+            <p>Eu acompanho a tarefa do começo ao fim. Observo qual informação a pessoa procura, onde ela para para conferir algo e quando precisa abrir outra ferramenta. Às vezes, um dado que ocupa uma linha na planilha é justamente o que muda o próximo passo.</p>
+          </div>
+
+          <section class="abds-section" id="prazo" aria-labelledby="prazo-titulo">
+            <div class="abds-text">
+              <p class="abds-label">AB-LICI</p>
+              <h2 id="prazo-titulo">O prazo do edital</h2>
+              <p>Uma equipe de licitações pode encontrar um edital que parece feito para ela. Antes de conferir os requisitos, tem uma pergunta mais simples. Ainda dá tempo de participar? Um edital encerrado pode servir de referência para outra oportunidade. Saber disso cedo muda o que vale ler naquele momento.</p>
+              <p>No AB-LICI, eu começo pelo prazo para orientar a triagem. Busca, filtros e alertas ajudam a localizar oportunidades. Quando uma delas merece atenção, a leitura assistida por IA ajuda a encontrar requisitos no documento. Quem prepara a proposta confere as exigências no edital original antes de decidir.</p>
+            </div>
+            <figure class="abds-figure">
+              <img class="abds-image abds-image-lici" src="media/previas/lici.jpg" width="1363" height="936" loading="lazy" decoding="async" alt="Página pública do AB-LICI com a opção Explorar Editais.">
+              <figcaption>
+                <span>Página pública do AB-LICI.</span>
+                <a class="abds-case-link" href="index.html#obra-lici">Ver AB-LICI no portfólio</a>
+              </figcaption>
+            </figure>
+          </section>
+
+          <section class="abds-section" id="radar" aria-labelledby="radar-titulo">
+            <div class="abds-text">
+              <p class="abds-label">AB-GESTOR</p>
+              <h2 id="radar-titulo">O estado do radar</h2>
+              <p>No monitoramento de radares, a pessoa pode abrir o painel para conferir a situação da operação ou chegar com um equipamento específico em mente. Quando desenho esse fluxo, penso em como ela passa da visão geral ao registro que precisa investigar.</p>
+              <p>O AB-GESTOR reúne o estado dos equipamentos e permite filtrar por cidade ou buscar um radar por nome ou número de série. O contexto muda a porta de entrada. Quem está revisando uma cidade começa pelo conjunto de equipamentos. Quem já tem o número de série consegue procurar diretamente por ele.</p>
+              <p>Ao revisar um painel desse tipo, eu também incluo um estado de exceção. Uma leitura desatualizada pode exigir outra ação que um equipamento confirmado como inativo. O teste é verificar se a pessoa entende qual situação está vendo e sabe o que conferir em seguida.</p>
+            </div>
+            <figure class="abds-figure">
+              <img class="abds-image abds-image-gestor" src="media/previas/gestor-difuso.jpg" width="1024" height="589" loading="lazy" decoding="async" alt="Captura anonimizada do painel AB-GESTOR com filtros e lista de equipamentos.">
+              <figcaption>
+                <span>Painel do AB-GESTOR com dados da operação ocultados.</span>
+                <a class="abds-case-link" href="index.html#obra-gestor">Ver AB-GESTOR no portfólio</a>
+              </figcaption>
+            </figure>
+          </section>
+
+          <section class="abds-section" id="treino" aria-labelledby="treino-titulo">
+            <div class="abds-text">
+              <p class="abds-label">DoneFitt</p>
+              <h2 id="treino-titulo">A próxima série</h2>
+              <p>Entre duas séries, a pessoa pode pegar o celular para registrar o que acabou de fazer e consultar o próximo exercício. O DoneFitt reúne exercício, carga e repetições nesse fluxo. A carga anterior serve de referência para a série seguinte.</p>
+              <p>Quando a tarefa é avaliar a evolução ao longo do mês, faz sentido olhar o histórico. Eu considero esses dois momentos de uso para decidir quanto espaço cada informação merece na tela do treino.</p>
+            </div>
+            <figure class="abds-figure">
+              <img class="abds-image abds-image-fitt" src="media/previas/fitt.jpg" width="1357" height="932" loading="lazy" decoding="async" alt="Página de apresentação do DoneFitt com acesso ao aplicativo de treino e alimentação.">
+              <figcaption>
+                <span>Página de apresentação do DoneFitt.</span>
+                <a class="abds-case-link" href="index.html#obra-fitt">Ver DoneFitt no portfólio</a>
+              </figcaption>
+            </figure>
+          </section>
+
+          <section class="abds-section" id="teste" aria-labelledby="teste-titulo">
+            <div class="abds-text">
+              <h2 id="teste-titulo">Como eu testo essa ordem</h2>
+              <p>Peço à pessoa que resolva uma tarefa que reconheça. No caso de licitações, por exemplo, proponho decidir se um edital merece entrar na fila de análise. Observo qual informação ela procura e o que usa para justificar a decisão.</p>
+              <ol class="abds-method">
+                <li><strong>Escrevo a decisão.</strong> Formulo a tarefa como algo que a pessoa precisa escolher ou fazer. Em um painel de operação, isso pode ser identificar qual equipamento merece atenção.</li>
+                <li><strong>Observo o percurso.</strong> Registro o primeiro dado que ela procura, cada ponto em que hesita e as vezes em que precisa sair da tela para confirmar algo.</li>
+                <li><strong>Incluo uma exceção.</strong> Troco um edital dentro do prazo por um encerrado ou apresento um registro sem atualização recente. A leitura da exceção mostra se a tela continua ajudando quando a decisão muda.</li>
+              </ol>
+              <p>Se a pessoa encontra o dado e consegue explicar o que faria em seguida, eu tenho um critério concreto para sustentar a ordem da tela. Quando ela precisa pedir confirmação, volto ao ponto em que a dúvida apareceu e descubro o que faltou ali.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </article>
+
+    <footer class="abds-footer">
+      <a href="index.html#caderno"><span aria-hidden="true">←</span> Voltar ao Caderno AB</a>
+      <a href="#topo">Topo do artigo <span aria-hidden="true">↑</span></a>
+    </footer>
+  </main>
+</body>
+</html>

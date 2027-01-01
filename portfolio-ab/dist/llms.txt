@@ -1,0 +1,106 @@
+# Alexandre Belo
+
+> Conheça o trabalho de Alexandre Belo em pesquisa de UX, design de produto, desenvolvimento e IA aplicada a sistemas, aplicativos e sites em Goiás.
+
+## Páginas
+
+- [Alexandre Belo | Design de produto, UX e engenharia](https://alexandrebelo.com.br/)
+- [O que vem primeiro numa interface? | Caderno AB](https://alexandrebelo.com.br/decisoes.html)
+- [10 ferramentas de IA para design e desenvolvimento | Caderno AB](https://alexandrebelo.com.br/caderno.html)
+
+## Projetos
+
+- [Nexux Lend](https://alexandrebelo.com.br/#obra-nexux) — Transferências e empréstimos de USDC entre diferentes redes em uma única interface.
+- [AB-LICI](https://alexandrebelo.com.br/#obra-lici) — Busca, alertas e análise de editais com IA para equipes que participam de licitações públicas.
+- [AB-GESTOR](https://alexandrebelo.com.br/#obra-gestor) — Painel privado para localizar radares, acompanhar o estado dos equipamentos e filtrar a operação.
+- [DoneFitt](https://alexandrebelo.com.br/#obra-fitt) — Um aplicativo da Done Labs para consultar o treino, registrar séries e organizar a alimentação do dia.
+- [Done Labs](https://alexandrebelo.com.br/#obra-labs) — Estúdio de produtos digitais. DoneFitt e DoneRun são dois dos projetos da casa.
+- [DoneRun](https://alexandrebelo.com.br/#obra-run) — Planejamento de corrida da Done Labs com atenção ao ritmo, ao percurso e à carga de treino.
+- [Master Mente](https://alexandrebelo.com.br/#obra-mente) — Agenda, teleatendimento e gestão para clínicas de psicologia e psiquiatria.
+- [Valduga’s](https://alexandrebelo.com.br/#obra-valdugas) — Apresentação da casa de eventos em Rio Verde e caminho para solicitar uma proposta.
+- [B2B Soluções](https://alexandrebelo.com.br/#obra-b2b) — Catálogo de produtos de higiene, limpeza e embalagens para compras corporativas.
+- [ZAQ Conservas](https://alexandrebelo.com.br/#obra-zaq) — Catálogo de palmitos e azeitonas, receitas e caminhos para encontrar ou revender os produtos.
+- [Dominet](https://alexandrebelo.com.br/#obra-dominet) — Comparação de planos de fibra e consulta de cobertura para quem mora em Rio Verde.
+- [RURAL](https://alexandrebelo.com.br/#obra-rural) — Gestão de lavouras, pecuária e confinamento com dados organizados por área da fazenda.
+- [AB-WOW](https://alexandrebelo.com.br/#obra-ab-wow) — Apresentação do piloto para vincular, despertar e acessar o próprio computador a distância.
+- [Elite Informática](https://alexandrebelo.com.br/#obra-elite-informatica) — Serviços de manutenção e diagnóstico com pedido de orçamento em Rio Verde.
+- [ZAQ · Linha de produtos](https://alexandrebelo.com.br/#obra-zaq-linha-de-produtos) — Uma apresentação da família Zaqueo, dos palmitos e das azeitonas, com catálogo e receitas.
+
+## Perguntas e respostas
+
+### Que tipo de projeto você desenvolve?
+
+Trabalho com produtos digitais, aplicativos, sites e sistemas de operação. Posso começar pela pesquisa ou entrar em uma equipe que já tem um produto no ar.
+
+### Como você pesquisa a experiência do usuário?
+
+Observo pessoas fazendo uma tarefa real e converso com quem atende as dúvidas. Comparo os relatos com os dados de uso e testo mudanças em um protótipo.
+
+### Como escolhemos a primeira versão?
+
+Escolhemos uma tarefa que tenha valor do início ao fim. No caso de uma licitação, por exemplo, a equipe precisa encontrar o edital, conferir o prazo e decidir se vai participar. Esse percurso orienta a primeira entrega.
+
+### Você assume um sistema existente?
+
+Sim. Começo mapeando dependências, testes, acessos e os pontos mais frágeis da experiência. A primeira mudança deve poder ser verificada e revertida.
+
+### Quais tecnologias você usa?
+
+Uso Figma, TypeScript, React, Next.js e bancos relacionais, entre outras ferramentas. Para sites de conteúdo, avalio também Astro, WordPress e editores como o Sanity. A escolha considera a manutenção pela sua equipe.
+
+### Posso contratar apenas uma etapa?
+
+Sim. Pesquisa, prototipação, revisão de interface, engenharia e consultoria de TI podem ter escopos próprios. Combinamos como a próxima equipe receberá o material.
+
+### Quem publica o conteúdo e as traduções?
+
+Em um site com painel editorial, a equipe indicada por você pode revisar, visualizar e publicar. Definimos as permissões, os idiomas e o que precisa de aprovação antes de configurar o painel.
+
+### Preciso ter uma equipe técnica?
+
+Você precisa de alguém que conheça o processo e possa validar decisões. Se houver uma equipe técnica, combinamos as responsabilidades. Se o produto ficar sob minha gestão, definimos o acompanhamento na proposta.
+
+### Como funciona a integração com outros sistemas?
+
+Primeiro identifico a origem de cada dado e as permissões necessárias. Depois valido a integração com dados de teste, incluindo perda de conexão, reenvio e registros duplicados.
+
+### Onde a inteligência artificial entra no produto?
+
+Ela pode ajudar a localizar informações em um edital, classificar solicitações ou preparar um rascunho. Antes de adotar o recurso, avalio exemplos reais, custo por uso, erros possíveis e como uma pessoa pode corrigi-los.
+
+### Como agentes de IA ajudam no desenvolvimento?
+
+Registro convenções, exemplos e critérios de aceite no repositório. Agentes podem então propor alterações e executar verificações. Eu reviso o resultado, inclusive no navegador, antes de integrar a mudança.
+
+### Como você acompanha a conversão de uma página?
+
+Partimos de uma ação concreta, como solicitar uma proposta. Comparamos quem chega à página, quem inicia o contato e quantas conversas têm aderência ao serviço. O plano de medição é definido com o cliente.
+
+### O que eu recebo ao final?
+
+A proposta identifica os arquivos e ambientes de cada etapa. Isso pode incluir síntese da pesquisa, protótipo, componentes, código, documentação e uma sessão prática com a equipe.
+
+### Onde ficam o código e os acessos?
+
+Definimos com antecedência a organização do repositório, a hospedagem, os responsáveis e as permissões. Licenças de terceiros e direitos de uso são registrados na proposta. Projetos privados mantêm acesso restrito.
+
+### Há acompanhamento após a publicação?
+
+Podemos combinar uma fase de estabilização ou ciclos contínuos de melhoria. O acordo registra o que será acompanhado, os canais de atendimento e a frequência das revisões.
+
+### Como você trata uma falha em produção?
+
+Confiro o impacto, tento reproduzir o erro e avalio se é preciso restaurar a versão anterior. Depois valido a correção e acrescento uma verificação para o mesmo cenário. Os prazos de atendimento dependem do acordo.
+
+### Como são definidos o preço e o prazo?
+
+Considero os fluxos, as integrações, o conteúdo disponível e as dependências externas. A proposta detalha etapas, investimento e critérios de aceite. Mudanças de escopo são estimadas antes da execução.
+
+### O que preciso enviar para começarmos?
+
+Conte quem usa o produto, como resolve a tarefa hoje e qual dificuldade aparece com mais frequência. Se já houver um site público, inclua o link. Deixe dados pessoais, credenciais e documentos internos fora da mensagem.
+
+## Contato
+
+- [Contato profissional](https://alexandrebelo.com.br/#contato)
+- [Perfil GitHub](https://github.com/oalexandrebelo)

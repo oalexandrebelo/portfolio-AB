@@ -17,6 +17,7 @@ export interface BlogPost {
 
 /** Public: all published posts, newest first */
 export async function getAllPosts(): Promise<BlogPost[]> {
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim()) return [];
   const { data, error } = await supabase
     .from("blog_posts")
     .select("*")
@@ -32,6 +33,7 @@ export async function getAllPosts(): Promise<BlogPost[]> {
 
 /** Public: single published post by slug */
 export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim()) return null;
   const { data, error } = await supabase
     .from("blog_posts")
     .select("*")

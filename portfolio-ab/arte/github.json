@@ -1,0 +1,120 @@
+{
+  "scope": "Commits públicos indexados pelo GitHub nos branches padrão, filtrados por autor. Datas de autoria em America/Sao_Paulo.",
+  "retrieved_at": "2026-12-31T22:14:00-03:00",
+  "source_2026": "https://github.com/search?q=author%3Aoalexandrebelo+is%3Apublic+author-date%3A2026-01-01..2026-12-31&type=commits",
+  "api_source_2026": "https://api.github.com/search/commits?q=author%3Aoalexandrebelo+is%3Apublic+author-date%3A2026-01-01..2026-12-31&per_page=1",
+  "source_all_time": "https://github.com/search?q=author%3Aoalexandrebelo+is%3Apublic&type=commits",
+  "public_commits_2026": 280,
+  "public_commits_all_time": 306,
+  "public_monthly_2026": {
+    "2026-01": 13,
+    "2026-02": 0,
+    "2026-03": 3,
+    "2026-04": 30,
+    "2026-05": 6,
+    "2026-06": 1,
+    "2026-07": 0,
+    "2026-08": 0,
+    "2026-09": 1,
+    "2026-10": 161,
+    "2026-11": 65,
+    "2026-12": 0
+  },
+  "public_annual": {
+    "2023": 6,
+    "2025": 20,
+    "2026": 280
+  },
+  "first_public_date": "2023-11-24",
+  "last_public_date": "2026-11-15",
+  "public_by_repo": {
+    "oalexandrebelo/BBrainX": {
+      "year_2026": 132,
+      "all_time": 132,
+      "fork": false,
+      "first_2026": "2026-10-04",
+      "last_2026": "2026-10-17",
+      "source": "https://github.com/oalexandrebelo/BBrainX/commits?author=oalexandrebelo"
+    },
+    "oalexandrebelo/MISSAO-IPE": {
+      "year_2026": 62,
+      "all_time": 62,
+      "fork": false,
+      "first_2026": "2026-11-14",
+      "last_2026": "2026-11-15",
+      "source": "https://github.com/oalexandrebelo/MISSAO-IPE/commits?author=oalexandrebelo"
+    },
+    "oalexandrebelo/portfolio-AB": {
+      "year_2026": 54,
+      "all_time": 54,
+      "fork": false,
+      "first_2026": "2026-03-21",
+      "last_2026": "2026-10-07",
+      "source": "https://github.com/oalexandrebelo/portfolio-AB/commits?author=oalexandrebelo"
+    },
+    "oalexandrebelo/agent-compliance": {
+      "year_2026": 10,
+      "all_time": 29,
+      "fork": false,
+      "first_2026": "2026-01-08",
+      "last_2026": "2026-01-09",
+      "source": "https://github.com/oalexandrebelo/agent-compliance/commits?author=oalexandrebelo"
+    },
+    "oalexandrebelo/LexZenit-JUD-for-legal-BR": {
+      "year_2026": 7,
+      "all_time": 7,
+      "fork": false,
+      "first_2026": "2026-10-16",
+      "last_2026": "2026-10-17",
+      "source": "https://github.com/oalexandrebelo/LexZenit-JUD-for-legal-BR/commits?author=oalexandrebelo"
+    },
+    "oalexandrebelo/AB-JK-UASH": {
+      "year_2026": 7,
+      "all_time": 7,
+      "fork": false,
+      "first_2026": "2026-10-28",
+      "last_2026": "2026-10-30",
+      "source": "https://github.com/oalexandrebelo/AB-JK-UASH/commits?author=oalexandrebelo"
+    },
+    "oalexandrebelo/ASTRAL-VITAIS": {
+      "year_2026": 3,
+      "all_time": 3,
+      "fork": false,
+      "first_2026": "2026-11-14",
+      "last_2026": "2026-11-14",
+      "source": "https://github.com/oalexandrebelo/ASTRAL-VITAIS/commits?author=oalexandrebelo"
+    },
+    "oalexandrebelo/Antigravity-Kit-Brabo": {
+      "year_2026": 3,
+      "all_time": 3,
+      "fork": false,
+      "first_2026": "2026-01-25",
+      "last_2026": "2026-01-25",
+      "source": "https://github.com/oalexandrebelo/Antigravity-Kit-Brabo/commits?author=oalexandrebelo"
+    },
+    "oalexandrebelo/ubelao-human": {
+      "year_2026": 2,
+      "all_time": 2,
+      "fork": false,
+      "first_2026": "2026-03-21",
+      "last_2026": "2026-03-21",
+      "source": "https://github.com/oalexandrebelo/ubelao-human/commits?author=oalexandrebelo"
+    },
+    "oalexandrebelo/Atividade-Pratica-010": {
+      "year_2026": 0,
+      "all_time": 6,
+      "fork": false,
+      "first_2026": null,
+      "last_2026": null,
+      "source": "https://github.com/oalexandrebelo/Atividade-Pratica-010/commits?author=oalexandrebelo"
+    },
+    "oalexandrebelo/logosvg": {
+      "year_2026": 0,
+      "all_time": 1,
+      "fork": false,
+      "first_2026": null,
+      "last_2026": null,
+      "source": "https://github.com/oalexandrebelo/logosvg/commits?author=oalexandrebelo"
+    }
+  }
+}

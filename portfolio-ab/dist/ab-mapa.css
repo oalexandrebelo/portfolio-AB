@@ -1,0 +1,50 @@
+@media (min-width:761px) {
+  .js .mini {
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+    top:22px;
+    width:98px;
+    right:clamp(16px,1.6vw,32px);
+    border:1px solid #777b84;
+    background:#181a20;
+    border-radius:2px;
+    overflow:hidden;
+    transition:border-color .2s ease,box-shadow .2s ease;
+  }
+  .mini canvas {width:100%;height:auto;pointer-events:none}
+  .mini:is(:hover,:focus-visible,[aria-expanded=true]) {
+    border-color:#76a8ff;
+    box-shadow:0 0 0 3px #397aff38;
+  }
+  #mapa {
+    top:86px;
+    right:clamp(16px,1.6vw,32px);
+    max-height:calc(100dvh - 102px);
+    overscroll-behavior:contain;
+    box-shadow:0 6px 28px #0003;
+  }
+  #mapa a{position:relative;isolation:isolate;min-height:37px;align-items:center;font-size:.875rem}
+  #mapa a::before{
+    content:"";
+    position:absolute;
+    bottom:0;
+    left:0;
+    right:0;
+    height:1px;
+    background:#7a8598;
+    transform:scaleX(var(--lido,0));
+    transform-origin:left;
+    pointer-events:none;
+  }
+  #mapa a[aria-current]::before{height:2px;background:#73a6ff}
+  #mapa a:focus-visible{outline-offset:-2px}
+  #mapa a span {font-variant-numeric:tabular-nums}
+}
+@media (min-width:761px) and (max-width:950px), (min-width:761px) and (max-height:760px) {
+  .js .mini {width:80px;top:16px;right:14px}
+  #mapa {top:69px;right:14px;max-height:calc(100dvh - 82px)}
+}
+@media(max-width:760px) {
+  .js .mini, .js #mapa {display:none}
+}

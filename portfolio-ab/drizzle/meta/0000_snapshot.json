@@ -1,0 +1,79 @@
+{
+  "version": "6",
+  "dialect": "sqlite",
+  "id": "b89f0163-4dc6-4bd6-9dea-106e1d0d29e6",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "tables": {
+    "metricas_diarias": {
+      "name": "metricas_diarias",
+      "columns": {
+        "day": {
+          "name": "day",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "event": {
+          "name": "event",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "key": {
+          "name": "key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "count": {
+          "name": "count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 0
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "metricas_diarias_day_event_key_pk": {
+          "columns": [
+            "day",
+            "event",
+            "key"
+          ],
+          "name": "metricas_diarias_day_event_key_pk"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "metricas_diarias_day_length": {
+          "name": "metricas_diarias_day_length",
+          "value": "length(\"metricas_diarias\".\"day\") = 10"
+        },
+        "metricas_diarias_key_length": {
+          "name": "metricas_diarias_key_length",
+          "value": "length(\"metricas_diarias\".\"key\") BETWEEN 1 AND 185"
+        },
+        "metricas_diarias_count_nonnegative": {
+          "name": "metricas_diarias_count_nonnegative",
+          "value": "\"metricas_diarias\".\"count\" >= 0"
+        }
+      }
+    }
+  },
+  "views": {},
+  "enums": {},
+  "_meta": {
+    "schemas": {},
+    "tables": {},
+    "columns": {}
+  },
+  "internal": {
+    "indexes": {}
+  }
+}

@@ -1,0 +1,7 @@
+dist/.openai/
+dist/server/
+dist/qa*.html
+node_modules/
+arte/campo-art.png
+
+.openai/

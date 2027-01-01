@@ -3,11 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "prebuild": "node scripts/studies-map-install.mjs && tsc -p tsconfig.studies.json && node scripts/studies-verify.mjs && node scripts/studies-map-test.mjs",
+    "prebuild": "node portfolio-ab/preparar.mjs && node scripts/studies-map-install.mjs && tsc -p tsconfig.studies.json && node scripts/studies-verify.mjs && node scripts/studies-map-test.mjs",
     "build": "next build",
     "dev": "next dev",
     "lint": "eslint .",
-    "start": "next start"
+    "start": "next start",
+    "predev": "node portfolio-ab/preparar.mjs",
+    "test:portfolio": "node portfolio-ab/check.mjs && node portfolio-ab/scripts/busca.mjs --check && node --test portfolio-ab/worker/test/*.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

@@ -1,0 +1,171 @@
+[
+  {
+    "id": "nexux",
+    "name": "Nexux Lend",
+    "type": "produto",
+    "url": "https://nexuxlend.netlify.app/",
+    "desc": "Transferências e empréstimos de USDC entre diferentes redes em uma única interface.",
+    "field": "Finanças descentralizadas",
+    "focus": "Em qual rede estão os ativos e onde o crédito será usado?",
+    "detail": "A escolha da rede muda a operação. O Nexux Lend reúne as opções de fornecer ativos, tomar empréstimos e transferir USDC. A conexão entre redes usa o protocolo CCTP da Circle.",
+    "note": "O projeto aproxima conceitos de finanças descentralizadas de uma escolha cotidiana na interface. Origem, destino e valor precisam estar claros antes de qualquer confirmação."
+  },
+  {
+    "id": "lici",
+    "name": "AB-LICI",
+    "type": "produto",
+    "url": "https://lici.alexandrebelo.com.br/",
+    "desc": "Busca, alertas e análise de editais com IA para equipes que participam de licitações públicas.",
+    "field": "Licitações públicas",
+    "focus": "Quais editais merecem a atenção da equipe hoje?",
+    "detail": "Quem trabalha com licitações precisa acompanhar oportunidades, conferir exigências e organizar prazos. O AB-LICI combina monitoramento, filtros e alertas para orientar essa triagem.",
+    "note": "A leitura assistida por IA ajuda a localizar requisitos. A conferência final continua nas mãos de quem prepara a proposta, com o edital original como referência.",
+    "system": "https://lici.alexandrebelo.com/"
+  },
+  {
+    "id": "gestor",
+    "name": "AB-GESTOR",
+    "type": "produto",
+    "desc": "Painel privado para localizar radares, acompanhar o estado dos equipamentos e filtrar a operação.",
+    "field": "Gestão de radares · Privado",
+    "focus": "Como desenhar para quem acompanha uma operação de campo?",
+    "detail": "A visão geral reúne o estado dos equipamentos. A equipe pode filtrar por cidade e localizar um radar por nome ou número de série antes de abrir seus detalhes.",
+    "note": "A captura foi anonimizada para proteger os dados da operação. O sistema tem acesso restrito e não há link público para a plataforma.",
+    "frame": "topo"
+  },
+  {
+    "id": "fitt",
+    "name": "DoneFitt",
+    "type": "produto",
+    "url": "https://donefitt.com.br/",
+    "desc": "Um aplicativo da Done Labs para consultar o treino, registrar séries e organizar a alimentação do dia.",
+    "field": "Treino e alimentação",
+    "focus": "O que vem depois desta série?",
+    "detail": "Durante o treino, a próxima ação precisa estar à vista. O DoneFitt reúne o exercício, as repetições e a carga para que a pessoa consulte o plano e faça o registro entre as séries.",
+    "note": "Fora da academia, a mesma jornada continua nas refeições. Treino e alimentação compartilham uma referência simples, o dia de hoje.",
+    "frame": "topo"
+  },
+  {
+    "id": "labs",
+    "name": "Done Labs",
+    "type": "web",
+    "url": "https://www.donelabs.com.br/",
+    "desc": "Estúdio de produtos digitais. DoneFitt e DoneRun são dois dos projetos da casa.",
+    "field": "Estúdio de produtos digitais",
+    "focus": "Treino, alimentação e corrida.",
+    "detail": "A página de apresentação reúne as marcas dos produtos em construção. O DoneFitt organiza o dia de treino e alimentação. O DoneRun leva o planejamento para a corrida.",
+    "frame": "topo"
+  },
+  {
+    "id": "run",
+    "name": "DoneRun",
+    "type": "produto",
+    "url": "https://donerun.com.br/",
+    "desc": "Planejamento de corrida da Done Labs com atenção ao ritmo, ao percurso e à carga de treino.",
+    "field": "Corrida e desempenho",
+    "focus": "Como encaixar o próximo treino na semana?",
+    "detail": "Um plano de corrida precisa fazer sentido tanto na visão da semana quanto na hora de sair para correr. O DoneRun aproxima o planejamento da leitura de cada sessão.",
+    "frame": "topo"
+  },
+  {
+    "id": "mente",
+    "name": "Master Mente",
+    "type": "produto",
+    "url": "https://www.mastermente.com.br/",
+    "desc": "Agenda, teleatendimento e gestão para clínicas de psicologia e psiquiatria.",
+    "field": "Saúde mental",
+    "focus": "O que a recepção precisa ver para organizar o atendimento?",
+    "detail": "A agenda apoia o trabalho da recepção. O prontuário acompanha a prática clínica, com acesso separado da administração. A distinção entre esses dois contextos orienta a experiência do produto.",
+    "frame": "topo"
+  },
+  {
+    "id": "valdugas",
+    "name": "Valduga’s",
+    "type": "web",
+    "url": "https://valdugas.com/",
+    "desc": "Apresentação da casa de eventos em Rio Verde e caminho para solicitar uma proposta.",
+    "field": "Eventos e hospitalidade",
+    "focus": "Como escolher um espaço antes da visita?",
+    "detail": "O site apresenta a casa e ajuda o visitante a passar da exploração dos ambientes para uma conversa sobre o formato, a data e o tamanho do evento.",
+    "frame": "topo"
+  },
+  {
+    "id": "b2b",
+    "name": "B2B Soluções",
+    "type": "web",
+    "url": "https://bbsolu.com/",
+    "desc": "Catálogo de produtos de higiene, limpeza e embalagens para compras corporativas.",
+    "field": "Suprimentos corporativos",
+    "focus": "Como organizar um pedido com várias categorias?",
+    "detail": "O catálogo aproxima a busca de produtos da rotina de compras das empresas. É possível reunir itens de diferentes categorias em um pedido e encaminhá-lo para atendimento comercial.",
+    "frame": "topo"
+  },
+  {
+    "id": "zaq",
+    "name": "ZAQ Conservas",
+    "type": "web",
+    "url": "https://zaq.alexandrebelo.com/",
+    "desc": "Catálogo de palmitos e azeitonas, receitas e caminhos para encontrar ou revender os produtos.",
+    "field": "Alimentos e varejo",
+    "focus": "Da receita à prateleira.",
+    "detail": "Quem cozinha procura sugestões para usar o produto. Quem revende precisa conhecer o catálogo e falar com a marca. O site atende às duas jornadas.",
+    "frame": "topo"
+  },
+  {
+    "id": "dominet",
+    "name": "Dominet",
+    "type": "web",
+    "url": "https://dominet.alexandrebelo.com/",
+    "desc": "Comparação de planos de fibra e consulta de cobertura para quem mora em Rio Verde.",
+    "field": "Telecomunicações",
+    "focus": "Tem internet no meu endereço?",
+    "detail": "A decisão de contratação depende da cobertura. A página conecta a escolha do plano ao atendimento que verifica a disponibilidade para o endereço do visitante.",
+    "frame": "topo"
+  },
+  {
+    "id": "rural",
+    "name": "RURAL",
+    "type": "web",
+    "url": "https://rural.alexandrebelo.com/",
+    "desc": "Gestão de lavouras, pecuária e confinamento com dados organizados por área da fazenda.",
+    "field": "Gestão de fazendas",
+    "focus": "Como acompanhar uma safra talhão por talhão?",
+    "detail": "A RURAL apresenta o acompanhamento da produção por área e por atividade. Quem administra a fazenda pode começar pela lavoura ou pelo rebanho e conhecer as soluções para cada operação.",
+    "frame": "topo"
+  },
+  {
+    "id": "ab-wow",
+    "name": "AB-WOW",
+    "type": "produto",
+    "url": "https://ab-wow-launch.vercel.app/",
+    "field": "Acesso remoto",
+    "desc": "Apresentação do piloto para vincular, despertar e acessar o próprio computador a distância.",
+    "focus": "Como chegar ao meu computador quando estou longe?",
+    "detail": "A página apresenta o acesso remoto em três momentos. Primeiro a pessoa vincula o computador à conta. Depois pode despertá-lo e iniciar o acesso pelo dispositivo que tem em mãos.",
+    "note": "O convite para o piloto distingue o pré-lançamento da experiência de uso.",
+    "frame": "topo"
+  },
+  {
+    "id": "elite-informatica",
+    "name": "Elite Informática",
+    "type": "web",
+    "url": "https://lp-eliteinfo.vercel.app/",
+    "field": "Assistência técnica",
+    "desc": "Serviços de manutenção e diagnóstico com pedido de orçamento em Rio Verde.",
+    "focus": "Meu equipamento parou. Qual serviço devo pedir?",
+    "detail": "A página organiza os serviços de bancada por necessidade, da manutenção de computadores à melhoria de desempenho. A pessoa pode identificar o tipo de atendimento e pedir um orçamento.",
+    "frame": "topo"
+  },
+  {
+    "id": "zaq-linha-de-produtos",
+    "name": "ZAQ · Linha de produtos",
+    "type": "web",
+    "url": "https://zaq-one.vercel.app/lp/",
+    "field": "Alimentos e marca",
+    "desc": "Uma apresentação da família Zaqueo, dos palmitos e das azeitonas, com catálogo e receitas.",
+    "focus": "Qual corte combina com a receita que quero fazer?",
+    "detail": "O visitante explora os produtos, conhece a história da família e encontra ideias de preparo. O catálogo fica disponível durante a visita.",
+    "note": "Esta é a página de apresentação da marca. A central de links da ZAQ, também no portfólio, atende quem já procura contato ou revenda.",
+    "frame": "topo"
+  }
+]
